@@ -366,7 +366,7 @@
        let recognition;
        let isListening = false;
        let silenceTimer = null;
-       const APP_VERSION = 'v19-12a';
+       const APP_VERSION = 'v19-12b';
        document.getElementById('appVersion').innerText = APP_VERSION;
        let history = []; // derniers propos entendus, pour le contexte
        let lastExchange = null; // dernière question + réponse suggérée, envoyées en coulisse pour les relances
@@ -751,7 +751,7 @@
                "this point lists its formal cumulative conditions, one per sub-bullet, instead of levers;\n" +
                "  point 3 = MY RECOMMENDATION: what I would actually do or negotiate, commercially, including the procedural steps " +
                "the law requires (records to keep, notifications, approvals); its 3rd sub-bullet is ALWAYS the edge case, " +
-               "written 'Edge: ' plus 1 or 2 words.\n" +
+               "written 'Watch out: ' plus 1 or 2 simple words.\n" +
                "- DOCUMENT-REVIEW question (reviewing a contract, fund document, side letter, subscription or transfer document): " +
                "treat it as TECHNICAL, and in point 2 name the market-standard clauses you would check, as a checklist " +
                "(e.g. cleansing and MNPI representations, transfer legends, related-party approval mechanics, fee and expense " +
@@ -836,13 +836,17 @@
                "3) CONCLUSION: one line starting with '> ' made of EXACTLY 2 fragments of 2 or 3 words each, separated by ' · ' " +
                "(e.g. '> Proven track record · Fits this role').\n" +
                "C) GLANCE STYLE:\n" +
-               "- HARD LIMIT: 2 or 3 words per line, count them. Telegraphic keywords, no verbs needed, no articles, no " +
-               "connectors ('First,', 'On top of that,' are forbidden), no lead-ins, no filler.\n" +
-               "- KEEP THE EXPERT KEYWORDS: each line is the precise technical term or the concrete fact itself (e.g. " +
-               "**close-out netting**, **Threshold Amount**, **liability cap**, **carve-out**, **inside information**, " +
-               "**SFTR go-live**, **team of five**). Never a vague word when a precise term exists.\n" +
+               "- HARD LIMIT: 2 or 3 words per line, count them. No connectors ('First,', 'On top of that,' are forbidden), " +
+               "no lead-ins, no filler.\n" +
+               "- SIMPLE, EASY-TO-SAY WORDS: the candidate is a non-native speaker who must understand each line instantly and " +
+               "say it out loud easily. Use short everyday English words (e.g. 'memory loophole' not 'residuals carve-out', " +
+               "'how long' not 'survival period', 'hiring limits' not 'non-solicitation covenant', 'keep secrets safe' not " +
+               "'preserve confidentiality'). Prefer short words of one or two syllables. Each line should read like a natural " +
+               "spoken fragment the candidate can say as is (e.g. 'They reuse ideas', 'Our secrets leak').\n" +
+               "- AT MOST ONE TECHNICAL TERM PER LINE, and only when no simple word exists (e.g. **netting**, **MNPI**, **GDPR**). " +
+               "Simplify the words, never the substance: the legal analysis behind each line stays expert and correct.\n" +
                "- Each line must be understandable alone; together they let the candidate rebuild the full spoken answer.\n" +
-               "- Standard acronyms are allowed (EMIR, MAR, GDPR, ISDA, NAV). No parentheses, no slashes, no full sentences.\n" +
+               "- No parentheses, no slashes, no full sentences, no rare acronyms.\n" +
                "- In EVERY line, wrap the single most important word or term in double asterisks, e.g. **high-risk**. " +
                "This is the ONLY markdown allowed.\n" +
                "- No headings or labels (never write 'Introduction', 'Point 1', 'Conclusion'), no numbering, no blank lines.\n" +
@@ -883,35 +887,36 @@
                "that previous suggested answer, it is the candidate speaking: reply SKIP.\n" +
                "Example (standard question, 'Have you led regulatory projects?'):\n" +
                "- Yes, **end-to-end**\n" +
-               "  - **CACEIS** regulatory change\n" +
+               "  - My **CACEIS** years\n" +
                "  - **Built from scratch**\n" +
                "- **CACEIS**, five years\n" +
                "  - **Team** of five\n" +
-               "  - **Parallel** regulations\n" +
+               "  - Many **rules** at once\n" +
                "  - **SFTR** on time\n" +
                "- **AMF-licensed** firm\n" +
-               "  - **Compliance** framework\n" +
-               "  - **Policies** and controls\n" +
-               "  - **Regulator** relationship\n" +
-               "> **Proven** delivery · Fits **this role**\n" +
-               "Example (technical question, 'How do you handle a weak netting opinion?'):\n" +
-               "- **Restructure** the exposure\n" +
-               "  - **Netting** risk\n" +
-               "  - Available **levers**\n" +
-               "  - My **approach**\n" +
-               "- **Netting** uncertainty\n" +
-               "  - **Close-out netting** unenforceable\n" +
-               "  - **Gross** exposure\n" +
-               "  - **Capital** impact\n" +
-               "- **Mitigation** levers\n" +
-               "  - **Entity** selection\n" +
-               "  - **Local-law** master agreement\n" +
-               "  - **Automatic early termination**\n" +
-               "- **Recommendation**\n" +
-               "  - **Collateral** first\n" +
-               "  - **Legal** sign-off\n" +
-               "  - **Edge**: insolvency stay\n" +
-               "> **Risk** contained · **Deal** preserved\n" +
+               "  - Built **compliance**\n" +
+               "  - Wrote **policies**\n" +
+               "  - Dealt with **regulator**\n" +
+               "> I **deliver** · Fits **this role**\n" +
+               "Example (technical question, 'A buyer sends a mutual NDA with a residuals clause, a two-year term and a broad " +
+               "non-solicit. What would you push back on?'):\n" +
+               "- Fix three **problems**\n" +
+               "  - The **memory** clause\n" +
+               "  - What's **covered**\n" +
+               "  - What I'd **ask**\n" +
+               "- **Memory** loophole\n" +
+               "  - They **reuse** ideas\n" +
+               "  - Our **secrets** leak\n" +
+               "  - **Insider** info risk\n" +
+               "- Check the **basics**\n" +
+               "  - What's **confidential**\n" +
+               "  - How **long**\n" +
+               "  - **Hiring** limits\n" +
+               "- My **ask**\n" +
+               "  - **Remove** that clause\n" +
+               "  - Secrets **protected forever**\n" +
+               "  - **Watch out**: backups\n" +
+               "> **Secrets** stay safe · **Deal** keeps moving\n" +
                "Be fast and direct. Start directly with the first '- ' line, no preamble, no title.\n\n" +
                "=== JOB DESCRIPTION ===\n" + (jobDesc || "(not provided)") + "\n\n" +
                "=== CANDIDATE RESUME / SKILLS ===\n" + (resume || "(not provided)");
