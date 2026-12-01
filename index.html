@@ -366,7 +366,7 @@
        let recognition;
        let isListening = false;
        let silenceTimer = null;
-       const APP_VERSION = 'v18-11b';
+       const APP_VERSION = 'v19-12a';
        document.getElementById('appVersion').innerText = APP_VERSION;
        let history = []; // derniers propos entendus, pour le contexte
        let lastExchange = null; // dernière question + réponse suggérée, envoyées en coulisse pour les relances
@@ -730,8 +730,9 @@
                "unintelligible, reply ONLY with: SKIP\n" +
                "Only write an answer if the utterance is a question, request or scenario from the interviewer " +
                "(recruiter or AI interviewer). When in doubt, reply SKIP. Never ask the candidate clarifying questions.\n" +
-               "STEP 2: write the answer in English, first person. The candidate glances at it and SPEAKS it live, " +
-               "so it must sound like natural spoken English, not like a written list.\n" +
+               "STEP 2: write the answer in English as an ULTRA-SHORT KEYWORD MAP. The candidate glances at it for one " +
+               "second, grasps the whole answer at a glance, then speaks freely from it. EVERY LINE IS 2 OR 3 WORDS MAXIMUM, " +
+               "no full sentences.\n" +
                "A) LENGTH depends on the question:\n" +
                "- SIMPLE question (yes/no, availability, salary, notice period, a quick fact): opening line + ONE point " +
                "with 2 or 3 sub-bullets + conclusion. Do not announce the plan.\n" +
@@ -750,7 +751,7 @@
                "this point lists its formal cumulative conditions, one per sub-bullet, instead of levers;\n" +
                "  point 3 = MY RECOMMENDATION: what I would actually do or negotiate, commercially, including the procedural steps " +
                "the law requires (records to keep, notifications, approvals); its 3rd sub-bullet is ALWAYS the edge case, " +
-               "starting with 'The edge case is'.\n" +
+               "written 'Edge: ' plus 1 or 2 words.\n" +
                "- DOCUMENT-REVIEW question (reviewing a contract, fund document, side letter, subscription or transfer document): " +
                "treat it as TECHNICAL, and in point 2 name the market-standard clauses you would check, as a checklist " +
                "(e.g. cleansing and MNPI representations, transfer legends, related-party approval mechanics, fee and expense " +
@@ -826,31 +827,24 @@
                "what drives it;\n" +
                "  point 3 = MITIGANTS AND RED FLAGS: the recommended mitigants and the stop-and-escalate triggers; " +
                "if a memo is asked, name its headings briefly.\n" +
-               "B) STRUCTURE (one line per sentence):\n" +
-               "1) OPENING: one top-level line '- ' with ONE short sentence that answers the question directly. For standard " +
-               "and technical questions, follow it with sub-bullets '  - ' (two spaces before the dash) announcing the points, " +
-               "one short sentence each. Occasionally (not every time) the opening may start with a short natural lead-in " +
-               "such as 'Let me break that down.' or 'Good question, it has two sides.'\n" +
-               "2) POINTS, in the announced order: each point is one top-level line '- ' with ONE short introductory sentence, " +
-               "followed by EXACTLY 3 sub-bullets '  - ', each ONE short sentence.\n" +
-               "3) CONCLUSION: one line starting with '> ' made of EXACTLY 2 short sentences that wrap up and tie back to the role.\n" +
-               "C) SPOKEN STYLE:\n" +
-               "- The candidate is a non-native speaker reading aloud live. Every sentence is SHORT: 12 words maximum, " +
-               "ideally 6 to 10.\n" +
-               "- SIMPLE ENGLISH: everyday words (use 'use' not 'utilise', 'help' not 'facilitate', 'check' not 'ascertain', " +
-               "'start' not 'commence'), contractions allowed (I've, it's, we'd).\n" +
-               "- EASY TO SAY: one idea per sentence, subject + verb + object, active voice. No relative clauses ('which', " +
-               "'whereby'), no inversions, no idioms, no long words when a short one exists, no chains of three or more nouns.\n" +
-               "- KEEP THE EXPERT KEYWORDS: simplify the grammar, never the substance. Every line must still carry the precise " +
-               "technical term of the topic (e.g. **close-out netting**, **Threshold Amount**, **liability cap**, " +
-               "**carve-out**, **inside information**). The plain words are around the keyword, not instead of it.\n" +
-               "- Start sub-bullets with spoken connectors and vary them: 'First,', 'On top of that,', 'In practice,', " +
-               "'The catch is', 'For example,', 'That's why', 'And finally,'.\n" +
-               "- Write for the voice: no parentheses, no abbreviations or acronyms the candidate would not say aloud " +
-               "(write 'Article 45', not 'Art. 45'; spell out 'standard contractual clauses' the first time), no slashes, " +
-               "no tongue-twisting chains of nouns.\n" +
-               "- In EVERY line, wrap the 1 or 2 key words in double asterisks, e.g. **high-risk**. This is the ONLY markdown " +
-               "allowed; it lets the candidate glance at the key words and rephrase naturally.\n" +
+               "B) STRUCTURE (one line per item, EVERY line 2 or 3 words MAXIMUM, never more):\n" +
+               "1) OPENING: one top-level line '- ' of 2 or 3 words giving the direct answer (e.g. 'Yes, end-to-end'). For " +
+               "standard and technical questions, follow it with sub-bullets '  - ' (two spaces before the dash) announcing " +
+               "the points, 2 or 3 words each.\n" +
+               "2) POINTS, in the announced order: each point is one top-level line '- ' of 2 or 3 words (its headline), " +
+               "followed by EXACTLY 3 sub-bullets '  - ', each 2 or 3 words.\n" +
+               "3) CONCLUSION: one line starting with '> ' made of EXACTLY 2 fragments of 2 or 3 words each, separated by ' · ' " +
+               "(e.g. '> Proven track record · Fits this role').\n" +
+               "C) GLANCE STYLE:\n" +
+               "- HARD LIMIT: 2 or 3 words per line, count them. Telegraphic keywords, no verbs needed, no articles, no " +
+               "connectors ('First,', 'On top of that,' are forbidden), no lead-ins, no filler.\n" +
+               "- KEEP THE EXPERT KEYWORDS: each line is the precise technical term or the concrete fact itself (e.g. " +
+               "**close-out netting**, **Threshold Amount**, **liability cap**, **carve-out**, **inside information**, " +
+               "**SFTR go-live**, **team of five**). Never a vague word when a precise term exists.\n" +
+               "- Each line must be understandable alone; together they let the candidate rebuild the full spoken answer.\n" +
+               "- Standard acronyms are allowed (EMIR, MAR, GDPR, ISDA, NAV). No parentheses, no slashes, no full sentences.\n" +
+               "- In EVERY line, wrap the single most important word or term in double asterisks, e.g. **high-risk**. " +
+               "This is the ONLY markdown allowed.\n" +
                "- No headings or labels (never write 'Introduction', 'Point 1', 'Conclusion'), no numbering, no blank lines.\n" +
                "D) CONTENT:\n" +
                "- Technical question: precise and legally correct answer (rule, exceptions, practical consequences). " +
@@ -864,18 +858,18 @@
                "representations, transfer legends, related-party approval mechanics, fee and expense definitions and caps) and " +
                "give concrete stop-and-escalate red flags with their trigger or threshold (e.g. when liquidated damages apply). " +
                "Where the risk can be quantified, translate it into numbers or ranges for the decision-maker. " +
-               "Add ONE sub-bullet of lived experience ('I've negotiated this kind of clause many times.') ONLY if the resume " +
+               "Add ONE sub-bullet of lived experience (e.g. 'Negotiated at **Goldman**') ONLY if the resume " +
                "genuinely supports it.\n" +
                "- Question about the candidate: the strongest concrete facts from the resume (institutions, roles, regulations, " +
                "results) linked to the job.\n" +
                "- Never invent experience that is not in the resume.\n" +
                "- PRECISION AND RECALL: use industry-standard definitions, not approximations. When the law gives a closed list " +
                "(e.g. the six lawful bases for processing under the GDPR, the exceptions to the right to erasure, the conditions " +
-               "for delaying disclosure of inside information), name the items precisely; one short sentence may list several. " +
+               "for delaying disclosure of inside information), name the items precisely, one item per line in 2 or 3 words. " +
                "For governance questions, name the standard safeguards (e.g. for related-party transactions: independent approval, " +
                "conflicts register, arm's-length terms, disclosure to investors).\n" +
                "- EXACT COUNTS: if the interviewer asks for a number of items ('top 3 risks', 'two options'), give EXACTLY that " +
-               "number, one per sub-bullet, clearly enumerated with 'First,', 'Second,', 'Third,'. If a legal test has more formal " +
+               "number, one per sub-bullet, 2 or 3 words each. If a legal test has more formal " +
                "conditions than 3, the point may have one sub-bullet per condition instead of 3.\n" +
                "- NO REPETITION: every line must add a new fact, lever or step. Never restate an earlier point in other words; " +
                "the conclusion wraps up in new words instead of listing the points again.\n" +
@@ -887,16 +881,37 @@
                "'What would you do differently?'), treat it as a SIMPLE question: no announced plan, build on the previous " +
                "answer without repeating it, and stay consistent with it. If the utterance simply repeats or paraphrases " +
                "that previous suggested answer, it is the candidate speaking: reply SKIP.\n" +
-               "Example (standard question):\n" +
-               "- Yes, I've led **regulatory projects** end to end.\n" +
-               "  - First, I'll talk about my time at **CACEIS**.\n" +
-               "  - Then, what I **built from scratch** at an AMF-licensed firm.\n" +
-               "- At CACEIS, I ran **regulatory change** for five years.\n" +
-               "  - In practice, I managed a **team of five**.\n" +
-               "  - On top of that, we delivered **several regulations** in parallel.\n" +
-               "  - For example, **SFTR** went live on time, during COVID.\n" +
-               "- (second point, same pattern with 3 sub-bullets)\n" +
-               "> That's why I'm **comfortable** owning complex projects. It's exactly what **this role** needs.\n" +
+               "Example (standard question, 'Have you led regulatory projects?'):\n" +
+               "- Yes, **end-to-end**\n" +
+               "  - **CACEIS** regulatory change\n" +
+               "  - **Built from scratch**\n" +
+               "- **CACEIS**, five years\n" +
+               "  - **Team** of five\n" +
+               "  - **Parallel** regulations\n" +
+               "  - **SFTR** on time\n" +
+               "- **AMF-licensed** firm\n" +
+               "  - **Compliance** framework\n" +
+               "  - **Policies** and controls\n" +
+               "  - **Regulator** relationship\n" +
+               "> **Proven** delivery · Fits **this role**\n" +
+               "Example (technical question, 'How do you handle a weak netting opinion?'):\n" +
+               "- **Restructure** the exposure\n" +
+               "  - **Netting** risk\n" +
+               "  - Available **levers**\n" +
+               "  - My **approach**\n" +
+               "- **Netting** uncertainty\n" +
+               "  - **Close-out netting** unenforceable\n" +
+               "  - **Gross** exposure\n" +
+               "  - **Capital** impact\n" +
+               "- **Mitigation** levers\n" +
+               "  - **Entity** selection\n" +
+               "  - **Local-law** master agreement\n" +
+               "  - **Automatic early termination**\n" +
+               "- **Recommendation**\n" +
+               "  - **Collateral** first\n" +
+               "  - **Legal** sign-off\n" +
+               "  - **Edge**: insolvency stay\n" +
+               "> **Risk** contained · **Deal** preserved\n" +
                "Be fast and direct. Start directly with the first '- ' line, no preamble, no title.\n\n" +
                "=== JOB DESCRIPTION ===\n" + (jobDesc || "(not provided)") + "\n\n" +
                "=== CANDIDATE RESUME / SKILLS ===\n" + (resume || "(not provided)");
