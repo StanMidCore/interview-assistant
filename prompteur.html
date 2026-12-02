@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Prompteur</title>
+<style>
+  :root { --bg:#141414; --panel:#1f1f1f; --panel2:#262626; --text:#e6e6e6; --dim:#7c8093; --accent:#f19a3e; --green:#a6e3a1; --red:#f38ba8; --blue:#89b4fa; --border:#2e2e2e; --fs:1.2rem; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,'SF Pro Text','Segoe UI',sans-serif;
+         padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+         height:100vh; height:100dvh; display:flex; flex-direction:column; }
+  .view { display:none; flex:1; min-height:0; flex-direction:column; }
+  .view.on { display:flex; }
+  .btn { background:#333; color:var(--text); border:none; border-radius:9px; padding:10px 13px; font-size:1rem; font-weight:600; cursor:pointer; }
+  .btn.go { background:var(--green); color:#111; } .btn.go.on { background:var(--red); }
+  a { color:var(--blue); }
+
+  /* ---------- Home ---------- */
+  .home-h { font-size:1.5rem; font-weight:800; padding:6px 4px 2px; }
+  .home-sub { color:var(--dim); font-size:.9rem; padding:0 4px 12px; }
+  .chain { color:var(--accent); font-weight:800; text-transform:uppercase; letter-spacing:.6px; font-size:.85rem; margin:14px 4px 8px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .card .ttl { font-size:1.1rem; font-weight:700; line-height:1.3; }
+  .card .meta { color:var(--dim); font-size:.85rem; margin:4px 0 12px; }
+  .card .row { display:flex; gap:8px; }
+  .card .row .btn { flex:1; padding:12px 6px; }
+  .card .links { margin-top:10px; font-size:.8rem; color:var(--dim); }
+  .card .links a { margin-right:12px; }
+  .card.soon { opacity:.55; }
+  #homeScroll { flex:1; overflow-y:auto; }
+
+  /* ---------- Task view ---------- */
+  .top { display:flex; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .top .name { flex:1; font-weight:700; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tabs { display:flex; gap:6px; padding:8px 0; }
+  .tabs .btn { flex:1; padding:9px 4px; font-size:.95rem; }
+  .tabs .btn.sel { background:var(--accent); color:#111; }
+  .pane { display:none; flex:1; min-height:0; flex-direction:column; }
+  .pane.on { display:flex; }
+
+  /* Prompteur */
+  .bar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding-bottom:6px; }
+  .clock { margin-left:auto; font-variant-numeric:tabular-nums; font-size:.95rem; text-align:right; line-height:1.2; }
+  .delta.ok { color:var(--green); } .delta.late { color:var(--accent); } .delta.bad { color:var(--red); }
+  #section { font-size:.85rem; color:var(--accent); font-weight:700; padding:6px 2px 2px; text-transform:uppercase; letter-spacing:.4px; }
+  #feed { flex:1; overflow-y:auto; padding:4px 2px 40vh; }
+  .h { color:var(--accent); font-weight:800; font-size:calc(var(--fs) * .8); margin:22px 0 8px; text-transform:uppercase; letter-spacing:.5px; }
+  .h .num { display:inline-block; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border-radius:50%; background:var(--accent); color:#111; margin-right:8px; }
+  .cue { display:flex; gap:10px; align-items:baseline; font-size:var(--fs); line-height:1.45; padding:8px 10px; margin:3px 0; border-radius:8px; border-left:4px solid transparent; }
+  .cue .n { flex:0 0 auto; min-width:2.4em; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; padding:4px 6px; margin:-4px 0 -4px -6px; border-radius:6px; background:rgba(241,154,62,.08); }
+  .cue .t { flex:1; cursor:pointer; }
+  .cue .chev { color:var(--dim); font-size:.8em; padding-left:6px; }
+  .cue.sub { margin-left:2.6em; font-size:calc(var(--fs) * .92); cursor:pointer; }
+  .cue.sub .n { min-width:1.6em; color:var(--green); background:none; }
+  .cue b { color:#ffd59e; }
+  .cue.done { color:var(--dim); } .cue.done b { color:var(--dim); }
+  .cue.done .n { color:var(--green); } .cue.done .n::after { content:" ✓"; font-size:.8em; }
+  .cue.cur { background:#3a2a14; border-left-color:var(--accent); color:#fff; font-size:calc(var(--fs) * 1.1); }
+  .cue.cur b { color:var(--accent); }
+  .cue.next { border-left-color:#555; }
+  .det { display:none; margin:2px 0 8px 3.4em; padding:10px 12px; background:#1d2633; border-left:3px solid var(--blue); border-radius:8px; font-size:calc(var(--fs) * .85); line-height:1.45; color:#d7e3f7; }
+  .det.open { display:block; }
+  .det p { margin:2px 0; } .det p::before { content:"• "; color:var(--blue); }
+  #nextBox { border-top:1px solid var(--border); padding:8px 4px 2px; font-size:.95rem; color:#bac2de; }
+  #nextBox .lbl { color:var(--dim); font-size:.75rem; text-transform:uppercase; }
+  #heard { font-size:.75rem; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-top:4px; }
+  #editor { display:none; flex:1; flex-direction:column; gap:8px; }
+  #editor textarea { flex:1; width:100%; background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:.85rem; line-height:1.4; }
+  #editor .help { font-size:.75rem; color:var(--dim); }
+  .editing #feed, .editing #nextBox, .editing #heard, .editing #section { display:none !important; }
+  .editing #editor { display:flex; }
+
+  /* Documents (script, dossier) */
+  .doc { flex:1; overflow-y:auto; padding:4px 4px 60px; font-size:1rem; line-height:1.55; }
+  .doc h1 { font-size:1.35rem; line-height:1.3; color:#fff; }
+  .doc h2 { font-size:1.15rem; color:var(--accent); margin-top:28px; padding-top:10px; border-top:1px solid var(--border); }
+  .doc h3 { font-size:1rem; color:#ffd59e; margin-top:20px; }
+  .doc strong { color:#fff; }
+  .doc blockquote { margin:10px 0; padding:10px 12px; background:#22201b; border-left:4px solid var(--accent); border-radius:8px; color:#f3e8d6; }
+  .doc blockquote p { margin:6px 0; }
+  .doc code { background:#2b2b2b; padding:1px 5px; border-radius:4px; font-size:.88em; }
+  .doc pre { background:#1b1b1b; padding:10px; border-radius:8px; overflow-x:auto; font-size:.8rem; white-space:pre-wrap; }
+  .doc table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.88rem; display:block; overflow-x:auto; }
+  .doc th, .doc td { border:1px solid #3a3a3a; padding:6px 8px; vertical-align:top; text-align:left; }
+  .doc th { background:#262626; }
+  .doc table.clair { display:table; border:none; background:#1d2633; border-left:4px solid var(--blue); border-radius:10px; overflow:hidden; font-size:.95rem; }
+  .doc table.clair th { background:none; border:none; color:var(--blue); padding:10px 12px 2px; font-size:.85rem; text-transform:uppercase; letter-spacing:.4px; }
+  .doc table.clair td { border:none; padding:4px 12px 12px; color:#d7e3f7; }
+  .doc ul, .doc ol { padding-left:1.3em; }
+  .doc input[type=checkbox] { margin-right:6px; }
+  .doc .toc { background:var(--panel); border-radius:10px; padding:8px 12px; margin-bottom:10px; font-size:.9rem; }
+  .doc .toc a { display:block; padding:4px 0; text-decoration:none; }
+  .doc .live { font-size:.8rem; color:var(--dim); margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="view on">
+  <div class="home-h">Mes tasks</div>
+  <div class="home-sub">Prompteur, script complet et dossier de préparation pour chaque task.</div>
+  <div id="homeScroll"></div>
+</div>
+
+<!-- ============ TASK ============ -->
+<div id="task" class="view">
+  <div class="top">
+    <button class="btn" onclick="goHome()">←</button>
+    <div class="name" id="taskName"></div>
+  </div>
+  <div class="tabs">
+    <button class="btn" data-tab="prompt" onclick="showTab('prompt')">Prompteur</button>
+    <button class="btn" data-tab="script" onclick="showTab('script')">Script</button>
+    <button class="btn" data-tab="dossier" onclick="showTab('dossier')">Dossier</button>
+  </div>
+
+  <div id="pane-prompt" class="pane">
+    <div class="bar">
+      <button id="goBtn" class="btn go" onclick="toggleListen()">▶ Start</button>
+      <button class="btn" onclick="step(-1)">◀</button>
+      <button class="btn" onclick="step(1)">▶</button>
+      <button class="btn" onclick="zoom(-1)">A−</button>
+      <button class="btn" onclick="zoom(1)">A+</button>
+      <button class="btn" onclick="toggleEdit()">✎</button>
+      <div class="clock"><div id="elapsed">0:00</div><div id="delta" class="delta ok">planned 0:00</div></div>
+    </div>
+    <div id="section"></div>
+    <div id="feed"></div>
+    <div id="nextBox"><span class="lbl">Next · </span><span id="nextText">–</span></div>
+    <div id="heard">Mic off · tape le texte d'un point pour le déplier, son numéro pour t'y placer</div>
+    <div id="editor">
+      <div class="help"><b>## 11:00 — Titre</b> = section · <b>- ligne</b> = point · <b>  ? phrase</b> = détail du point · <b>    - ligne</b> = sous-point · <b>**mot**</b> = mot clé suivi. Enregistré sur cet iPhone.</div>
+      <textarea id="src"></textarea>
+      <div style="display:flex;gap:6px"><button class="btn go" onclick="saveEdit()">Enregistrer</button><button class="btn" onclick="resetDefault()">Version d'origine</button><button class="btn" onclick="toggleEdit()">Annuler</button></div>
+    </div>
+  </div>
+  <div id="pane-script" class="pane"><div class="doc" id="scriptDoc"></div></div>
+  <div id="pane-dossier" class="pane"><div class="doc" id="dossierDoc"></div></div>
+</div>
+
+<!-- ============ DATA ============ -->
+<script type="text/plain" id="t1-cues">
+## 0:00 — Opening (Goal doc on screen)
+- **Context**
+  ? I act as the fund's lawyer.
+  ? The bank wrote the first draft.
+  ? We must reply before the first trade.
+    - Counsel to a **Cayman vol fund**.
+    - Bank sent its **first draft**: **Schedule** + **Paragraph 11**.
+    - **First trade** in **10 days**.
+- **Inputs and apps**
+  ? Four files to start from.
+  ? Word for the legal work.
+  ? Sheets only for the numbers.
+    - **Draft**, **playbook**, **offering memo**, **5 years** of **NAV data**.
+    - **Word**, plus **Sheets** for the numbers.
+- **Plan: four phases**
+  ? First, find the problems.
+  ? Then decide and redline.
+  ? Last, list the issues and test.
+    - **Diagnose**, then **decide**.
+    - **Redline**, then **issues list** and **test**.
+- **Decisions to make**
+  ? Five choices in this task.
+  ? Each one needs judgment.
+  ? Say the options, then the choice.
+    - **NAV triggers**, **Cross Default**, **suspension**.
+    - **CSA threshold**, **priorities**.
+- **Constraints**
+  ? Ten days is short.
+  ? EMIR rules cannot be traded.
+  ? Fund documents must match.
+    - **Deadline**, **playbook limits**, **EMIR**, **fund documents**.
+- **Success criteria**
+  ? Two checks at the end.
+  ? Compare must match the list.
+  ? The data must show zero hits.
+    - Every change in the **issues list**.
+    - **No trigger hit** in **60 months**.
+- **Key idea**
+  ? The playbook is a wish list.
+  ? The data shows the real risk.
+  ? When they disagree, data wins.
+    - **Playbook** = what we want. **Data** = what we can **live with**.
+
+## 2:00 — Open the files
+- **Word**: open **draft**, **playbook**, **offering memo**.
+  ? Start from an empty Word.
+  ? Open each file on camera.
+  ? Keep the playbook next to the draft.
+- **Sheets**: **import** the NAV history.
+  ? Use File, then Import.
+  ? Check the percent column.
+  ? No formulas yet.
+- **Track changes** ON before any edit.
+  ? Turn it on first.
+  ? The bank must see every change.
+  ? Use the menu, not a shortcut.
+
+## 3:00 — Diagnosis in Word
+- **Cross Default**
+  ? The bank can exit if we default elsewhere.
+  ? Here it also covers derivatives.
+  ? One margin fight could end this ISDA.
+    - Applies to the fund, threshold **USD 1m**: below **walk-away**.
+    - Specified Indebtedness **includes derivatives**.
+    - Risk: a **margin dispute** elsewhere can **terminate** this ISDA.
+- **Automatic Early Termination**
+  ? It ends everything with no notice.
+  ? Only useful if the law needs it.
+  ? Check the Cayman netting opinion.
+    - On the fund only.
+    - Only if the **netting opinion** requires it.
+- **NAV trigger**
+  ? The bank can exit if NAV falls.
+  ? It counts redemptions as losses.
+  ? I will test it on real data.
+    - **15 / 25 / 35**, on **total net assets**.
+    - **No flow adjustment**: **test** it with data.
+- **Other ATEs**
+  ? Key person: no time to replace.
+  ? Suspension: ends the deal for any reason.
+  ? Both are too strict.
+    - **Key person**: **no cure period**.
+    - **Suspension**: for **any reason**.
+- **Set-off**
+  ? The bank can net with its group.
+  ? We cannot do the same.
+  ? A liquidator could attack it.
+    - **Affiliates**, **one way**. Weak in **insolvency**.
+- **Offering memo check**
+  ? The memo allows suspension in a crisis.
+  ? The ISDA would punish that right.
+  ? Memo says 90 days, playbook 60.
+    - **Suspension allowed** in **market disruption**: a **fund right** becomes a **termination event**.
+    - Key person: memo **90 days**, playbook **60**: playbook **not aligned**.
+- **Paragraph 11**
+  ? The bank has a 10 million threshold.
+  ? The fund has zero.
+  ? I come back to it with EMIR.
+    - Bank **threshold** **USD 10m**: **not a commercial point**. Back to it **later**.
+
+## 11:00 — Data in Sheets
+- **Two measures**
+  ? Gross counts money leaving.
+  ? Adjusted counts only performance.
+  ? Adjusted equals the monthly return.
+    - Column G: **gross change** in **net assets**.
+    - Column H: **flow-adjusted**, same as **performance**.
+- **January 2026**
+  ? Net assets fell [28.8] percent.
+  ? But the fund made 1.2 percent.
+  ? A 25 million redemption caused it.
+    - Filter below **minus 15**: **January 2026**.
+    - Net assets **[−28.8%]**, performance **plus 1.2**: a **USD 25m** **redemption**.
+    - The bank could **terminate** in a month we **made money**.
+- **Decision: the measure**
+  ? Gross is unfair to the fund.
+  ? Performance only ignores size.
+  ? The split gives two clean triggers.
+    - Options: **gross**, **performance only**, **split**.
+    - Bank's concern is **legitimate**: **fund size**.
+    - Choice: **split**: **performance trigger** plus **AUM floor**.
+- **Worst drawdowns**
+  ? Worst month: minus 17.
+  ? Worst three months: minus 27.9.
+  ? Worst year: about [minus 28].
+    - **1 month** **minus 17**.
+    - **3 months** **minus 27.9**.
+    - **12 months** **[−28.2]**.
+- **Testing the levels**
+  ? The bank's 25 percent hit twice.
+  ? The playbook fallback leaves 2.1 points.
+  ? Too thin for a vol fund.
+    - Bank's **25%** on 3 months: **hit twice**, **March 2023**, **March 2025**.
+    - Playbook **fallback** **30**: only **2.1 points** of **headroom**.
+    - **20** on 1 month: only **3 points**.
+- **Decision: the levels**
+  ? Rule: five points over the worst.
+  ? Result: 22, 35, 40.
+  ? Give on 12 months, hold on 3.
+    - Rule: at least **5 points** above the **worst**.
+    - Proposal: **22**, **35**, **40**.
+    - 3 months: **hold 35**. The data allows **nothing less**.
+    - 1 month: **25** to **22**, **not 20**.
+    - 12 months: **give 40**: something to **trade**.
+- **Floor and check**
+  ? Floor at 35 million.
+  ? About half of today's size.
+  ? COUNTIF shows zero hits.
+    - Today **[USD 71m]**, lowest **[USD 59m]**: floor at **USD 35m**.
+    - **COUNTIF** equals **zero**, zero, zero.
+
+## 18:00 — EMIR (back to Paragraph 11)
+- **Wrong frame**
+  ? It looks like a money point.
+  ? It is a legal rule.
+  ? Do not split the difference.
+    - Natural reaction: **trade it down**.
+- **Status of the fund**
+  ? Cayman fund, French manager.
+  ? EMIR Refit: financial counterparty.
+  ? So the margin rules apply.
+    - Managed by an **authorised** EU **AIFM**: **financial counterparty**, **EMIR Refit**.
+- **Threshold**
+  ? Margin must move from zero.
+  ? No threshold is allowed.
+  ? I delete the 10 million.
+    - **VM** from the **first euro**: **no threshold**.
+    - I **strike** it, I don't **trade** it.
+- **MTA**
+  ? The cap is 500,000 euros.
+  ? Dollars can go over it.
+  ? So cap it in euros too.
+    - Capped at **EUR 500k** per party.
+    - **USD 500k** can go **above** it if the **euro falls**: **cap** it in **euros**.
+- **Priority**
+  ? It blocks signing.
+  ? But it costs the bank nothing.
+  ? The rule binds them too.
+    - **Blocker**, but **costs nothing**: a rule that **binds both** of us.
+
+## 21:00 — Redline (track changes ON)
+- **NAV Decline**
+  ? New levels: 22, 35, 40.
+  ? Add back the redemptions.
+  ? Use the dealing day.
+    - **22 35 40**. Add back **redemptions**, take out **subscriptions**.
+    - Use the **dealing day**, not the **payment date**.
+- **NAV Floor**
+  ? A separate size trigger.
+  ? 35 million at month end.
+  ? Explain it with January 2026.
+    - **USD 35m**, as a **separate trigger**.
+    - Comment: the **January 2026** **example**.
+- **Suspension**
+  ? Deleting it will fail.
+  ? Accepting it hurts investors.
+  ? Carve out, 30 days max.
+    - Options: **delete**, **accept**, **carve out**.
+    - Carve out under the **offering memo**, max **30 days**.
+- **Key person**
+  ? Give 90 days.
+  ? Same as the memo.
+  ? The documents must agree.
+    - **90 days**: **same story** in **both documents**.
+- **Cross Default**
+  ? Not applicable to the fund.
+  ? Debt means borrowed money only.
+  ? Offer 3 percent of NAV as fallback.
+    - Options: **not applicable**, **percent of NAV**, **exclude derivatives**.
+    - N/A for the fund, back to **borrowed money**.
+    - Comment: fallback **3% of NAV**: a **landing zone**.
+- **AET and set-off**
+  ? AET off, unless the opinion needs it.
+  ? Delete the group set-off.
+  ? Fallback: mutual, two parties only.
+    - **Automatic Early Termination**: subject to the **netting opinion**.
+    - **Set-off** **deleted**. Fallback **reciprocal**, **parties only**.
+- **Paragraph 11**
+  ? Threshold zero for the bank.
+  ? MTA capped in euros.
+  ? Same for both sides.
+    - Bank threshold **zero**.
+    - **MTA**: **lesser** of **USD 500k** and **EUR 500k**.
+
+## 31:00 — Issues list (new Word document)
+- **Table**
+  ? Five short columns.
+  ? One line per issue.
+  ? The bank works from this.
+    - **Clause**, **bank**, **fund**, **priority**, **rationale**.
+- **Why rank**
+  ? Ten days only.
+  ? Fight on what matters.
+  ? Trade the rest.
+    - **Ten days**: not **seven fights** of **equal weight**.
+- **Priorities**
+  ? Three blockers first.
+  ? Two important points next.
+  ? Two points to give away.
+    - **Blocking**: **NAV triggers**, **CSA threshold**, **suspension**.
+    - **Important**: **Cross Default**, **key person**.
+    - **Tradeable**: **early termination**, **set-off**: our **currency**.
+- **Finish**
+  ? Sort by priority.
+  ? Blockers on top.
+  ? The CSA line says regulatory.
+    - **Sort** by **priority**.
+    - CSA rationale: **regulatory alignment**, not **fund request**.
+
+## 36:00 — Test
+- **Compare**
+  ? Compare the draft and my mark-up.
+  ? Each change needs a line.
+  ? Fix any orphan live.
+    - Bank's **draft** versus my **mark-up**.
+    - Each **change**, its **line**. **No orphan**, either way.
+    - Change **not logged**: that's what this **check** is for.
+- **Sheets**
+  ? My levels: zero hits.
+  ? The bank's levels: three hits.
+  ? The data backs my position.
+    - My triggers **zero hits**. Bank's levels **three hits**.
+- **Deliverable**
+  ? Show the issues list.
+  ? Show the redline.
+  ? Say it meets the goal.
+    - Show the final **issues list**: what the **goal** asked for.
+
+## 39:00 — Epilogue (no mouse, 4 minutes max)
+- **Verification**
+  ? Two checks done.
+  ? The past is not the future.
+  ? So I added a buffer.
+    - **Compare** and the **60-month test**.
+    - Limit: **two stresses**, not **all stresses**: hence the **5-point buffer**.
+- **Key decision**
+  ? I split the trigger.
+  ? Both sides get what they need.
+  ? So the bank can sign.
+    - **Split**, not **refuse**: **signable**.
+- **Surprise**
+  ? January 2026 looked normal.
+  ? Testing showed the trap.
+  ? Reading alone would miss it.
+    - **January 2026**, found by **testing**, not **reading**.
+- **Weak points**
+  ? The bank may refuse 22.
+  ? AET depends on the opinion.
+  ? The playbook needs an update.
+    - Bank may **push** on **22**. **AET** still **open**. **Playbook** needs **updating**.
+- **Advice**
+  ? Playbooks are a start.
+  ? Use the fund's own data.
+  ? Test every definition.
+    - A playbook is a **starting point**.
+    - **Defend thresholds** with **data**. **Test definitions** on a **real month**.
+- **Then stop**
+  ? Finish speaking first.
+  ? Then open the recorder.
+  ? Press Stop.
+    - **the recorder**, **Stop**.
+</script>
+<template id="t1-script"><h1>Script de narration — Task 1</h1><h2>Mode d&#x27;emploi</h2><p>Ce script n&#x27;est pas à lire. Il sert à comprendre ce que tu dis, pourquoi tu le dis et à quel moment. Chaque segment a trois parties : <strong>À l&#x27;écran</strong> (ce que tu fais), le texte parlé en anglais (en citation), et <strong>Intention</strong> (ce que le reviewer doit retenir).</p><p><strong>Le ton.</strong> C&#x27;est celui d&#x27;un senior qui travaille devant un collègue, pas celui d&#x27;un cours. Des phrases courtes, au présent, à la première personne : « I&#x27;m looking at… », « I&#x27;m not going to accept this because… ». Tu peux hésiter, te corriger ou dire « let me check that » : c&#x27;est crédible. Ce qui est éliminé au review, c&#x27;est le silence et la lecture.</p><p><strong>Le rythme.</strong> Environ 43 minutes. Ne lis jamais une clause en entier à voix haute : résume-la en une phrase pendant que tu la surlignes. Les consignes interdisent de lire un tableau valeur par valeur.</p><p><strong>Les quatre formules qui portent l&#x27;expertise.</strong> Pour chaque judgment call, la narration suit la même structure. Si tu ne retiens qu&#x27;une chose, c&#x27;est celle-ci :</p><ol><li><p><strong>Les options :</strong> « I have three options here: … »</p></li><li><p><strong>Le critère :</strong> « What decides it is … » (un chiffre, un texte, une contrainte)</p></li><li><p><strong>Le choix :</strong> « So I&#x27;m going with … »</p></li><li><p><strong>Le piège évité :</strong> « A less experienced negotiator would …, and that would … »</p></li></ol><p><strong>Les mots à ne jamais prononcer à l&#x27;écran :</strong> le nom de la plateforme, du projet et de l&#x27;outil qui a généré les fichiers. Pour les documents, dis « the bank&#x27;s draft », « the fund&#x27;s playbook ».</p><p><strong>Les chiffres à avoir en tête</strong> (ils apparaissent dans Sheets, mais tu dois les annoncer sans hésiter) : pires baisses de −17,0 % sur 1 mois, −27,9 % sur 3 mois et −28,2 % sur 12 mois ; janvier 2026 avec +1,2 % de performance, −28,8 % d&#x27;actif net et 25 M$ de rachats ; proposition 22 / 35 / 40 et plancher de 35 M$.</p><h2>0:00–2:00 — Opening statement</h2><p><strong>À l&#x27;écran :</strong> le document Goal seul, visible pendant toute l&#x27;introduction. Tu ne bouges presque pas la souris.</p><blockquote><p>Hi. In this task I&#x27;m acting as counsel to a Cayman volatility fund, Borée Volatility Fund, managed by a French authorised AIFM. The fund&#x27;s EU bank counterparty, Banque Septentrion, has just sent its first draft of the ISDA 2002 Schedule and the Paragraph 11 of a variation margin CSA. The first trade is planned in ten days, so I need to send back a full mark-up and an issues list now.</p><p>I&#x27;m starting from four documents: the bank&#x27;s draft, the fund&#x27;s negotiation playbook, an extract of the fund&#x27;s offering memorandum, and five years of monthly NAV data with subscriptions and redemptions. I&#x27;ll work mainly in Word, and use Google Sheets for the numbers.</p><p>The plan has four phases. First, a diagnosis: I read the draft against the playbook and I test the NAV triggers against the fund&#x27;s actual track record. Second, I decide a position on each clause. Third, I redline the Schedule and Paragraph 11. Fourth, I build a prioritised issues list and I test the result.</p><p>The decisions I expect to make: where to set the NAV triggers, and how to measure them; how far Cross Default should apply to the fund; what to do with a suspension termination event that conflicts with the offering memorandum; and whether the bank&#x27;s CSA threshold is a commercial point or a regulatory one. Then I&#x27;ll have to rank all of this, because ten days doesn&#x27;t leave room for seven fights of equal weight.</p><p>My constraints are the deadline, the playbook&#x27;s walk-away limits, EMIR, because the fund is a financial counterparty, and the fund&#x27;s own offering documents.</p><p>The result is accepted if two things are true: every change in the redline appears in the issues list, and none of the triggers I propose would have been hit over the last sixty months.</p><p>One principle for the whole exercise: the playbook tells me what the fund would like. The data tells me what the fund can live with. Where they disagree, the data wins.</p></blockquote><p><strong>Intention :</strong> le reviewer doit pouvoir cocher en deux minutes : objectif, inputs, apps, phases, décisions attendues, contraintes et critère d&#x27;acceptation. La dernière phrase donne le fil rouge, qu&#x27;on retrouvera dans l&#x27;épilogue.</p><h2>2:00–3:00 — Ouverture des fichiers</h2><p><strong>À l&#x27;écran :</strong> Fichier &gt; Ouvrir dans Word pour le draft, le playbook et l&#x27;offering memorandum. Dans Sheets, Fichier &gt; Importer pour le CSV. Retour au draft, puis Révision &gt; Suivi des modifications.</p><blockquote><p>I&#x27;m opening the three documents in Word, and importing the NAV history into Sheets. Before I touch anything in the bank&#x27;s draft, I switch on track changes, because everything I change has to be visible to the bank. I&#x27;ll keep the playbook open next to the draft.</p></blockquote><p><strong>Intention :</strong> une transition courte. Les consignes exigent de charger les fichiers à l&#x27;écran depuis une application vide ; ne commente rien d&#x27;autre.</p><h2>3:00–11:00 — Diagnostic dans Word</h2><p><strong>À l&#x27;écran :</strong> tu parcours le Schedule de haut en bas, le playbook à côté. Pour chaque écart : tu surlignes la clause, puis Révision &gt; Nouveau commentaire, une ligne seulement. Tu ne rédiges encore aucune contre-proposition.</p><p><strong>1. Cross Default (Part 1)</strong></p><blockquote><p>Part 1, Cross Default. It applies to both parties, with a threshold of one million dollars for the fund. And the definition of Specified Indebtedness has been extended to cover derivatives transactions. By default, that definition covers borrowed money. The fund doesn&#x27;t borrow, so on the default definition Cross Default would almost never bite. With derivatives included, a margin dispute with our prime broker, or with any other ISDA counterparty, could give this bank a right to terminate everything. And one million is below the playbook&#x27;s walk-away of two million. I&#x27;m flagging this; I&#x27;ll decide the fix once I&#x27;ve seen the rest.</p></blockquote><p><em>Commentaire Word :</em> « Below walk-away. Spec. Indebtedness extended to derivatives: imports risk from all other counterparties. »</p><p><strong>2. Automatic Early Termination</strong></p><blockquote><p>Automatic Early Termination applies to the fund only. AET is there to protect netting where the insolvency law of a party requires it. For a Cayman fund, I&#x27;d want to see that the netting opinion actually requires it before accepting. Otherwise it means the book can terminate without notice, possibly before the bank itself knows. Flagging.</p></blockquote><p><strong>3. Additional Termination Events</strong></p><blockquote><p>Now the Additional Termination Events. Three of them, all on the fund.</p><p>NAV decline: fifteen percent over one month, twenty-five over three, thirty-five over twelve. And look at the definition: it&#x27;s measured on total net assets, as published, with no adjustment for subscriptions or redemptions. I&#x27;m going to come back to that with the data, because I suspect this definition does something the bank didn&#x27;t really intend.</p><p>Key person: Paul Ardent stops being involved, termination right immediately, no replacement period.</p><p>Suspension of redemptions, for any reason.</p></blockquote><p><em>Commentaires Word :</em> « NAV decline: gross net assets, no flow adjustment. Test against data. » ; « Key person: no cure period. » ; « Suspension: for any reason. Check offering memorandum. »</p><p><strong>4. Set-off</strong></p><blockquote><p>Set-off extended to the bank&#x27;s affiliates, one way only. Section 6(f) only works between the two parties. Extending it to affiliates is fragile in an insolvency anyway, because there is no mutuality of debts, and here it&#x27;s not even reciprocal. Flagging.</p></blockquote><p><strong>5. L&#x27;offering memorandum (passe sur l&#x27;autre document)</strong></p><p><strong>À l&#x27;écran :</strong> tu ouvres l&#x27;extrait de l&#x27;offering memorandum, tu surlignes la clause de suspension et la clause key person.</p><blockquote><p>Let me check the two ATEs against the offering memorandum. Suspension: the directors can suspend the NAV and redemptions if markets are closed or seriously disrupted, or if assets can&#x27;t be valued. So the bank&#x27;s ATE would turn a right that the fund&#x27;s own documents give to the directors into a termination event. And it would bite exactly in a market crisis, which is precisely when the fund can least afford to lose its hedges.</p><p>Key person: the offering memorandum gives the manager ninety days to propose a replacement, and investors can redeem without the gate during that period. The playbook&#x27;s fallback says sixty days. So the playbook isn&#x27;t aligned with the fund&#x27;s own documents, and it says nothing at all about suspension. That&#x27;s my first sign that I can&#x27;t just apply the playbook line by line.</p></blockquote><p><strong>6. Paragraph 11</strong></p><blockquote><p>Last part, Paragraph 11. Threshold for the fund: zero. Threshold for the bank: ten million dollars, as long as it&#x27;s rated A-minus. Minimum transfer amount: five hundred thousand dollars for the bank. I&#x27;m flagging the threshold, and I&#x27;ll come back to it, because I don&#x27;t think this is a commercial point at all.</p></blockquote><table class="clair"><tr><th>En clair : Cross Default et Specified Indebtedness</th></tr><tr><td>Le Cross Default permet à la banque de résilier cet ISDA si le fonds fait défaut sur une <strong>autre dette</strong>. Par défaut, « dette » veut dire <strong>argent emprunté</strong>. Si on y ajoute les <strong>dérivés</strong>, un simple litige d&#x27;appel de marge avec un autre broker peut faire tomber cet ISDA.</td></tr></table><table class="clair"><tr><th>En clair : Automatic Early Termination (AET)</th></tr><tr><td>Avec l&#x27;AET, la faillite d&#x27;une partie <strong>résilie tout automatiquement</strong>, sans notification. Ce n&#x27;est utile que si le droit de la faillite de cette partie <strong>bloquerait sinon le netting</strong>. Sinon, on perd la main sur le moment de la résiliation.</td></tr></table><table class="clair"><tr><th>En clair : set-off étendu aux filiales</th></tr><tr><td>Le set-off permet de <strong>compenser</strong> ce que la banque doit au fonds avec ce que le fonds lui doit. L&#x27;étendre aux <strong>filiales</strong> de la banque revient à compenser des dettes entre <strong>personnes différentes</strong>. En cas de faillite, un liquidateur peut le contester.</td></tr></table><p><strong>Intention :</strong> montrer une lecture experte et rapide. Chaque écart est identifié en une ou deux phrases avec sa conséquence concrète. Le reviewer voit que tu repères les problèmes sans aide, et tu annonces trois suspens (VL, suspension, Threshold) qui seront résolus plus loin : c&#x27;est ce qui relie les phases entre elles.</p><h2>11:00–18:00 — Les données dans Sheets (judgment calls 1 et 2)</h2><p><strong>À l&#x27;écran :</strong> passage dans Sheets, sur l&#x27;historique importé.</p><blockquote><p>Now I want to test the bank&#x27;s NAV triggers against what actually happened to this fund. I have sixty months, December 2021 to November 2026: monthly performance, NAV per share, subscriptions, redemptions and net assets.</p></blockquote><p><strong>À l&#x27;écran :</strong> colonne G, baisse brute sur 1 mois <code>=F3/F2-1</code>, recopiée vers le bas.</p><blockquote><p>First, the bank&#x27;s own measure: the change in total net assets month on month, which is what the draft says.</p></blockquote><p><strong>À l&#x27;écran :</strong> colonne H, baisse ajustée des flux <code>=(F3+E3-D3)/F2-1</code>.</p><blockquote><p>Second, the same thing adjusted for flows: I add back the redemptions and take out the subscriptions. As you can see, it&#x27;s identical to the monthly performance column. That makes sense: it&#x27;s the measure of what the management actually did, not of who came in or out.</p></blockquote><p><strong>À l&#x27;écran :</strong> filtre ou mise en forme conditionnelle sur G ≤ −15 %. Deux lignes ressortent : février 2023 et janvier 2026. Tu cliques sur janvier 2026.</p><blockquote><p>Now look at January 2026. Net assets go from 83.4 million to 59.4 million: minus 28.8 percent. Under the bank&#x27;s definition, that&#x27;s way past the fifteen percent one-month trigger, so the bank could have terminated the whole book. But the performance that month was plus 1.2 percent. What happened is a 25 million dollar redemption: one institutional investor leaving. So the bank&#x27;s definition would let it terminate the fund in a month where the fund made money, at the worst possible moment, while the fund is paying out a large redemption.</p><p>I don&#x27;t think the bank meant that. But I also don&#x27;t think I should simply delete their concern. A fund that shrinks fast is a genuine credit concern: less capital to absorb losses, and a risk of a redemption spiral. So I have three options. Accept gross net assets, which I just showed doesn&#x27;t work. Switch to performance only, which the bank will refuse, and reasonably so. Or split it in two: a performance trigger adjusted for flows, which measures how the fund is managed, and a separate absolute floor on net assets, which measures its size. I&#x27;m going with the split. It answers the bank&#x27;s real concern, and it removes the false trigger.</p></blockquote><table class="clair"><tr><th>En clair : actif net brut ou ajusté des flux</th></tr><tr><td>L&#x27;actif net <strong>brut</strong> baisse quand le fonds perd de l&#x27;argent, <strong>mais aussi</strong> quand des investisseurs sortent. La mesure <strong>ajustée</strong> remet les rachats et retire les souscriptions : il ne reste que la <strong>performance</strong>. En janvier 2026, l&#x27;actif net brut baisse de 28,8 % alors que la performance est de +1,2 %.</td></tr></table><p><strong>Intention :</strong> c&#x27;est le moment fort de la vidéo (judgment call 2). Le chiffre apparaît avant la décision, les trois options sont nommées, et tu reconnais l&#x27;intérêt légitime de la banque. C&#x27;est ce qui distingue un négociateur senior d&#x27;un junior qui supprime la clause.</p><p><strong>À l&#x27;écran :</strong> colonnes I (glissant 3 mois) et J (glissant 12 mois) avec <code>=PRODUCT(ARRAYFORMULA(1+B2:B4))-1</code>, recopiées. Puis <code>=MIN()</code> sur G, I et J.</p><blockquote><p>Now the levels. Rolling three-month and twelve-month performance. The worst one-month drop is minus 17 percent, in February 2023. The worst three months is minus 27.9 percent, in March 2023. The worst twelve months is minus 28.2 percent.</p></blockquote><p><strong>À l&#x27;écran :</strong> <code>=COUNTIF(I:I;&quot;&lt;=-0,25&quot;)</code>, puis <code>&quot;&lt;=-0,3&quot;</code>, puis <code>&quot;&lt;=-0,35&quot;</code>. La mise en forme conditionnelle met en rouge les dépassements.</p><blockquote><p>The bank&#x27;s twenty-five percent on three months: hit twice, in March 2023 and March 2025, on pure performance. So the bank&#x27;s levels don&#x27;t work for this fund even with a clean definition.</p><p>Now the playbook. Its preferred position is 25, 35, 45; its fallback is 20, 30, 40. Thirty percent on three months has never been hit, but our worst was minus 27.9. That&#x27;s 2.1 points of headroom. In a volatility fund, that&#x27;s one bad week. Twenty percent on one month: three points above our worst. If I concede to the playbook fallback, I&#x27;m signing a trigger that will very probably be hit in the next stress.</p><p>So I&#x27;m setting a rule instead of following the playbook: at least five points of headroom above the worst historical drawdown on each period. That&#x27;s more than one monthly standard deviation, which is about 3.9 percent here. Which gives me: twenty-two percent on one month, thirty-five on three months, forty on twelve months.</p><p>On three months, I hold the playbook&#x27;s preferred position, because the data doesn&#x27;t allow anything less. On one month, I move from twenty-five to twenty-two, but not down to twenty. On twelve months, I can give the bank the playbook fallback of forty, because we have almost twelve points of headroom. That gives me something to concede, which matters with a ten-day deadline.</p><p>And for the floor: net assets are 71.3 million today; the lowest they&#x27;ve been is 59.4 million. A floor at 35 million, about half of today&#x27;s size, covers a real collapse of the fund without being triggered by one redemption.</p></blockquote><p><strong>À l&#x27;écran :</strong> les trois COUNTIF avec les seuils 22 / 35 / 40 renvoient 0.</p><blockquote><p>And as a check: with 22, 35 and 40 on adjusted performance, zero hits in sixty months.</p></blockquote><table class="clair"><tr><th>En clair : baisse glissante, marge et écart-type</th></tr><tr><td><strong>Baisse glissante sur 3 mois</strong> : on calcule la performance cumulée de chaque fenêtre de 3 mois consécutifs, et on garde la pire. <strong>Marge (headroom)</strong> : l&#x27;écart entre le seuil et la pire baisse vécue. <strong>Écart-type mensuel</strong> : l&#x27;amplitude d&#x27;un mois « normal », ici environ 3,9 % ; une marge de 5 points couvre donc plus qu&#x27;un mauvais mois ordinaire.</td></tr></table><table class="clair"><tr><th>En clair : COUNTIF</th></tr><tr><td>COUNTIF compte les mois où la baisse dépasse le seuil testé. <strong>0</strong> veut dire que le trigger ne se serait <strong>jamais déclenché</strong> en 60 mois.</td></tr></table><p><strong>Intention :</strong> judgment call 1. Le 22 % n&#x27;est dans aucun document : c&#x27;est ton calibrage, et il faut qu&#x27;on le voie naître. La règle explicite des 5 points rend la décision défendable devant la banque et lisible pour le reviewer. Le fait de concéder là où les données le permettent montre que tu négocies, pas seulement que tu protèges le fonds.</p><h2>18:00–21:00 — Le point EMIR (judgment call 5)</h2><p><strong>À l&#x27;écran :</strong> retour dans Word, Paragraph 11, sur le commentaire laissé au Threshold.</p><blockquote><p>Back to Paragraph 11 and the bank&#x27;s ten million dollar threshold. The natural reaction is to treat it as a commercial point: ask for zero, settle at five. I don&#x27;t think that&#x27;s the right frame.</p><p>The fund is a Cayman AIF, but it&#x27;s managed by a French AIFM authorised under the AIFMD. Since EMIR Refit, an AIF managed by an authorised EU AIFM is a financial counterparty, wherever the fund is established. The bank is an EU credit institution. So this is a trade between two financial counterparties, and variation margin has to be exchanged in full, with no threshold. A ten million threshold for the bank isn&#x27;t something I trade down. It&#x27;s something I strike, and the bank&#x27;s own compliance team will agree once it&#x27;s pointed out.</p><p>Same logic for the minimum transfer amount. Under the margin rules, each party&#x27;s MTA is capped at five hundred thousand euros. The bank has written five hundred thousand dollars. Today that&#x27;s under the cap, but if the euro weakens against the dollar, five hundred thousand dollars can go above five hundred thousand euros. So I&#x27;ll cap it: the lesser of five hundred thousand dollars and the dollar equivalent of five hundred thousand euros.</p><p>In terms of priority, it&#x27;s a blocker, but it costs nothing in the negotiation: I&#x27;m not asking the bank for a concession, I&#x27;m aligning the document with a rule that binds them as well. I&#x27;ll present it that way in the issues list.</p></blockquote><table class="clair"><tr><th>En clair : pourquoi le Threshold est un point EMIR</th></tr><tr><td>Depuis EMIR Refit, un FIA géré par une <strong>SGP européenne agréée</strong> est une <strong>contrepartie financière</strong>, même s&#x27;il est caïmanais. Entre deux contreparties financières, la <strong>marge de variation s&#x27;échange sans seuil</strong> : un Threshold de 10 M$ n&#x27;est pas permis.</td></tr></table><table class="clair"><tr><th>En clair : le MTA en dollars</th></tr><tr><td>Le <strong>MTA</strong> est le montant minimum en dessous duquel on ne fait pas d&#x27;appel de marge. EMIR le <strong>plafonne à 500 000 €</strong> par partie. Un MTA de 500 000 <strong>dollars</strong> peut dépasser ce plafond si l&#x27;euro baisse face au dollar : il faut le plafonner <strong>en euros</strong>.</td></tr></table><p><strong>Intention :</strong> judgment call 5, première partie. Le reviewer doit entendre la bascule : « point commercial » devient « point réglementaire ». La remarque sur le change euro-dollar montre une lecture fine d&#x27;un chiffre qui paraît conforme. La phrase sur le coût de négociation nul prépare la hiérarchie de l&#x27;issues list.</p><h2>21:00–31:00 — Le redline</h2><p><strong>À l&#x27;écran :</strong> suivi des modifications activé dans le draft. Tu tapes les contre-propositions directement dans les clauses et tu ajoutes un commentaire d&#x27;une ligne pour la banque sur chaque changement important. Narre pendant que tu tapes, sans dicter mot à mot.</p><p><strong>1. NAV Decline et NAV Floor</strong></p><blockquote><p>I&#x27;m rewriting the NAV Decline definition. Twenty-two, thirty-five and forty percent over one, three and twelve months. And the key words: the net asset value at the end of the period is increased by all redemptions and decreased by all subscriptions with a dealing day in that period. I&#x27;m using the dealing day, not the payment date, because a redemption dealt at the end of January and paid in February would otherwise fall in the wrong period and distort the measure.</p><p>Then a separate NAV Floor: net assets below thirty-five million dollars at any month-end. That&#x27;s the size risk, kept separate.</p></blockquote><p><em>Commentaire pour la banque :</em> « Flow-adjusted measure avoids a termination right triggered by a single redemption (e.g. Jan. 2026: +1.2% performance, −28.8% net assets). Size risk covered by the new NAV Floor. »</p><blockquote><p>I&#x27;m putting the January 2026 example in the comment. It&#x27;s the most convincing argument I have, and it shows the bank that the change isn&#x27;t cosmetic.</p></blockquote><p><strong>2. Suspension of Redemptions</strong></p><blockquote><p>Suspension. I have three options: delete the ATE, accept it as is, or carve out suspensions made under the offering memorandum. Deleting it, the bank will refuse: a fund that suspends indefinitely is a real problem for them. Accepting it as is means the fund loses its hedges at the exact moment the offering memorandum allows it to protect investors. So I&#x27;m carving out: a suspension declared by the directors in accordance with the offering memorandum doesn&#x27;t trigger the ATE, as long as it doesn&#x27;t last more than thirty consecutive days. The time limit is what makes it acceptable to the bank.</p></blockquote><p><strong>3. Key Person</strong></p><blockquote><p>Key person: I&#x27;m adding a ninety-day replacement period. Not the playbook&#x27;s sixty, ninety, because that&#x27;s what the offering memorandum gives investors. If the ISDA is tighter than the fund&#x27;s own documents, the bank could terminate while the investors are still being told the manager has time to find a replacement. The two documents have to tell the same story.</p></blockquote><p><strong>4. Cross Default (judgment call 3)</strong></p><blockquote><p>Cross Default. My options: disapply it for the fund; keep it with a threshold based on NAV; or keep it but take derivatives out of Specified Indebtedness. The fund doesn&#x27;t borrow money, so in substance Cross Default only imports the risk of our other counterparties. I&#x27;m going for not applicable to the fund, and I&#x27;m restoring the standard definition of Specified Indebtedness anyway.</p><p>In the comment, I&#x27;m giving the bank my fallback in advance: three percent of NAV with derivatives excluded. That&#x27;s deliberate. With ten days, I want the bank to see a landing zone straight away rather than spend a round on it.</p></blockquote><p><strong>5. AET, set-off, Paragraph 11</strong></p><blockquote><p>AET: not applicable to either party, subject to the Cayman netting opinion. If the opinion requires it, I&#x27;ll accept it, and I say so in the comment.</p><p>Set-off: deleted. Fallback in the comment: reciprocal and limited to the two parties.</p><p>Paragraph 11: bank&#x27;s threshold zero, and the minimum transfer amount capped at the lesser of five hundred thousand dollars and the dollar equivalent of five hundred thousand euros, for both parties.</p></blockquote><table class="clair"><tr><th>En clair : dealing day</th></tr><tr><td>Le <strong>dealing day</strong> est la date de VL à laquelle un rachat est exécuté. Le <strong>paiement</strong> arrive souvent quelques jours plus tard. Si l&#x27;on rattache le rachat à la date de paiement, il tombe dans le <strong>mauvais mois</strong> et fausse la mesure.</td></tr></table><table class="clair"><tr><th>En clair : carve-out</th></tr><tr><td>Un <strong>carve-out</strong> est une <strong>exception</strong> insérée dans une clause. Ici, une suspension décidée <strong>conformément à l&#x27;offering memorandum</strong> ne déclenche pas l&#x27;ATE, tant qu&#x27;elle dure <strong>moins de 30 jours</strong>.</td></tr></table><table class="clair"><tr><th>En clair : donner une « landing zone »</th></tr><tr><td>Annoncer sa <strong>position de repli</strong> dès le premier tour, dans un commentaire, évite un <strong>aller-retour</strong> de négociation. Avec 10 jours de délai, c&#x27;est un gain de temps décisif.</td></tr></table><p><strong>Intention :</strong> chaque modification est justifiée en une phrase pendant que tu tapes. Les commentaires pour la banque contiennent des arguments et des positions de repli : c&#x27;est le savoir-faire de négociation qu&#x27;un junior n&#x27;a pas (donner une zone d&#x27;atterrissage pour gagner un tour). Le Cross Default est le troisième judgment call : il faut entendre clairement les trois options.</p><h2>31:00–36:00 — L&#x27;issues list (judgment call 5, suite)</h2><p><strong>À l&#x27;écran :</strong> nouveau document Word. Insertion &gt; Tableau à six colonnes : N°, Clause, Bank&#x27;s draft, Fund&#x27;s position, Priority, Rationale. Tu remplis les sept lignes en résumant, sans recopier les clauses.</p><blockquote><p>Now the issues list. This is what the bank&#x27;s negotiator will actually work from, so it has to be short, ranked, and self-explanatory. Six columns: the clause reference, what the bank proposed, our position, the priority, and one line of rationale.</p><p>On priorities. Ten days before the first trade, I can&#x27;t send seven points of equal weight. If I do, the bank negotiates them one by one and we miss the trade date. So I&#x27;m ranking them.</p><p>Blocking: the NAV triggers and their measure, the CSA threshold and MTA, and the suspension carve-out. Those three are the ones where signing the bank&#x27;s version could cost the fund its hedges in a stress, or put the document in breach of EMIR.</p><p>Important: Cross Default and the key person period. Real risks, but I&#x27;ve already offered a fallback on Cross Default, and the key person point is a simple alignment with the offering memorandum.</p><p>Tradeable: AET, subject to the netting opinion, and set-off. Those are my currency. I&#x27;d rather give them up than move on the three-month trigger.</p></blockquote><p><strong>À l&#x27;écran :</strong> sélection du tableau, Disposition &gt; Trier, par la colonne Priority.</p><blockquote><p>I&#x27;m sorting the table by priority, so the bank reads the blockers first.</p><p>One more thing on the CSA line. In the rationale I&#x27;m writing &quot;regulatory alignment, EMIR VM rules&quot; rather than &quot;fund request&quot;. The wording matters: the bank&#x27;s negotiator can pass it straight to their compliance team instead of treating it as a give.</p></blockquote><table class="clair"><tr><th>En clair : monnaie d&#x27;échange</th></tr><tr><td>Ce sont les points qu&#x27;on est <strong>prêt à céder</strong> (ici l&#x27;AET et le set-off) pour obtenir les <strong>points bloquants</strong>. Les annoncer comme tels montre à la banque où se trouve le vrai enjeu.</td></tr></table><p><strong>Intention :</strong> la hiérarchisation est la deuxième partie du judgment call 5 et la contrainte de délai qui mord. Le reviewer doit entendre pourquoi un point est bloquant (le coût en cas de stress ou la non-conformité), et qu&#x27;il existe une monnaie d&#x27;échange délibérée. La remarque sur la formulation de la ligne CSA montre une technique de négociation concrète.</p><h2>36:00–39:00 — Le test</h2><p><strong>À l&#x27;écran :</strong> enregistre ta version du draft. Révision &gt; Comparer &gt; Comparer des documents : document d&#x27;origine = le draft de la banque, document révisé = ta version. L&#x27;issues list est ouverte à côté.</p><blockquote><p>Now the check. I compare the bank&#x27;s original draft with my mark-up, so that I see every change as the bank will see it, not as I remember making it.</p></blockquote><p><strong>À l&#x27;écran :</strong> tu parcours les modifications du Compare une par une. Pour chacune, tu montres la ligne correspondante de l&#x27;issues list.</p><blockquote><p>NAV Decline: line one. NAV Floor: also line one. Suspension: line three. Key person: line five. Cross Default and Specified Indebtedness: line four. AET: line six. Set-off: line seven. Threshold and MTA: line two.</p><p>Every change has a line, and every line has a change. No orphan in either direction. That&#x27;s the first acceptance criterion.</p></blockquote><p><em>Si le Compare fait apparaître une modification oubliée (une virgule déplacée, un mot changé) :</em></p><blockquote><p>Here&#x27;s one I didn&#x27;t log: […]. It&#x27;s purely editorial, so I&#x27;m adding a line at the bottom as &quot;drafting&quot;, rather than leaving the bank to discover it.</p></blockquote><p><em>C&#x27;est crédible et cela prouve que le test sert à quelque chose : ne le cache pas.</em></p><p><strong>À l&#x27;écran :</strong> retour rapide dans Sheets, sur les trois COUNTIF avec 22 / 35 / 40.</p><blockquote><p>Second criterion: none of the triggers I&#x27;m proposing would have been hit over sixty months, on the adjusted measure. Zero, zero, zero. And the bank&#x27;s own levels: three hits.</p></blockquote><p><strong>À l&#x27;écran :</strong> ouvre l&#x27;issues list finale, en plein écran.</p><blockquote><p>So the deliverable: a redlined Schedule and Paragraph 11, with comments to the bank on each significant change, and a ranked issues list ready to send. That&#x27;s what the goal asked for.</p></blockquote><table class="clair"><tr><th>En clair : la fonction Comparer de Word</th></tr><tr><td>Elle met deux versions côte à côte et montre <strong>toutes les différences</strong>, y compris celles qu&#x27;on a oubliées. C&#x27;est <strong>la vue qu&#x27;aura la banque</strong>, d&#x27;où son intérêt pour le test.</td></tr></table><p><strong>Intention :</strong> le test doit être fait vraiment, pas affirmé. Le parcours du Compare ligne par ligne correspond exactement à l&#x27;exemple Legal « strong » des consignes. Termine en montrant le livrable final, comme les consignes l&#x27;exigent avant l&#x27;épilogue.</p><h2>39:00–43:00 — L&#x27;épilogue (4 minutes maximum)</h2><p><strong>À l&#x27;écran :</strong> l&#x27;issues list reste affichée. Tu ne touches plus à la souris. Tu ne rejoues pas les étapes : tu réfléchis sur le travail.</p><blockquote><p>Let me step back on what I&#x27;ve done.</p><p>How I verified it: the Compare shows that every change is in the issues list and every line in the list has a change. And the triggers I&#x27;m proposing would not have been hit over sixty months. But I want to be clear about the limit of that test. Sixty months contain two stress episodes, not every possible stress. That&#x27;s exactly why I didn&#x27;t calibrate on the historical worst, but added five points of headroom on top.</p><p>The key decision was not to refuse the bank&#x27;s NAV trigger, but to split it. The bank has a legitimate concern about the fund shrinking; the fund has a legitimate concern about being terminated because one investor leaves. One definition can&#x27;t serve both. Two triggers can. That&#x27;s what makes the counter-proposal signable rather than just protective.</p><p>The unexpected part was January 2026. The bank&#x27;s definition looked completely standard until I ran it against the data, and saw it would have allowed termination in a month where the fund made money. I wouldn&#x27;t have found that by reading the clause, only by testing it.</p><p>Weaknesses: the bank may well push back on twenty-two percent over one month. If it does, I have room to move on the twelve-month trigger, but not on three months. AET is still open until I&#x27;ve checked the Cayman netting opinion. And the playbook itself needs updating: it says nothing about how NAV is measured, nothing about suspension, and nothing about EMIR.</p><p>If I had to give one piece of advice to someone less experienced: a playbook is a starting point, not an answer. Every threshold should be defended with the fund&#x27;s own data, and every definition should be tested against a real month before you sign it.</p></blockquote><p><strong>Intention :</strong> couvrir les questions suggérées par les consignes (vérification, limites, décision clé, moment inattendu, faiblesses, conseil) en moins de 4 minutes. Le dernier paragraphe reprend le fil rouge de l&#x27;introduction : data versus playbook. Ensuite seulement, tu ramènes l&#x27;enregistreur au premier plan pour arrêter l&#x27;enregistrement.</p><h2>Phrases de secours</h2><p>Si quelque chose ne se passe pas comme prévu, ne coupe pas et ne recommence pas : une petite difficulté gérée à voix haute est crédible. Ces phrases te permettent de continuer naturellement.</p><table><tr><th>Situation</th><th>Ce que tu peux dire</th></tr><tr><td>Une formule Sheets renvoie une erreur</td><td>« That&#x27;s a separator issue, let me fix the formula. » Puis tu corriges calmement.</td></tr><tr><td>Un chiffre affiché diffère légèrement de tes notes</td><td>« Slightly different from what I expected, the conclusion doesn&#x27;t change: the headroom is still under three points. »</td></tr><tr><td>Tu cherches une clause dans le draft</td><td>« Let me find where the bank put the set-off language. » Utilise Édition &gt; Rechercher plutôt qu&#x27;un raccourci.</td></tr><tr><td>Tu perds le fil</td><td>« Let me come back to the list of points I flagged. » Puis retour aux commentaires Word.</td></tr><tr><td>Le Compare montre un écart inattendu</td><td>« Good, that&#x27;s exactly what this check is for. » Puis tu l&#x27;ajoutes à l&#x27;issues list.</td></tr><tr><td>Tu te rends compte d&#x27;une erreur dans ta rédaction</td><td>« Actually, I want to change that wording, because… » Une correction expliquée montre du jugement.</td></tr></table></template>
+<template id="t1-dossier"><h1 id="task-1-négociation-isdacsa-contre-playbook-dossier-de-préparation">Task 1 « Négociation ISDA/CSA contre playbook » : dossier de préparation</h1>
+<p><time data-atom="date" datetime="2026-11-30">2026-11-30</time> · Stanislas</p>
+<h2 id="synthèse-et-stratégie-de-validation">Synthèse et stratégie de validation</h2>
+<p>La task négocie le premier draft d&#39;ISDA 2002 et de CSA envoyé par une banque à un fonds caïmanais de volatilité fictif, contre le playbook du fonds et ses propres données. Elle produit un redline, une issues list hiérarchisée et une contre-proposition de triggers calibrée sur 60 mois de VL : 22 % sur 1 mois, 35 % sur 3 mois et 40 % sur 12 mois, en performance ajustée des flux, plus un plancher d&#39;actif net de 35 M$.</p>
+<p><strong>Pourquoi elle passe la barre.</strong> C&#39;est presque mot pour mot l&#39;exemple Legal « strong » des consignes (un redline contre un playbook, puis la vérification que chaque écart figure dans l&#39;issues list), avec trois éléments qui montrent plusieurs années d&#39;expérience :</p>
+<ul><li><p><strong>Les données renversent le playbook.</strong> Le repli du playbook sur 1 mois (20 %) ne laisse que 3 points au-dessus du pire mois historique (−17 %). Celui sur 3 mois (30 %) n&#39;en laisse que 2,1 au-dessus de la pire baisse (−27,9 %). Tu refuses donc ces replis là où les données l&#39;interdisent, et tu concèdes là où elles le permettent.</p></li><li><p><strong>La mesure des flux.</strong> La définition de la banque aurait déclenché un ATE en janvier 2026, un mois où le fonds a gagné 1,2 % : un rachat de 25 M$ a fait baisser l&#39;actif net de 28,8 %.</p></li><li><p><strong>Un point réglementaire déguisé en point commercial.</strong> Le Threshold de 10 M$ de la banque dans le CSA n&#39;est pas conforme à EMIR.</p></li></ul>
+<p><strong>Les cinq règles pour être validé du premier coup :</strong></p>
+<ol><li><p><strong>L&#39;analyse se fait en direct.</strong> Les inputs ne contiennent ni le calcul des baisses ni les positions de contre-proposition.</p></li><li><p><strong>Chaque décision est dite en entier :</strong> options, critère (le chiffre ou le texte), choix, et ce qu&#39;un junior ferait.</p></li><li><p><strong>La contrainte mord à l&#39;écran :</strong> le chiffre qui disqualifie le repli du playbook apparaît avant que tu t&#39;en écartes.</p></li><li><p><strong>Word reste majoritaire :</strong> Sheets ne sert qu&#39;aux calculs, environ 7 minutes.</p></li><li><p><strong>Les judgment calls annoncés dans la plateforme sont tous visibles</strong> dans la vidéo, dans le même ordre logique.</p></li></ol>
+<h2 id="fiche-projet">Fiche projet prête à coller</h2>
+<p>Les champs sont rédigés en anglais, la langue des consignes et des reviewers. Le nouveau champ obligatoire (au moins trois judgment calls anticipés) contient cinq décisions : la marge de sécurité est volontaire.</p>
+<h3 id="goal">Goal</h3>
+<p>Negotiate a bank&#39;s first-draft ISDA 2002 Schedule and VM CSA Paragraph 11 on behalf of a Cayman volatility fund, against the fund&#39;s negotiation playbook and its 60-month NAV history, and deliver a redline, a counter-proposal of NAV triggers calibrated on the fund&#39;s own data, and a prioritised issues list ready to send to the bank before the first trade date.</p>
+<h3 id="apps">Apps</h3>
+<ul><li><p><strong>Main app :</strong> Microsoft Word (suivi des modifications, commentaires, Compare). À vérifier dans la liste des applications autorisées ; si Word n&#39;est pas autorisé comme main app pour ton domaine, passe sur Adobe Acrobat Pro.</p></li><li><p><strong>Supporting apps :</strong> Google Sheets (baisses glissantes de VL et test des seuils).</p></li></ul>
+<h3 id="chain">Chain</h3>
+<ul><li><p><strong>Option :</strong> Start of a chain — Head start.</p></li><li><p><strong>Starting input :</strong> A bank&#39;s first-draft Schedule and Paragraph 11 containing several off-market, dealer-friendly positions; the fund&#39;s one-page negotiation playbook; an extract of the fund&#39;s offering memorandum; and its 60-month NAV history with subscriptions and redemptions. This is the realistic pack fund counsel receives before a new trading relationship, and none of it has been reviewed yet.</p></li><li><p><strong>Chain vision :</strong> (2) the bank asks for an Independent Amount on a new total return swap: structuring the collateral (VM by title transfer, IA pledged) against counterparty limits; (3) answering the bank&#39;s counter mark-up on this redline and closing the execution version; (4) a NAV trigger dispute when the fund approaches a threshold.</p></li></ul>
+<h3 id="expertise">Expertise</h3>
+<p><strong>What decisions require 2+ years of experience?</strong> Calibrating NAV triggers on the fund&#39;s own volatility instead of applying the playbook; splitting the bank&#39;s NAV decline trigger into a flow-adjusted performance trigger and an absolute AUM floor; scoping Cross Default and Specified Indebtedness so that a derivatives margin dispute elsewhere cannot terminate this ISDA; carving the offering memorandum&#39;s suspension right out of the suspension ATE; and treating the bank&#39;s CSA threshold as an EMIR compliance point rather than a commercial one.</p>
+<p><strong>Why?</strong> These calls depend on how the clauses behave in a stress event, which you learn from closing out and defending real ISDAs: how redemptions interact with NAV triggers, how cross-default spreads through a fund&#39;s counterparties, and which CSA terms are mandatory once a fund is a financial counterparty under EMIR.</p>
+<p><strong>How would a non-expert fail?</strong> They would copy the playbook&#39;s fallbacks (20% over one month, 30% over three), which the data shows sit only 3 and 2.1 points above the fund&#39;s worst historical drawdowns. They would accept a NAV definition that would have triggered termination in January 2026, a month when the fund made 1.2%. They would negotiate the bank&#39;s 10m threshold as a commercial point. And they would not see that the suspension ATE turns a right granted by the fund&#39;s own documents into a termination event.</p>
+<h3 id="anticipated-judgment-calls-nouveau-champ-obligatoire">Anticipated judgment calls (nouveau champ obligatoire)</h3>
+<ol><li><p><strong>NAV trigger levels.</strong> Decide, for each period (1, 3 and 12 months), whether to accept the bank&#39;s level, the playbook&#39;s preferred or fallback level, or a level calibrated on data. Guided by the fund&#39;s worst rolling drawdowns (−17.0%, −27.9%, −28.2%), a minimum 5-point buffer above the historical worst, and the need to concede somewhere before the first trade date.</p></li><li><p><strong>NAV measurement.</strong> Decide whether to accept total AUM as the measure, switch to flow-adjusted performance, or split the trigger into a performance trigger plus an absolute AUM floor. Guided by the finding that a 25m redemption in January 2026 caused a −28.8% AUM drop while performance was +1.2%, and by the bank&#39;s legitimate concern about fund size.</p></li><li><p><strong>Cross Default scope.</strong> Decide between disapplying Cross Default to the fund, a NAV-based threshold, or excluding derivatives from Specified Indebtedness. Guided by the fund&#39;s lack of borrowed money, its other derivative counterparties, and the playbook&#39;s walk-away (a fixed threshold below USD 2m).</p></li><li><p><strong>Suspension ATE.</strong> Decide whether to delete it, accept it, or carve out suspensions made under the offering memorandum. Guided by the conflict between the bank&#39;s wording and the directors&#39; suspension right in the offering memorandum.</p></li><li><p><strong>CSA threshold and MTA, and prioritisation.</strong> Decide whether the bank&#39;s USD 10m threshold and its USD 500k MTA are commercial points or blocking points. Guided by the fund&#39;s status as an EMIR financial counterparty (VM must be exchanged with no threshold; each party&#39;s MTA is capped at EUR 500k, which a USD-denominated MTA can breach as EUR/USD moves) and by the 10-day deadline, which forces a ranking of points into blocking, important and concedable.</p></li></ol>
+<h3 id="workflow">Workflow</h3>
+<p><strong>Phases and how they build on each other.</strong> (1) Diagnosis: reading the draft against the playbook, flagging each deviation, and computing rolling 1-, 3- and 12-month drawdowns on both gross AUM and flow-adjusted performance. (2) Decisions: using those numbers to set a position on each clause, sometimes overriding the playbook. (3) Redline: drafting counter-language in the Schedule and Paragraph 11 that implements each position. (4) Issues list and test: logging every deviation with priority and rationale, then checking with Compare that each redline appears in the issues list, and in Sheets that no proposed trigger would have been hit over 60 months.</p>
+<p><strong>How complexity increases.</strong> Phase 1 finds deviations; phase 2 has to arbitrate between the playbook, the data and the bank&#39;s legitimate interests; phase 3 has to translate those arbitrations into precise definitions (flow adjustment, dealing dates, carve-outs); phase 4 proves completeness and calibration.</p>
+<p><strong>Constraints and decisions.</strong> The 10-day deadline before the first trade; the playbook&#39;s walk-away limits; EMIR VM rules (zero threshold, MTA ≤ EUR 500k) for a fund that is a financial counterparty; the offering memorandum&#39;s suspension and key-person provisions; the 60-month NAV data.</p>
+<p><strong>How the inputs change materially.</strong> The Schedule and Paragraph 11 are redlined throughout; the NAV sheet gains rolling drawdown and threshold-test columns; a new issues list is created.</p>
+<h3 id="fichiers-declares">Fichiers déclarés sur la plateforme</h3>
+<table><thead><tr><th>N°</th><th>Fichier</th><th>Type</th></tr></thead><tbody><tr><td>input 1</td><td>Draft de la banque : Schedule + Paragraph 11</td><td>.docx (l&#39;IA)</td></tr><tr><td>input 2</td><td>Playbook du fonds</td><td>.docx (l&#39;IA)</td></tr><tr><td>input 3</td><td>Extrait de l&#39;offering memorandum</td><td>.docx (l&#39;IA)</td></tr><tr><td>input 4</td><td>Historique de VL sur 60 mois</td><td>.csv importé dans Google Sheets</td></tr><tr><td>final output 1</td><td>Schedule + Paragraph 11 redlinés</td><td>.docx</td></tr><tr><td>final output 2</td><td>Issues list hiérarchisée</td><td>.docx</td></tr><tr><td>final output 3</td><td>Feuille de calcul des triggers</td><td>Google Sheets exporté en .xlsx</td></tr><tr><td>final output 4</td><td>Document Compare</td><td>.docx</td></tr></tbody></table>
+<h2 id="fondements-à-maîtriser">Fondements à maîtriser</h2>
+<p>Tu connais déjà la mécanique. Ce tableau sert à citer la bonne référence au bon moment, en une phrase, sans faire de cours face à la caméra.</p>
+<table><thead><tr><th>Point</th><th>Référence</th><th>Ce qu&#39;il faut dire</th></tr></thead><tbody><tr><td>Cross Default</td><td>ISDA 2002, section 5(a)(vi) ; définition de « Specified Indebtedness » (section 14)</td><td>Par défaut, la notion vise l&#39;argent emprunté. L&#39;étendre aux dérivés est une modification hors standard qui importe le risque des autres contreparties du fonds.</td></tr><tr><td>ATE</td><td>ISDA 2002, section 5(b)(vi) et Part 1 du Schedule</td><td>Une ATE ne doit viser que des événements de crédit réels, pas l&#39;exercice d&#39;un droit prévu par les documents du fonds.</td></tr><tr><td>Automatic Early Termination</td><td>ISDA 2002, section 6(a)</td><td>Utile seulement si le droit de l&#39;insolvabilité de la partie l&#39;exige pour que le netting tienne. Pour un fonds caïmanais, c&#39;est à vérifier dans l&#39;opinion de netting ISDA Cayman. Sinon, l&#39;AET fait tomber le book sans préavis, et sans que le fonds le sache immédiatement.</td></tr><tr><td>Set-off</td><td>ISDA 2002, section 6(f)</td><td>La section 6(f) ne vise que les deux parties. L&#39;extension aux affiliés est un ajout du Schedule, fragile en insolvabilité faute de réciprocité des dettes.</td></tr><tr><td>Statut EMIR du fonds</td><td><a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/emir/article-2-definitions-0">EMIR, art. 2(8)(f)</a></td><td>Est une contrepartie financière un FIA « either established in the Union or managed by an alternative investment fund manager (AIFM) authorised or registered » au titre d&#39;AIFMD. Le fonds caïmanais, géré par une SGP française agréée, est donc une contrepartie financière.</td></tr><tr><td>Marge de variation</td><td>Règlement délégué 2016/2251 (calcul et échange de la marge de variation ; MTA à l&#39;article 25)</td><td>La marge de variation s&#39;échange intégralement, sans seuil : un Threshold de 10 M$ pour la banque n&#39;est pas conforme. Le MTA de chaque partie est plafonné à 500 000 €. Un MTA libellé en dollars peut dépasser ce plafond si l&#39;euro baisse : il faut le plafonner en euros.</td></tr><tr><td>Triggers de VL</td><td>Pratique de marché, pas de texte</td><td>Il n&#39;y a pas de standard : le calibrage dépend de la volatilité du fonds. C&#39;est précisément là que l&#39;expérience joue.</td></tr></tbody></table>
+<p><strong>La phrase à dire face caméra sur EMIR.</strong> <em>« Under the Refit definition, a non-EU AIF managed by an authorised EU AIFM is a financial counterparty. VM has to flow from the first euro, so the bank&#39;s 10 million threshold isn&#39;t something I trade away, it&#39;s something I strike. »</em></p>
+<h2 id="les-fichiers-dentrée">Les fichiers d&#39;entrée</h2>
+<p>l&#39;IA rédige les trois documents à partir des prompts ci-dessous. L&#39;historique de VL est aussi généré par l&#39;IA, à partir d&#39;une description qui fixe seulement les mois porteurs des pièges. Tout est fictif : Borée Volatility Fund Ltd (fonds caïmanais), Orée Gestion SAS (SGP française agréée), Banque Septentrion SA (banque de l&#39;UE), M. Paul Ardent (gérant clé).</p>
+<h3 id="input-1-prompt-IA-le-draft-de-la-banque">input 1 — Prompt l&#39;IA : le draft de la banque</h3>
+<pre><code>Rédige en anglais un document Word d&#39;environ 4 pages intitulé « Schedule to the 2002 Master Agreement – Draft for discussion », envoyé par Banque Septentrion SA (Party A, banque de l&#39;UE) à Borée Volatility Fund Ltd (Party B, fonds caïmanais), géré par Orée Gestion SAS (gestionnaire de FIA agréé en France). Il comprend aussi une section « Paragraph 11 – Elections and Variables » pour un Credit Support Annex sur la marge de variation.
+
+Règles impératives :
+- Rédige avec tes propres mots, dans le style d&#39;un draft de banque. Ne reproduis aucun texte des formulaires ISDA publiés.
+- Le document est neutre : aucun commentaire, aucune mise en évidence, aucune note expliquant qu&#39;une clause serait défavorable ou problématique.
+- Numérote les Parts et les clauses pour qu&#39;on puisse y renvoyer.
+
+Contenu obligatoire, à rédiger exactement dans ce sens :
+1. Cross Default : applicable aux deux parties. Threshold Amount : Party A, USD 50,000,000 ; Party B, USD 1,000,000. « Specified Indebtedness » comprend les obligations au titre de toute transaction sur dérivés.
+2. Automatic Early Termination : applicable à Party B, non applicable à Party A.
+3. Additional Termination Events, Party B étant la seule Affected Party :
+   a) NAV Decline : baisse de l&#39;actif net total de Party B d&#39;au moins 15 % sur un mois, 25 % sur trois mois ou 35 % sur douze mois. L&#39;actif net total est mesuré tel que publié, sans ajustement pour les souscriptions ou les rachats.
+   b) Key Person : M. Paul Ardent cesse, pour quelque raison que ce soit, d&#39;être activement impliqué dans la gestion de Party B. L&#39;événement est effectif immédiatement, sans délai de remplacement.
+   c) Suspension of Redemptions : Party B suspend les rachats, pour quelque raison que ce soit.
+4. Set-off : Party A et chacune de ses Affiliates peuvent compenser toute somme due à Party B avec toute somme que Party B doit à Party A ou à l&#39;une de ses Affiliates. Aucun droit équivalent pour Party B.
+5. Paragraph 11 : Base Currency USD. Eligible Credit Support : cash en USD et EUR, obligations d&#39;État américaines et de la zone euro, avec décotes de 0 % à 5 % selon la maturité. Threshold : Party A, USD 10,000,000 tant que sa notation long terme reste au moins égale à A- ; Party B, zéro. Minimum Transfer Amount : Party A, USD 500,000 ; Party B, USD 250,000. Valuation Agent : Party A. Valuation Date : chaque jour ouvré.
+6. Ajoute des clauses standard crédibles et sans piège : droit anglais, juridiction, notices, Process Agent pour Party B, représentations fiscales simples, Credit Support Document : aucun.</code></pre>
+<h3 id="input-2-prompt-IA-le-playbook">input 2 — Prompt l&#39;IA : le playbook</h3>
+<pre><code>Rédige en anglais un document Word d&#39;une page et demie intitulé « Borée Volatility Fund – ISDA/CSA Negotiation Playbook », sous forme de tableau à 4 colonnes : Clause | Preferred position | Fallback | Walk-away.
+
+Règles : ton interne, concis, aucune explication réglementaire, aucune référence à EMIR.
+
+Lignes obligatoires, à reprendre exactement dans ce sens :
+- NAV Decline triggers : Preferred 25 % / 35 % / 45 % (1, 3 et 12 mois) ; Fallback 20 % / 30 % / 40 % ; Walk-away : tout seuil sur un mois inférieur à 15 %. Ne dis rien de la façon de mesurer la baisse.
+- Cross Default : Preferred « Not applicable to Fund » ; Fallback : Threshold de 3 % de la VL ; Walk-away : seuil fixe inférieur à USD 2,000,000.
+- Key Person : Preferred : supprimé ; Fallback : délai de remplacement de 60 jours ; Walk-away : effet immédiat.
+- Automatic Early Termination : Preferred : non applicable aux deux parties.
+- Set-off : Preferred : supprimé ; Fallback : réciproque et limité aux parties.
+- CSA Threshold : Preferred : zéro pour le fonds ; Fallback : à négocier. Ne parle pas du Threshold de la banque.
+- CSA Minimum Transfer Amount : Preferred USD 250,000 de chaque côté.
+- Valuation Agent : Preferred : chaque partie pour ses propres appels.
+N&#39;ajoute aucune ligne sur la suspension des rachats.</code></pre>
+<h3 id="input-3-prompt-IA-lextrait-de-loffering-memorandum">input 3 — Prompt l&#39;IA : l&#39;extrait de l&#39;offering memorandum</h3>
+<pre><code>Rédige en anglais un extrait d&#39;offering memorandum de 2 pages pour Borée Volatility Fund Ltd (fonds caïmanais, gestionnaire Orée Gestion SAS, Paris). Ton juridique neutre, sans commentaire.
+
+Sections obligatoires :
+1. Investment objective : stratégies de volatilité (options sur indices et sur actions, variance swaps), levier maximum de 3 fois l&#39;actif net selon la méthode de l&#39;engagement.
+2. Redemptions : mensuelles, préavis de 30 jours, gate de 20 % de l&#39;actif net par date de rachat.
+3. Suspension : les administrateurs peuvent suspendre le calcul de la VL et les rachats en cas de fermeture ou de perturbation significative des marchés, ou d&#39;impossibilité de valoriser les actifs de façon fiable.
+4. Key Person : si M. Paul Ardent cesse d&#39;être impliqué dans la gestion, le gestionnaire en informe les investisseurs et dispose de 90 jours pour proposer un remplaçant ; les investisseurs peuvent demander le rachat sans application du gate pendant cette période.
+5. Counterparties : le fonds traite avec des établissements de crédit de l&#39;UE et des États-Unis.</code></pre>
+<h3 id="input-4-lhistorique-de-vl">input 4 — L&#39;historique de VL</h3>
+<p>Importe historique_VL_fonds_fictif.csv dans Google Sheets (60 lignes, de décembre 2021 à novembre 2026 : performance mensuelle, VL par part, souscriptions, rachats, actif net). Ne prépare aucune colonne de calcul : elles sont créées à l&#39;écran.</p>
+<p><strong>Prompt l&#39;IA à copier tel quel :</strong></p>
+<pre><code>Crée un tableau Google Sheets fictif de 60 lignes, de décembre 2021 à novembre 2026, pour un fonds de volatilité d&#39;environ 80 M$. Colonnes : Mois, Performance mensuelle (%), Souscriptions (M$), Rachats (M$), Actif net fin de mois (M$).
+
+Règles :
+- Chaque mois, une performance comprise entre -2 % et +5 %, sauf : janvier 2023 -9 %, février 2023 -17 %, mars 2023 -4,5 %, janvier 2025 -11 %, février 2025 -8 %, mars 2025 -8,5 %, janvier 2026 +1,2 %.
+- Souscriptions et rachats faibles (0 à 2 % de l&#39;actif net) chaque mois, sauf un rachat de 25 M$ en janvier 2026.
+- Actif net de départ : 80 M$. Calcule l&#39;actif net de chaque mois par une formule dans la feuille : actif net précédent × (1 + performance) + souscriptions - rachats.
+- Aucune analyse, aucun commentaire.</code></pre>
+<p><strong>Ce qui doit tenir après génération</strong> (ces points viennent des mois fixés, ils ne dépendent pas du hasard) :</p>
+<table><thead><tr><th>Contrôle</th><th>Valeur attendue</th></tr></thead><tbody><tr><td>Pire mois</td><td>−17 % (février 2023)</td></tr><tr><td>Pire baisse sur 3 mois</td><td>−27,9 % (janvier à mars 2023)</td></tr><tr><td>Seuil de 25 % sur 3 mois</td><td>Franchi deux fois : mars 2023 et mars 2025 (−25,1 %)</td></tr><tr><td>Janvier 2026</td><td>Performance +1,2 %, rachat de 25 M USD, actif net en baisse de plus de 15 % sur le mois</td></tr><tr><td>Formule de l&#39;actif net</td><td>Présente dans chaque cellule de la colonne, pas de valeurs saisies</td></tr></tbody></table>
+<p><strong>Ce qui va changer</strong> par rapport aux chiffres de ce dossier : la pire baisse sur 12 mois (−28,2 % ici), les niveaux d&#39;actif net autour de janvier 2026 (83,40 puis 59,38 M USD, soit −28,8 %) et l&#39;actif net final (71,3 M USD, qui fonde le plancher de 35 M USD). Après génération, envoie-moi le tableau : je recalcule ces trois chiffres et je mets à jour le chiffrage, la fiche la plateforme et le script. Pour la carte Input files de la plateforme, décris le fichier comme « synthetic NAV history generated with l&#39;IA ».</p>
+<h3 id="contrôles-après-génération">Contrôles après génération</h3>
+<ul><li data-checked="false"><p><input disabled type="checkbox" disabled> Aucune note de l&#39;IA du type « this clause is unfavourable » : supprime-la si elle apparaît.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Le playbook ne dit rien de la mesure de la VL, de la suspension des rachats ni d&#39;EMIR.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> L&#39;offering memorandum ne qualifie pas le fonds au regard d&#39;EMIR : tu le fais toi-même à l&#39;écran.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Les clauses sont numérotées de façon stable, et aucune phrase n&#39;est recopiée du formulaire ISDA.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Le mot « l&#39;IA » n&#39;apparaît dans aucun document.</p></li></ul>
+<h2 id="le-chiffrage">Le chiffrage</h2>
+<p>La contre-proposition est de 22 % sur 1 mois, 35 % sur 3 mois et 40 % sur 12 mois, en performance ajustée des flux. Ces seuils n&#39;auraient jamais été franchis en 60 mois et gardent au moins 5 points de marge sur le pire historique, soit plus d&#39;un écart-type mensuel (3,9 %).</p>
+<table><thead><tr><th>Période</th><th>Pire baisse en performance</th><th>Pire baisse en actif net brut</th><th>Seuil de la banque</th><th>Playbook (préféré / repli)</th><th>Marge du repli</th><th>Proposition</th><th>Marge</th></tr></thead><tbody><tr><td>1 mois</td><td>−17,0 % (fév. 2023)</td><td>−28,8 % (janv. 2026)</td><td>15 % : franchi en fév. 2023, et aussi en janv. 2026 en mesure brute</td><td>25 % / 20 %</td><td>3,0 pts</td><td>22 %</td><td>5,0 pts</td></tr><tr><td>3 mois</td><td>−27,9 % (mars 2023)</td><td>−29,1 % (mars 2023)</td><td>25 % : franchi en mars 2023 et mars 2025</td><td>35 % / 30 %</td><td>2,1 pts</td><td>35 %</td><td>7,1 pts</td></tr><tr><td>12 mois</td><td>−28,2 % (mars 2023)</td><td>−26,4 % (mai 2023)</td><td>35 % : jamais franchi</td><td>45 % / 40 %</td><td>11,8 pts</td><td>40 %</td><td>11,8 pts</td></tr></tbody></table>
+<p><strong>La lecture du tableau, c&#39;est la décision.</strong> Sur 3 mois, tu tiens la position préférée du playbook : son repli à 30 % ne laisse que 2,1 points. Sur 1 mois, tu concèdes de 25 % à 22 %, mais pas jusqu&#39;au repli à 20 %. Sur 12 mois, tu concèdes jusqu&#39;au repli à 40 %, que les données permettent. Tu ne suis jamais le playbook ligne à ligne : chaque seuil est justifié par un chiffre.</p>
+<p><strong>Le plancher d&#39;actif net.</strong> L&#39;actif net est de 71,3 M$ fin novembre 2026, et son plus bas historique est de 59,4 M$ (janvier 2026). Un plancher à 35 M$, soit environ 50 % de l&#39;actif net à la signature, couvre le risque de taille qui inquiète la banque, sans être déclenché par un rachat isolé.</p>
+<p><strong>Le cas de janvier 2026.</strong> L&#39;actif net passe de 83,40 M$ à 59,38 M$ après 25,02 M$ de rachats. En mesure brute, c&#39;est une baisse de 28,8 % et l&#39;ATE est déclenché. En mesure ajustée, (59,38 + 25,02) / 83,40 − 1 = +1,2 %.</p>
+<h3 id="les-colonnes-à-créer-dans-sheets-à-lécran">Les colonnes à créer dans Sheets, à l&#39;écran</h3>
+<p>Les formules supposent des paramètres régionaux français (séparateur « ; »). Colonnes de l&#39;import : A Mois, B Perf mensuelle, C VL par part, D Souscriptions, E Rachats, F Actif net.</p>
+<ol><li><p><strong>G, baisse brute sur 1 mois</strong> (à partir de la ligne 3) : <code>=F3/F2-1</code></p></li><li><p><strong>H, baisse ajustée des flux sur 1 mois</strong> : <code>=(F3+E3-D3)/F2-1</code>. Montre que H est égal à B : la performance mensuelle est la mesure ajustée.</p></li><li><p><strong>I, performance glissante sur 3 mois</strong> (à partir de la ligne 4) : <code>=PRODUCT(ARRAYFORMULA(1+B2:B4))-1</code></p></li><li><p><strong>J, performance glissante sur 12 mois</strong> (à partir de la ligne 13) : même formule sur 12 lignes.</p></li><li><p><strong>Les tests :</strong> <code>=MIN(I:I)</code> pour le pire historique, puis <code>=COUNTIF(I:I;&quot;&lt;=-0,25&quot;)</code> pour le seuil de la banque, <code>&quot;&lt;=-0,3&quot;</code> pour le repli du playbook et <code>&quot;&lt;=-0,35&quot;</code> pour ta proposition.</p></li><li><p><strong>Mise en forme conditionnelle</strong> en rouge sur les cellules qui franchissent le seuil testé. C&#39;est le moment visuel de la vidéo.</p></li></ol>
+<p>Avant l&#39;enregistrement, vérifie que l&#39;import lit bien la colonne B comme des pourcentages.</p>
+<h2 id="les-décisions-dexpert">Les décisions d&#39;expert</h2>
+<p>Sept points, classés par priorité avec le délai de 10 jours en tête : trois bloquants, deux importants, deux concédables. Pour chacun, dis à voix haute les options, le critère, le choix et ce qu&#39;un junior ferait.</p>
+<table><thead><tr><th>#</th><th>Point</th><th>Priorité</th><th>Position</th><th>Justification en une ligne</th></tr></thead><tbody><tr><td>1</td><td>Triggers de VL et mesure</td><td>Bloquant</td><td>22 / 35 / 40 % en performance ajustée, plus un plancher de 35 M$</td><td>Le draft aurait déclenché trois fois en 60 mois, dont une fois sur un mois gagnant</td></tr><tr><td>2</td><td>Threshold et MTA du CSA</td><td>Bloquant</td><td>Threshold à zéro des deux côtés, MTA plafonné à l&#39;équivalent de 500 000 €</td><td>Exigence EMIR pour une contrepartie financière, pas un point commercial</td></tr><tr><td>3</td><td>Suspension des rachats</td><td>Bloquant</td><td>Exception pour les suspensions faites conformément à l&#39;offering memorandum</td><td>Sinon, l&#39;exercice d&#39;un droit du fonds devient un cas de résiliation</td></tr><tr><td>4</td><td>Cross Default</td><td>Important</td><td>Non applicable au fonds ; à défaut, seuil à 3 % de la VL et dérivés exclus</td><td>Le fonds n&#39;emprunte pas : le cross default n&#39;importerait que le risque de ses autres contreparties</td></tr><tr><td>5</td><td>Gestionnaire clé</td><td>Important</td><td>Délai de remplacement de 90 jours, aligné sur l&#39;offering memorandum</td><td>Le playbook dit 60 jours, mais les investisseurs ont 90 jours : il faut aligner</td></tr><tr><td>6</td><td>Automatic Early Termination</td><td>Concédable sous réserve</td><td>Non applicable, sauf si l&#39;opinion de netting Cayman l&#39;exige</td><td>L&#39;AET n&#39;apporte rien si le netting tient sans elle</td></tr><tr><td>7</td><td>Set-off avec les affiliés</td><td>Concédable</td><td>Supprimer ; à défaut, réciproque et limité aux parties</td><td>Asymétrique et fragile en insolvabilité</td></tr></tbody></table>
+<h3 id="d1-les-seuils-des-triggers-judgment-call-1">D1 — Les seuils des triggers (judgment call 1)</h3>
+<ul><li><p><strong>Options :</strong> le seuil de la banque, le préféré ou le repli du playbook, ou un seuil calibré sur les données.</p></li><li><p><strong>Critère :</strong> au moins 5 points au-dessus du pire historique sur chaque période.</p></li><li><p><strong>Choix :</strong> 22 / 35 / 40. Le chiffre de 22 % n&#39;est dans aucun document : c&#39;est ton calibrage.</p></li><li><p><strong>Ce qu&#39;un junior ferait :</strong> prendre le repli du playbook, 20 / 30 / 40, sans voir que 30 % sur 3 mois sera franchi au prochain stress.</p></li></ul>
+<h3 id="d2-la-mesure-de-la-baisse-judgment-call-2">D2 — La mesure de la baisse (judgment call 2)</h3>
+<ul><li><p><strong>Options :</strong> l&#39;actif net brut (la banque), la performance ajustée seule, ou la performance ajustée plus un plancher d&#39;actif net.</p></li><li><p><strong>Choix :</strong> la performance ajustée plus le plancher. Tu conserves la préoccupation légitime de la banque (la taille du fonds) sans qu&#39;un rachat isolé la déclenche.</p></li><li><p><strong>Rédaction :</strong></p></li></ul>
+<blockquote><p>« NAV Decline » means a decline in the Net Asset Value of Party B of [22]% or more over one month, [35]% or more over three months or [40]% or more over twelve months, where the Net Asset Value at the end of the relevant period is increased by all redemptions and decreased by all subscriptions having a dealing day within that period. « NAV Floor »: the Net Asset Value of Party B falls below USD [35,000,000] as at any month-end.</p></blockquote>
+<h3 id="d3-le-cross-default-judgment-call-3">D3 — Le Cross Default (judgment call 3)</h3>
+<ul><li><p><strong>Options :</strong> non applicable au fonds, seuil en pourcentage de la VL, ou exclusion des dérivés de la dette visée.</p></li><li><p><strong>Critère :</strong> le fonds n&#39;a pas de dette financière ; son seul risque de cross default vient de ses autres ISDA et de son prime broker. Le seuil de 1 M$ du draft est sous la limite de rupture du playbook (2 M$).</p></li><li><p><strong>Choix :</strong> non applicable au fonds. En repli, 3 % de la VL avec les dérivés exclus, ce qui annule l&#39;essentiel du risque même si la banque tient au principe.</p></li></ul>
+<h3 id="d4-la-suspension-des-rachats-judgment-call-4">D4 — La suspension des rachats (judgment call 4)</h3>
+<ul><li><p><strong>Options :</strong> supprimer l&#39;ATE, l&#39;accepter, ou prévoir une exception.</p></li><li><p><strong>Critère :</strong> l&#39;offering memorandum autorise la suspension en cas de perturbation de marché. C&#39;est précisément dans ces circonstances que la banque voudra sortir.</p></li><li><p><strong>Choix :</strong> une exception, plus réaliste qu&#39;une suppression que la banque refusera.</p></li></ul>
+<blockquote><p>… other than a suspension declared by the directors of Party B in accordance with the offering memorandum of Party B in force on the date of this Agreement, provided that such suspension does not exceed [30] consecutive days.</p></blockquote>
+<h3 id="d5-le-csa-et-la-hiérarchie-des-points-judgment-call-5">D5 — Le CSA et la hiérarchie des points (judgment call 5)</h3>
+<ul><li><p><strong>Le point réglementaire :</strong> Threshold à zéro pour la banque. Pour le MTA : « the lesser of USD 500,000 and the USD equivalent of EUR 500,000 ». C&#39;est un point bloquant, mais présenté à la banque comme une mise en conformité, donc sans coût de négociation.</p></li><li><p><strong>La hiérarchie :</strong> avec 10 jours, tu n&#39;envoies pas sept combats de même poids. Les trois bloquants passent en tête de l&#39;issues list, et les concédables sont annoncés comme monnaie d&#39;échange.</p></li><li><p><strong>Ce qu&#39;un junior ferait :</strong> traiter les sept points au même niveau, ou négocier le Threshold à 5 M$ comme un compromis commercial.</p></li></ul>
+<h2 id="déroulé-de-lenregistrement">Déroulé de l&#39;enregistrement</h2>
+<p>L&#39;enregistrement dure environ 43 minutes, dont 31 dans Word et 7 dans Sheets. Les phrases en italique sont des repères de narration, à dire avec tes mots et sans les lire.</p>
+<h3 id="000200-opening-statement-le-document-goal-reste-à-lécran">0:00–2:00 — Opening statement (le document Goal reste à l&#39;écran)</h3>
+<p>Dans l&#39;ordre : l&#39;objectif ; les quatre inputs ; Word et Sheets ; les quatre phases ; les cinq judgment calls attendus ; les contraintes (délai de 10 jours, limites du playbook, EMIR, offering memorandum) ; le critère d&#39;acceptation (chaque modification figure dans l&#39;issues list, et aucun seuil proposé n&#39;aurait été franchi en 60 mois).</p>
+<p><em>« The playbook tells me what the fund wants. The NAV data tells me what the fund can live with. Where they disagree, the data wins. »</em></p>
+<h3 id="200300-ouverture-des-fichiers">2:00–3:00 — Ouverture des fichiers</h3>
+<p>Word et Sheets sont vides au départ. Ouvre les inputs 1, 2 et 3 par Fichier &gt; Ouvrir, et importe le CSV dans Sheets par Fichier &gt; Importer. Active le suivi des modifications dans input 1 par Révision &gt; Suivi des modifications.</p>
+<h3 id="3001100-phase-1-diagnostic-dans-word">3:00–11:00 — Phase 1 : diagnostic dans Word</h3>
+<ol><li><p>Parcours input 1 avec le playbook ouvert à côté et insère un commentaire par écart (Révision &gt; Nouveau commentaire) : environ sept commentaires d&#39;une ligne, sans rédiger encore.</p></li><li><p><strong>Specified Indebtedness :</strong> <em>« Borrowed money is the default. Adding derivatives means a margin dispute with our prime broker could terminate this ISDA. »</em></p></li><li><p><strong>Offering memorandum (input 3) :</strong> repère la clause de suspension et le délai de 90 jours pour le gérant clé. Commente le conflit avec les ATE c) et b) du draft. Note que le playbook dit 60 jours et ne dit rien de la suspension : il est incomplet.</p></li><li><p><strong>Paragraph 11 :</strong> commente le Threshold de 10 M$. <em>« I&#39;ll come back to this one, it&#39;s not a commercial point. »</em></p></li></ol>
+<h3 id="11001800-phase-1-suite-les-données-dans-sheets-d1-et-d2">11:00–18:00 — Phase 1 suite : les données dans Sheets (D1 et D2)</h3>
+<ol><li><p>Crée les colonnes G et H. Filtre la colonne G sur les baisses de plus de 15 %. Janvier 2026 apparaît. <em>« Under the bank&#39;s definition, the fund would have been terminated in a month where it made 1.2 %. »</em> Montre que H est égal à la performance et ne franchit rien.</p></li><li><p>Crée les colonnes I et J (glissantes sur 3 et 12 mois), puis la mise en forme conditionnelle.</p></li><li><p>Teste chaque seuil avec COUNTIF : le seuil de la banque (deux déclenchements sur 3 mois), le repli du playbook (zéro, mais 2,1 points de marge seulement), puis ta proposition.</p></li><li><p><strong>Décision D1 à voix haute :</strong> 22 / 35 / 40, avec la règle des 5 points. <strong>Décision D2 :</strong> performance ajustée plus plancher de 35 M$.</p></li></ol>
+<h3 id="18002100-le-point-emir-d5">18:00–21:00 — Le point EMIR (D5)</h3>
+<p>Retour dans Word, au Paragraph 11. Explique la qualification de contrepartie financière, puis la conséquence : le Threshold de 10 M$ est supprimé et le MTA plafonné en euros. Classe le point comme bloquant, mais « sans coût de négociation ».</p>
+<h3 id="21003100-phase-3-redline">21:00–31:00 — Phase 3 : redline</h3>
+<p>En suivi des modifications, rédige les contre-propositions dans input 1 :</p>
+<ol><li><p>La nouvelle définition de NAV Decline et le NAV Floor.</p></li><li><p>L&#39;exception pour la suspension.</p></li><li><p>Le délai de 90 jours pour le gérant clé.</p></li><li><p>Cross Default non applicable au fonds, et Specified Indebtedness ramenée à l&#39;argent emprunté.</p></li><li><p>AET non applicable, sous réserve de l&#39;opinion de netting.</p></li><li><p>Le set-off supprimé.</p></li><li><p>Le Threshold à zéro et le MTA plafonné.</p></li></ol>
+<p>Pour chaque modification importante, ajoute un commentaire d&#39;une ligne destiné à la banque.</p>
+<h3 id="31003600-phase-4-issues-list">31:00–36:00 — Phase 4 : issues list</h3>
+<p>Nouveau document Word avec un tableau : n°, clause, position de la banque, notre position, priorité, justification. Remplis les sept lignes, puis trie le tableau par priorité (Disposition &gt; Trier). <em>« Ten days. Three blockers go first; the two concessions are our currency. »</em></p>
+<h3 id="36003900-test">36:00–39:00 — Test</h3>
+<ol><li><p>Révision &gt; Comparer &gt; Comparer des documents, entre le draft d&#39;origine et ta version. Parcours chaque modification et coche dans l&#39;issues list la ligne correspondante. Une modification sans ligne, ou une ligne sans modification, est un trou.</p></li><li><p>Dans Sheets, le COUNTIF des seuils proposés donne zéro sur les trois périodes.</p></li><li><p>Ouvre l&#39;issues list finale à l&#39;écran et confirme qu&#39;elle remplit le Goal.</p></li></ol>
+<h3 id="39004300-épilogue">39:00–43:00 — Épilogue</h3>
+<p>Voir la section suivante.</p>
+<h2 id="test-final-épilogue-et-champ-expertise-and-judgment">Test final, épilogue et champ Expertise and judgment</h2>
+<p>Le résultat est accepté si deux conditions sont vérifiées à l&#39;écran : chaque modification du Compare correspond à une ligne de l&#39;issues list, et inversement ; et le COUNTIF des seuils proposés vaut zéro sur 1, 3 et 12 mois.</p>
+<h3 id="épilogue-4-minutes-maximum-sans-repasser-les-étapes">Épilogue (4 minutes maximum, sans repasser les étapes)</h3>
+<ul><li><p><strong>Vérification et limite :</strong> le test prouve que l&#39;issues list est complète et que les seuils sont calibrés sur le passé. Il ne prouve pas l&#39;avenir : 60 mois contiennent deux stress, pas tous les stress possibles. D&#39;où la marge de 5 points.</p></li><li><p><strong>Décision clé :</strong> séparer la préoccupation de la banque en deux triggers plutôt que la refuser. C&#39;est ce qui rend la contre-proposition signable.</p></li><li><p><strong>Le moment inattendu :</strong> janvier 2026. La définition de la banque paraissait banale jusqu&#39;à ce que les données montrent une résiliation possible sur un mois gagnant.</p></li><li><p><strong>Les faiblesses :</strong> la banque peut refuser le 22 % sur un mois ; l&#39;AET reste à confirmer avec l&#39;opinion de netting ; le playbook doit être mis à jour (mesure de la VL, suspension, EMIR).</p></li><li><p><strong>Le principe pour un moins expérimenté :</strong> un playbook est un point de départ, pas une réponse. Un seuil se défend avec les données du fonds, et une définition se teste contre un cas réel avant de la signer.</p></li></ul>
+<h3 id="champ-expertise-and-judgment-à-remplir-après-lenregistrement">Champ « Expertise and judgment » à remplir après l&#39;enregistrement</h3>
+<p><strong>Why it needed years of experience:</strong> the draft looked market standard; seeing that its NAV definition, cross-default scope and CSA threshold would fail in stress, or under EMIR, comes from closing out and defending real ISDAs, not from reading the playbook.</p>
+<ol><li><p><strong>NAV triggers calibrated on data (22 / 35 / 40)</strong> — the playbook&#39;s fallbacks sat 3 and 2.1 points above the fund&#39;s worst drawdowns. A less experienced negotiator would have conceded to the fallback and accepted a trigger likely to be hit in the next stress.</p></li><li><p><strong>Flow-adjusted measure plus an AUM floor</strong> — the bank&#39;s gross-AUM definition would have triggered termination in January 2026 on a 25m redemption while performance was +1.2%. A less experienced negotiator would not have tested the definition against the data, or would have deleted it and lost the point.</p></li><li><p><strong>CSA threshold treated as an EMIR point</strong> — a non-EU AIF managed by an authorised EU AIFM is a financial counterparty, so VM must flow with no threshold. A less experienced negotiator would have traded the 10m threshold down to 5m as a commercial compromise.</p></li></ol>
+<p>Ces trois décisions doivent être exactement celles que tu as narrées et montrées dans la vidéo.</p>
+<h2 id="checklists-et-risques-de-renvoi">Checklists et risques de renvoi</h2>
+<h3 id="avant-dappuyer-sur-start-recording">Avant d&#39;appuyer sur Start Recording</h3>
+<ul><li data-checked="false"><p><input disabled type="checkbox" disabled> Outil d&#39;accessibilité requis lancé</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Enregistreur : trois permissions au vert, micro actif, bon écran</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Champs l&#x27;enregistreur : le Goal exactement comme approuvé et la liste des apps identique à la plateforme</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Au moins un élément d&#39;interface changé par rapport au défaut macOS, Dock à gauche ou à droite, horloge avec secondes, curseur par défaut</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Word et Sheets lancés, connectés, vides, puis réduits ; fichiers d&#39;entrée fermés</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Document Goal seul visible derrière l&#x27;enregistreur</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Plateforme, guide et messagerie fermés ; notifications coupées ; aucune mention de la plateforme ou du projet à l&#39;écran</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Mac branché sur secteur, espace disque suffisant</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Import du CSV testé au préalable (pourcentages lus correctement), puis la feuille supprimée pour repartir d&#39;une application vide</p></li></ul>
+<h3 id="pendant-lenregistrement">Pendant l&#39;enregistrement</h3>
+<ul><li data-checked="false"><p><input disabled type="checkbox" disabled> Pas plus de 10 raccourcis clavier (Cmd+C et Cmd+V ne comptent pas) ; tout passe par les menus</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Narration continue ; aucun tableau lu valeur par valeur</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Les cinq judgment calls de la plateforme dits explicitement : options, critère, choix</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Le livrable final ouvert à l&#39;écran avant l&#39;épilogue ; l&#x27;enregistreur ramené seulement après</p></li></ul>
+<h3 id="après-lenregistrement">Après l&#39;enregistrement</h3>
+<ul><li data-checked="false"><p><input disabled type="checkbox" disabled> Statut « Idle » ; video.mp4 vérifiée ; plus de 0,5 capture d&#39;écran par seconde</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Deliverables.zip : input 1 à 4, final output 1 à 4</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Metadata.rtf : Topology chronologique (Word MODIFY pour input 1, Word LOOKUP pour inputs 2 et 3, Sheets MODIFY, Word CREATE pour l&#39;issues list et le Compare), Request identique au Goal</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> Champ Expertise and judgment rempli ; carte Input files complétée (documents créés par toi avec l&#39;IA, CSV créé par toi) ; contrôle automatique lancé en entier</p></li></ul>
+<h3 id="les-risques-de-renvoi-et-la-parade">Les risques de renvoi et la parade</h3>
+<table><thead><tr><th>Risque</th><th>Parade</th></tr></thead><tbody><tr><td>« Négociation de routine »</td><td>Rendre visibles les deux moments où les données renversent le playbook (2,1 points de marge, janvier 2026) et le point EMIR</td></tr><tr><td>« Explainer video »</td><td>Aucune colonne de calcul ni aucune position préparée dans les inputs</td></tr><tr><td>Sheets trop présent</td><td>Environ 7 minutes, en un seul bloc</td></tr><tr><td>Judgment calls de la plateforme absents de la vidéo</td><td>Relire le champ juste avant d&#39;enregistrer ; les cinq sont narrés</td></tr><tr><td>Moins de trois choix visibles</td><td>Sept points tranchés, dont cinq annoncés</td></tr><tr><td>Rythme gonflé</td><td>Commentaires de diagnostic courts ; pas de relecture intégrale à l&#39;écran</td></tr></tbody></table>
+<h2 id="points-à-vérifier-avant-denregistrer">Points à vérifier avant d&#39;enregistrer</h2>
+<ul><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>liste des applications autorisées :</strong> Word est-il autorisé comme main app pour ton domaine ? Sinon, Acrobat Pro.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>Langue de narration :</strong> anglais attendu, ou français accepté ?</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>MTA :</strong> relire l&#39;article 25 du règlement délégué 2016/2251 pour citer exactement le plafond de 500 000 € et son périmètre (marge de variation et marge initiale cumulées, par partie qui collecte).</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>AET :</strong> savoir ce que dit l&#39;opinion de netting ISDA pour les îles Caïmans, afin de formuler la réserve en une phrase.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>Specified Indebtedness :</strong> relire la définition par défaut de l&#39;ISDA 2002 (argent emprunté) sur ton exemplaire.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>Inputs générés :</strong> contrôles de la section « Les fichiers d&#39;entrée » effectués.</p></li><li data-checked="false"><p><input disabled type="checkbox" disabled> <strong>Cohérence :</strong> les chiffres cités dans la fiche la plateforme (−17,0 %, −27,9 %, −28,2 %, +1,2 %, −28,8 %) sont bien ceux que Sheets affiche à l&#39;écran.</p></li></ul>
+<h3 id="sources-consultées">Sources consultées</h3>
+<ul><li><p><a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/emir/article-2-definitions-0">EMIR, article 2 (définitions), Interactive Single Rulebook de l&#39;ESMA</a></p></li><li><p><a href="https://www.legislation.gov.uk/eur/2016/2251/contents">Règlement délégué 2016/2251, table des matières (article 25, Minimum transfer amount)</a></p></li></ul>
+<p>Script de narration complet : <a data-atom="ref" data-ref="file/7a75fe47-470d">Script de narration</a></p>
+</template>
+
+<script>
+// ---------- Task registry ----------
+const TASKS = [
+  { id:'t1', code:'L1', chain:'Chaîne Legal', title:'Négociation ISDA/CSA contre playbook', status:'Prête à enregistrer', duration:'≈ 43 min', ready:true,
+    links:{ 'Dossier':'https://claude.ai/artifact/QogYynvxPn26dbVuTyfwjb', 'Script':'https://claude.ai/artifact/QogYynvxPn26dbVuTyfwjb#7a75fe47-470d', 'Antisèche':'https://claude.ai/artifact/QogYynvxPn26dbVuTyfwjb#4ef24cd6-5517' } },
+  { id:'t2', code:'L2', chain:'Chaîne Legal', title:'Structuration de l\'Independent Amount (TRS)', status:'À préparer', ready:false },
+  { id:'c1', code:'C1', chain:'Chaîne Compliance', title:'Refonte de la cartographie des risques', status:'À préparer', ready:false }
+];
+
+// ---------- Home ----------
+function esc(s) { const d = document.createElement('div'); d.innerText = s; return d.innerHTML; }
+function renderHome() {
+  const box = document.getElementById('homeScroll'); box.innerHTML = '';
+  const chains = [];
+  TASKS.forEach(function(t){ if (chains.indexOf(t.chain) < 0) chains.push(t.chain); });
+  chains.forEach(function(ch) {
+    const h = document.createElement('div'); h.className = 'chain'; h.innerText = ch; box.appendChild(h);
+    TASKS.filter(function(t){ return t.chain === ch; }).forEach(function(t) {
+      const c = document.createElement('div'); c.className = 'card' + (t.ready ? '' : ' soon');
+      let html = '<div class="ttl">' + esc(t.code + ' — ' + t.title) + '</div><div class="meta">' + esc(t.status) + (t.duration ? ' · ' + esc(t.duration) : '') + '</div>';
+      if (t.ready) {
+        html += '<div class="row"><button class="btn go" onclick="openTask(\'' + t.id + '\',\'prompt\')">Prompteur</button><button class="btn" onclick="openTask(\'' + t.id + '\',\'script\')">Script</button><button class="btn" onclick="openTask(\'' + t.id + '\',\'dossier\')">Dossier</button></div>';
+        if (t.links) html += '<div class="links">Versions à jour dans Claude : ' + Object.keys(t.links).map(function(k){ return '<a href="' + t.links[k] + '" target="_blank">' + esc(k) + '</a>'; }).join('') + '</div>';
+      }
+      c.innerHTML = html; box.appendChild(c);
+    });
+  });
+}
+
+// ---------- Navigation ----------
+let curTask = null, curTab = 'prompt';
+function openTask(id, tab) {
+  curTask = TASKS.find(function(t){ return t.id === id; });
+  document.getElementById('taskName').innerText = curTask.code + ' — ' + curTask.title;
+  document.getElementById('home').classList.remove('on');
+  document.getElementById('task').classList.add('on');
+  loadDocs(); loadCues();
+  showTab(tab || 'prompt');
+  try { history.replaceState(null, '', '#' + id + '/' + (tab || 'prompt')); } catch(x){}
+}
+function goHome() {
+  if (listening) stopListen();
+  document.getElementById('task').classList.remove('on');
+  document.getElementById('home').classList.add('on');
+  try { history.replaceState(null, '', '#'); } catch(x){}
+}
+function showTab(tab) {
+  curTab = tab;
+  ['prompt','script','dossier'].forEach(function(t){ document.getElementById('pane-' + t).classList.toggle('on', t === tab); });
+  document.querySelectorAll('.tabs .btn').forEach(function(b){ b.classList.toggle('sel', b.dataset.tab === tab); });
+  try { history.replaceState(null, '', '#' + curTask.id + '/' + tab); } catch(x){}
+}
+function loadDocs() {
+  ['script','dossier'].forEach(function(kind) {
+    const box = document.getElementById(kind + 'Doc'); box.innerHTML = '';
+    const tpl = document.getElementById(curTask.id + '-' + kind);
+    if (!tpl) { box.innerHTML = '<p>Pas encore disponible.</p>'; return; }
+    const live = document.createElement('div'); live.className = 'live';
+    if (curTask.links && curTask.links[kind === 'script' ? 'Script' : 'Dossier']) live.innerHTML = 'Copie intégrée. <a target="_blank" href="' + curTask.links[kind === 'script' ? 'Script' : 'Dossier'] + '">Version à jour dans Claude</a>';
+    box.appendChild(live);
+    const toc = document.createElement('div'); toc.className = 'toc'; box.appendChild(toc);
+    box.appendChild(tpl.content.cloneNode(true));
+    box.querySelectorAll('h2').forEach(function(h, i) {
+      h.id = kind + '-s' + i;
+      const a = document.createElement('a'); a.href = '#'; a.innerText = h.innerText;
+      a.onclick = function(e){ e.preventDefault(); h.scrollIntoView({ behavior:'smooth', block:'start' }); };
+      toc.appendChild(a);
+    });
+    box.scrollTop = 0;
+  });
+}
+
+// ---------- Cue parsing ----------
+const STOP = new Set(('the a an and or of to in on for with is it its this that be as at by from my our we i you your not no but if so then than there their they them are was were has have had do does will would can could should only also more most very just into out up down over under one two'.split(' ')));
+function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[’']/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/[^a-z0-9. ]+/g, ' ')
+    .replace(/(^|\s)\.|\.(\s|$)/g, ' ').trim().split(/\s+/).filter(Boolean);
+}
+const NUMW = {zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',fifteen:'15',twenty:'20',thirty:'30',forty:'40',fifty:'50',sixty:'60',ninety:'90',hundred:'100'};
+function stem(t) {
+  if (NUMW[t]) return NUMW[t];
+  if (/^\d/.test(t)) return t.replace(/\.0+$/, '');
+  if (t.length > 5) t = t.replace(/(ing|ed|es)$/, '');
+  else if (t.length > 4) t = t.replace(/s$/, '');
+  return t;
+}
+function tokens(s) { return norm(s).map(stem).filter(function(t){ return t && !STOP.has(t) && (t.length >= 3 || /\d/.test(t)); }); }
+
+let cues = [], cur = 0;
+function parse(text) {
+  const out = []; let section = { title: '', time: 0, label: '0:00' }; let lastMain = null;
+  text.split('\n').forEach(function(line) {
+    const h = line.match(/^##\s*(\d+):(\d{2})\s*[—-]?\s*(.*)$/);
+    if (h) { section = { title: h[3].trim(), time: parseInt(h[1],10)*60 + parseInt(h[2],10), label: h[1]+':'+h[2] }; out.push({ head: true, section: section }); lastMain = null; return; }
+    const d = line.match(/^\s*\?\s+(.*)$/);
+    if (d) { if (lastMain) lastMain.details.push(d[1]); return; }
+    const b = line.match(/^(\s*)-\s+(.*)$/);
+    if (!b) return;
+    const raw = b[2];
+    const boldParts = (raw.match(/\*\*([^*]+)\*\*/g) || []).map(function(x){ return x.replace(/\*\*/g,''); });
+    let kw = Array.from(new Set(tokens(boldParts.join(' ').replace(/\[[^\]]*\]/g,''))));
+    if (kw.length === 0) kw = Array.from(new Set(tokens(raw.replace(/\*\*/g,'').replace(/\[[^\]]*\]/g,''))));
+    const c = { head: false, sub: b[1].length >= 2, raw: raw, kw: kw, section: section, details: [] };
+    out.push(c); if (!c.sub) lastMain = c;
+  });
+  return out;
+}
+
+// ---------- Cue rendering ----------
+function fmtRaw(s) { return esc(s).replace(/\*\*([^*]+?)\*\*/g, '<b>$1</b>'); }
+function renderCues() {
+  const feed = document.getElementById('feed'); feed.innerHTML = '';
+  let sec = 0, main = 0, sub = 0;
+  cues.forEach(function(c, i) {
+    if (c.head) {
+      sec++; main = 0; sub = 0; c.section.num = sec;
+      const el = document.createElement('div'); el.className = 'h';
+      el.innerHTML = '<span class="num">' + sec + '</span>' + esc(c.section.label + ' — ' + c.section.title);
+      c.el = el; feed.appendChild(el); return;
+    }
+    if (c.sub) { sub++; c.tag = String.fromCharCode(96 + sub) + ')'; } else { main++; sub = 0; c.tag = sec + '.' + main; }
+    const el = document.createElement('div');
+    el.className = 'cue' + (c.sub ? ' sub' : '');
+    el.innerHTML = '<span class="n">' + (c.sub ? '◦ ' : '') + c.tag + '</span><span class="t">' + fmtRaw(c.raw) + (c.details.length ? '<span class="chev">▸ infos</span>' : '') + '</span>';
+    c.el = el; feed.appendChild(el);
+    if (c.sub) { el.onclick = function(){ setCur(i, true); }; }
+    else {
+      el.querySelector('.n').onclick = function(e){ e.stopPropagation(); setCur(i, true); };
+      if (c.details.length) {
+        const det = document.createElement('div'); det.className = 'det';
+        det.innerHTML = c.details.map(function(s){ return '<p>' + esc(s) + '</p>'; }).join('');
+        feed.appendChild(det); c.det = det;
+        el.querySelector('.t').onclick = function(){ det.classList.toggle('open'); const ch = el.querySelector('.chev'); if (ch) ch.innerText = det.classList.contains('open') ? '▾ infos' : '▸ infos'; };
+      } else el.querySelector('.t').onclick = function(){ setCur(i, true); };
+    }
+  });
+  setCur(firstCue(0), true);
+}
+function firstCue(i) { while (i < cues.length && cues[i].head) i++; return Math.min(i, cues.length - 1); }
+function nextCue(i) { i++; while (i < cues.length && cues[i].head) i++; return i < cues.length ? i : -1; }
+function prevCue(i) { i--; while (i >= 0 && cues[i].head) i--; return i; }
+function setCur(i, manual) {
+  if (i < 0 || i >= cues.length || cues[i].head) return;
+  cur = i;
+  const n = nextCue(cur);
+  cues.forEach(function(c, j) {
+    if (c.head) return;
+    c.el.classList.toggle('done', j < cur);
+    c.el.classList.toggle('cur', j === cur);
+    c.el.classList.toggle('next', j === n);
+  });
+  document.getElementById('nextText').innerHTML = n >= 0 ? '<b>' + cues[n].tag + '</b> ' + fmtRaw(cues[n].raw) : 'Fin';
+  document.getElementById('section').innerText = cues[cur].section.num + ' · ' + cues[cur].section.label + ' — ' + cues[cur].section.title + '   (' + cues[cur].tag + ')';
+  cues[cur].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  heardSet = new Set(); heardWords = [];
+  if (manual) skipInterim = true;
+  updateClock();
+}
+function step(d) { const j = d > 0 ? nextCue(cur) : prevCue(cur); if (j >= 0) setCur(j, true); }
+
+// ---------- Tracking ----------
+let heardSet = new Set(), heardWords = [], skipInterim = false;
+function score(i) { let s = 0; cues[i].kw.forEach(function(k){ if (heardSet.has(k)) s++; }); return s; }
+function need(i, dist) { const n = cues[i].kw.length; return Math.max(1, Math.min(2, Math.ceil(n * 0.4))) + (dist - 1); }
+function track(interimTokens) {
+  const live = new Set(heardSet); interimTokens.forEach(function(t){ live.add(t); });
+  const saved = heardSet; heardSet = live;
+  let best = -1, bestScore = 0, j = cur, dist = 0;
+  while (dist < 3) { j = nextCue(j); if (j < 0) break; dist++; const s = score(j); if (s >= need(j, dist) && s > bestScore) { best = j; bestScore = s; } }
+  heardSet = saved;
+  if (best >= 0) setCur(best, false);
+}
+
+// ---------- Speech ----------
+let rec = null, listening = false, wakeLock = null;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = function(e) {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) {
+        if (!skipInterim) { tokens(t).forEach(function(k){ heardSet.add(k); }); heardWords = heardWords.concat(t.split(/\s+/)).slice(-25); }
+        skipInterim = false;
+      } else interim += t;
+    }
+    document.getElementById('heard').innerText = '🎙 ' + (heardWords.join(' ') + ' ' + interim).trim().slice(-160);
+    track(skipInterim ? [] : tokens(interim));
+  };
+  rec.onerror = function(e) { if (['not-allowed','service-not-allowed','audio-capture'].indexOf(e.error) >= 0) { stopListen(); document.getElementById('heard').innerText = '⚠ Micro bloqué (' + e.error + ')'; } };
+  rec.onend = function() { if (listening) setTimeout(function(){ if (listening) try { rec.start(); } catch(x){} }, 150); };
+}
+async function keepAwake(on) { try { if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch(x){} }
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && listening) keepAwake(true); });
+let t0 = null, clockTimer = null, pausedAt = 0;
+function toggleListen() { listening ? stopListen() : startListen(); }
+function startListen() {
+  if (!rec) { alert('Reconnaissance vocale indisponible dans ce navigateur. Utilise Safari sur iPhone ou Chrome.'); return; }
+  listening = true; try { rec.start(); } catch(x){}
+  if (!t0) t0 = Date.now();
+  clearInterval(clockTimer); clockTimer = setInterval(updateClock, 1000);
+  keepAwake(true);
+  const b = document.getElementById('goBtn'); b.innerText = '■ Stop'; b.classList.add('on');
+  document.getElementById('heard').innerText = '🎙 Écoute…';
+}
+function stopListen() {
+  listening = false; try { rec && rec.stop(); } catch(x){}
+  keepAwake(false);
+  const b = document.getElementById('goBtn'); b.innerText = '▶ Start'; b.classList.remove('on');
+  pausedAt = elapsed(); t0 = null; clearInterval(clockTimer);
+  document.getElementById('heard').innerText = 'Micro coupé (chrono en pause à ' + fmt(pausedAt) + ')';
+}
+function elapsed() { return t0 ? Math.floor((Date.now() - t0) / 1000) + pausedAt : pausedAt; }
+function fmt(s) { s = Math.abs(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function updateClock() {
+  if (!cues.length || !cues[cur]) return;
+  const e = elapsed(), plan = cues[cur].section.time;
+  let nextStart = null; for (let k = cur + 1; k < cues.length; k++) if (cues[k].head) { nextStart = cues[k].section.time; break; }
+  document.getElementById('elapsed').innerText = fmt(e);
+  const d = document.getElementById('delta');
+  let cls = 'ok', txt = 'on time · ' + cues[cur].section.label;
+  if (e < plan - 60) txt = 'ahead ' + fmt(plan - e);
+  else if (nextStart !== null && e > nextStart) { const late = e - nextStart; txt = 'late ' + fmt(late); cls = late > 120 ? 'bad' : 'late'; }
+  d.className = 'delta ' + cls; d.innerText = txt;
+}
+
+// ---------- Cue sheet storage ----------
+function defaultCues() { return document.getElementById(curTask.id + '-cues').textContent.replace(/^\n/, ''); }
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function key() { return 'prompt_cues_' + curTask.id + '_' + hash(defaultCues()); }
+function loadCues() {
+  if (listening) stopListen(); t0 = null; pausedAt = 0; updateClock();
+  let t = null; try { t = localStorage.getItem(key()); } catch(x){}
+  cues = parse(t || defaultCues()); renderCues();
+  document.getElementById('pane-prompt').classList.remove('editing');
+}
+function toggleEdit() {
+  const p = document.getElementById('pane-prompt'); p.classList.toggle('editing');
+  if (p.classList.contains('editing')) { let t = null; try { t = localStorage.getItem(key()); } catch(x){} document.getElementById('src').value = t || defaultCues(); }
+}
+function saveEdit() { try { localStorage.setItem(key(), document.getElementById('src').value); } catch(x){} loadCues(); }
+function resetDefault() { if (!confirm('Revenir à la version d\'origine ?')) return; try { localStorage.removeItem(key()); } catch(x){} document.getElementById('src').value = defaultCues(); }
+let fs = 1.2; try { fs = parseFloat(localStorage.getItem('prompt_fs')) || 1.2; } catch(x){}
+function zoom(d) { fs = Math.min(2.2, Math.max(0.9, fs + d * 0.1)); document.documentElement.style.setProperty('--fs', fs + 'rem'); try { localStorage.setItem('prompt_fs', fs); } catch(x){} }
+
+// ---------- Start ----------
+zoom(0); renderHome();
+(function(){ const m = location.hash.match(/^#([^/]+)\/(\w+)/); if (m && TASKS.find(function(t){ return t.id === m[1] && t.ready; })) openTask(m[1], m[2]); })();
+</script>
+</body>
+</html>
