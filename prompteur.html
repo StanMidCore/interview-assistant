@@ -161,29 +161,26 @@
 <p class="say">Now I select I7 and J7, and I double-click the small square at the bottom right of the selection. Both formulas fill down to row forty-one.</p>
 <p class="note">Sélectionne de I7 à L41 (clic sur I7, Maj+clic sur L41). Accueil &gt; bouton % &gt; une fois « Ajouter une décimale ».</p>
 <p class="say">I select I7 to L41, and on the Home tab I click the percent button, then &quot;Increase decimal&quot; once. Percentages with one decimal.</p>
-<h2 class="lh" data-time="3:30" id="sec3"><span class="tm">3:30</span>Excel : les faux déclenchements</h2>
+<h2 class="lh" data-time="3:30" id="sec3"><span class="tm">3:30</span>Excel : le faux déclenchement</h2>
 <p class="note">Sélectionne I7 à I41. Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… &gt; tape -10% &gt; OK.</p>
 <p class="say">Now I flag anything at minus ten percent or worse. I select column I, from I7 to I41. Home tab, Conditional Formatting, Highlight Cells Rules, Less Than. I type minus ten percent, and OK.</p>
-<p class="note">Deux cellules deviennent rouges : I20 et I26. Laisse-les à l&#x27;écran deux secondes.</p>
-<p class="say">On the bank&#x27;s measure, two months light up. Row twenty: February 2025, minus twelve point eight percent. And row twenty-six: August 2025, minus eleven point two.</p>
-<p class="say">So under the bank&#x27;s own definition, it could have terminated the whole book twice in three years.</p>
+<p class="note">Une seule cellule devient rouge : I20. Laisse-la à l&#x27;écran deux secondes.</p>
+<p class="say">On the bank&#x27;s measure, one month lights up. Row twenty: February 2025. Minus twelve point one percent.</p>
 <p class="note">Sélectionne J7 à J41. Refais exactement la même règle.</p>
 <p class="say">Now the same rule on column J, the adjusted measure. J7 to J41. Conditional Formatting, Highlight Cells Rules, Less Than, minus ten percent, OK.</p>
 <p class="say">Nothing lights up.</p>
 <p class="note">Clique sur E20.</p>
-<p class="say">So what happened in February? I click on E20, the redemptions. Eighteen and a half million dollars left the fund that month.</p>
+<p class="say">So what happened in February? I click on E20, the redemptions. Seventeen and a half million dollars left the fund that month.</p>
 <p class="note">Clique sur J20.</p>
-<p class="say">And J20, the adjusted measure: minus two point one percent. The fund barely lost anything. Investors left, that&#x27;s all.</p>
-<p class="note">Clique sur E26, puis J26.</p>
-<p class="say">August is the same story. E26: eight and a half million of redemptions. J26: minus six point four on the adjusted measure. A bad month, but nowhere near ten.</p>
+<p class="say">And J20, the adjusted measure: minus one point nine percent. The fund barely lost anything. Investors left, that&#x27;s all.</p>
 <p class="note">Ici la contrainte mord. Laisse un silence d&#x27;une seconde.</p>
 <h2 class="lh" data-time="4:30" id="sec4"><span class="tm">4:30</span>D1 : quelle VL mesure le trigger</h2>
 <p class="note">Clique sur C19, puis sur C20.</p>
-<p class="say">Let me check one more thing. NAV per share. I click on C19: one hundred and four point zero one. And C20: one hundred and one point eight three. That&#x27;s the same minus two point one.</p>
+<p class="say">Let me check one more thing. NAV per share. I click on C19: one hundred and three fifty. And C20: one hundred and one fifty-three. That&#x27;s the same minus one point nine.</p>
 <p class="say">That&#x27;s not a coincidence. When investors come in or go out, they buy or return shares at that day&#x27;s price. So NAV per share doesn&#x27;t move. Adjusting for flows gives exactly the per-share performance.</p>
 <p class="note">Les quatre formules. Lentement.</p>
 <p class="say">I have three options here. Keep total NAV, as the bank wants. Use the NAV per share of one class. Or use aggregate NAV, adjusted for flows.</p>
-<p class="say">What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month, under its gate. With total NAV, a ten percent trigger can be hit by the investors alone. It already happened twice.</p>
+<p class="say">What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month, under its gate. With total NAV, a ten percent trigger can be hit by the investors alone.</p>
 <p class="say">NAV per share would work on the numbers. But this is a multi-class fund, so in the contract I keep one aggregate measure, across all classes.</p>
 <p class="say">So I&#x27;m going with aggregate NAV, adjusted for flows. It measures the manager, not the investors.</p>
 <p class="say">A less experienced lawyer would sign the bank&#x27;s definition, because the percentages match the guide. And that would hand the bank a termination right that the fund&#x27;s own investors can trigger.</p>
@@ -197,35 +194,34 @@
 <p class="note">Clique en N5 et tape les libellés, Entrée après chacun : Worst 1M total / Worst 1M adjusted / Worst 3M per share / Worst 12M per share / Twice worst 1M / Twice worst 3M / Twice worst 12M / Lowest total NAV / One gate month / Two gate months (N5 à N14).</p>
 <p class="say">Now a small summary block on the right. In column N, the labels. In column O, the numbers.</p>
 <p class="note">O5 : =MIN(I7:I41)</p>
-<p class="say">In O5: equals MIN, open bracket, I7 colon I41, close bracket. The worst month on the bank&#x27;s measure: minus twelve point eight.</p>
+<p class="say">In O5: equals MIN, open bracket, I7 colon I41, close bracket. The worst month on the bank&#x27;s measure: minus twelve point one.</p>
 <p class="note">O6 : =MIN(J7:J41) — O7 : =MIN(K9:K41) — O8 : =MIN(L18:L41)</p>
 <p class="say">In O6, the same on column J. In O7, on column K. In O8, on column L.</p>
-<p class="say">Worst cases on the adjusted measure: minus seven point eight over one month. Minus eight point eight over three months. Minus six point one over twelve.</p>
+<p class="say">Worst cases on the adjusted measure: minus six point eight over one month. Minus seven point six over three months. Minus four point eight over twelve.</p>
 <h2 class="lh" data-time="6:30" id="sec6"><span class="tm">6:30</span>D2 : les seuils</h2>
 <p class="note">Reclique sur I20.</p>
-<p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen one month to twelve percent. I go back to I20: minus twelve point eight. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
+<p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen one month to twelve percent. I go back to I20: minus twelve point oh six. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
 <p class="note">O9 : =2*O6 — O10 : =2*O7 — O11 : =2*O8</p>
 <p class="say">In O9, I type: equals two times O6. Then two times O7 in O10, and two times O8 in O11.</p>
 <p class="note">Sélectionne O5 à O11 &gt; Accueil &gt; % &gt; une fois « Ajouter une décimale ».</p>
 <p class="say">I put these in percent as well.</p>
 <p class="say">I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p class="say">What decides it is the margin. On one month, the worst is minus seven point eight. At ten percent, I&#x27;d have barely two points of headroom. Twice the worst is fifteen point six. On three months, twice the worst is seventeen point five: the bank&#x27;s twenty still covers it. On twelve months, twelve point two: the bank&#x27;s thirty is more than enough.</p>
-<p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to five percent, and never below the bank&#x27;s number. That gives twenty on one month, and the bank&#x27;s own twenty and thirty on the others. None of them would have been hit. I&#x27;m moving one number only, the one-month level, and I leave the other two exactly where the bank put them.</p>
+<p class="say">What decides it is the margin. On one month, the worst is minus six point eight. At ten percent, I&#x27;d have barely three points of headroom. Twice the worst is thirteen point six. On three and twelve months, twice the worst is still well inside the bank&#x27;s twenty and thirty.</p>
+<p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to five percent, and never below the bank&#x27;s number. That gives fifteen on one month, and the bank&#x27;s twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
 <p class="say">A less experienced lawyer would ask for wider levels everywhere, without a reason. And that would make the bank refuse the whole package.</p>
 <h2 class="lh" data-time="8:00" id="sec7"><span class="tm">8:00</span>D3 : le plancher</h2>
 <p class="note">O12 : =MIN(G6:G41)</p>
 <p class="say">The bank loses something with the flow adjustment. It no longer sees a fund that shrinks. That&#x27;s a real credit concern, so I&#x27;ll give it an absolute floor.</p>
-<p class="say">I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
-<p class="say">In O12: equals MIN of G6 to G41. The lowest total NAV in three years: one hundred and seventeen point three million, in May 2026.</p>
-<p class="say">So one hundred and twenty is out straight away: it would already have fired last May.</p>
+<p class="say">In O12: equals MIN of G6 to G41. The lowest total NAV in three years: one hundred and twenty-three point seven million.</p>
 <p class="note">O13 : =G41*0,85*0,995 (virgule en Excel français)</p>
-<p class="say">Now the gate. In O13, I type: equals G41, times zero point eight five, times zero point nine nine five. That&#x27;s today&#x27;s NAV, after one month at the full fifteen percent gate, with a small loss. One hundred and fourteen point eight. Still well above one hundred.</p>
+<p class="say">I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
+<p class="say">What decides it is the gate. In O13, I type: equals G41, times zero point eight five, times zero point nine nine five. That&#x27;s today&#x27;s NAV, after one month at the full fifteen percent gate, with a small loss. One hundred and nineteen point nine.</p>
+<p class="say">So a floor at one hundred and twenty would fire after one month of perfectly lawful redemptions.</p>
 <p class="note">O14 : =G41*0,85*0,85</p>
-<p class="say">In O14: G41 times zero point eight five, times zero point eight five. Two full gated months in a row: ninety-eight. Below one hundred.</p>
-<p class="say">What decides it is what the bank is really worried about. One month of lawful redemptions must never terminate the fund. Two full gated months in a row is a fund in real difficulty, and that&#x27;s exactly when the bank should have a right.</p>
-<p class="say">And seventy-five would take four gated months. The bank would see no protection at all.</p>
-<p class="say">So I&#x27;m going with one hundred million. It survives one full gated month with a margin, it&#x27;s fifteen percent below the lowest NAV in three years, and it bites only in a genuine run.</p>
-<p class="say">A less experienced lawyer would pick a round number close to the historical low, like one hundred and twenty. And that would already have been hit.</p>
+<p class="say">In O14: G41 times zero point eight five, times zero point eight five. Two full gated months: one hundred and two point five. Still above one hundred.</p>
+<p class="say">And seventy-five would take about four gated months. The bank would see no protection at all.</p>
+<p class="say">So I&#x27;m going with one hundred million. It survives two full gated months, and it&#x27;s nineteen percent below the lowest NAV in three years.</p>
+<p class="say">A less experienced lawyer would pick a round number close to the historical low. And that would fail the first time the gate is used.</p>
 <p class="note">Menu Fichier &gt; Enregistrer sous… &gt; nom « NAV trigger analysis » &gt; Enregistrer. Tu ne reviens plus dans Excel.</p>
 <p class="say">I save this. File, Save As, &quot;NAV trigger analysis&quot;. Done with Excel.</p>
 <h2 class="lh" data-time="9:00" id="sec8"><span class="tm">9:00</span>Word : lire le draft</h2>
@@ -275,23 +271,23 @@
 <p class="say">Now, Review tab, Track Changes on. Everything from here is visible to the bank.</p>
 <p class="note">Curseur à la fin de la phrase d&#x27;introduction de 1.4 (« …sole Affected Party: »). Entrée.</p>
 <p class="say">I go to clause one point four, at the end of the opening sentence, and I press enter.</p>
-<p class="note">Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter | Value | Bookmark ; One-Month Decline Percentage | 20% | NAV_1M ; Three-Month Decline Percentage | 20% | NAV_3M ; Twelve-Month Decline Percentage | 30% | NAV_12M ; NAV Floor | USD 100,000,000 | NAV_Floor ; Suspension Grace Period | thirty (30) calendar days | Susp_Grace ; Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
+<p class="note">Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter | Value | Bookmark ; One-Month Decline Percentage | 15% | NAV_1M ; Three-Month Decline Percentage | 20% | NAV_3M ; Twelve-Month Decline Percentage | 30% | NAV_12M ; NAV Floor | USD 100,000,000 | NAV_Floor ; Suspension Grace Period | thirty (30) calendar days | Susp_Grace ; Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
 <p class="say">Insert tab, Table, three columns, seven rows. At the top of one point four, I put a small table with every negotiated value.</p>
-<p class="say">Headers: Parameter, Value, Bookmark. One-Month Decline Percentage, twenty percent. Three-Month, twenty percent. Twelve-Month, thirty percent. NAV Floor, USD one hundred million. Suspension Grace Period, thirty calendar days. Key Person Replacement Period, ninety calendar days.</p>
+<p class="say">Headers: Parameter, Value, Bookmark. One-Month Decline Percentage, fifteen percent. Three-Month, twenty percent. Twelve-Month, thirty percent. NAV Floor, USD one hundred million. Suspension Grace Period, thirty calendar days. Key Person Replacement Period, ninety calendar days.</p>
 <h2 class="lh" data-time="18:30" id="sec12"><span class="tm">18:30</span>Word : les signets</h2>
-<p class="note">Ligne One-Month : double-clic sur « 20 » puis Maj+flèche droite pour prendre le %. Pas la fin de cellule.</p>
-<p class="say">Each value becomes a bookmark. I select the one-month &quot;twenty percent&quot;, only the text.</p>
+<p class="note">Double-clic sur « 15 » puis Maj+flèche droite pour prendre le %. Pas la fin de cellule.</p>
+<p class="say">Each value becomes a bookmark. I select &quot;fifteen percent&quot;, only the text.</p>
 <p class="note">Insertion &gt; Signet… &gt; Nom du signet : NAV_1M &gt; Ajouter. Des crochets gris apparaissent.</p>
 <p class="say">Insert, Bookmark. I name it NAV underscore one M, and Add. You can see grey brackets around the value.</p>
-<p class="note">Même geste : le 20% de la ligne Three-Month → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
-<p class="say">Same thing for the others. The three-month twenty percent, NAV three M. Thirty percent, NAV twelve M. The floor, NAV Floor. Thirty days, Susp Grace. Ninety days, KP Period.</p>
+<p class="note">Même geste : 20% → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
+<p class="say">Same thing for the others. Twenty percent, NAV three M. Thirty percent, NAV twelve M. The floor, NAV Floor. Thirty days, Susp Grace. Ninety days, KP Period.</p>
 <p class="note">Rouvre Insertion &gt; Signet pour montrer les 6 noms, puis Annuler.</p>
 <p class="say">Here are the six bookmarks. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves one number in the next round, I change it once.</p>
 <h2 class="lh" data-time="20:00" id="sec13"><span class="tm">20:00</span>Word : 1.4(a) avec des champs REF</h2>
 <p class="note">Dans le premier tiret de (a), sélectionne « 10.0% » et supprime-le.</p>
 <p class="say">Now I rewrite the trigger itself. In sub-clause (a), I select the bank&#x27;s ten percent and delete it.</p>
 <p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Signet. Insérer un renvoi à : Texte du signet. Choisis NAV_1M. Insérer. Fermer.</p>
-<p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV one M, Insert. Twenty percent appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
+<p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV one M, Insert. Fifteen percent appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
 <p class="note">Même geste : 20.0% → NAV_3M ; 30.0% → NAV_12M. Supprime aussi « (hardcoded threshold) » s&#x27;il est là.</p>
 <p class="say">Same for twenty, NAV three M. And thirty, NAV twelve M.</p>
 <p class="note">Dans l&#x27;introduction de (a), remplace « the Net Asset Value of Party B declines by » par le texte ci-dessous.</p>
@@ -372,11 +368,11 @@
 <p class="say">I save the mark-up. File, Save As, &quot;Schedule, Fund mark-up&quot;. That&#x27;s my deliverable.</p>
 <h2 class="lh" data-time="41:00" id="sec19"><span class="tm">41:00</span>Épilogue</h2>
 <p class="note">Le livrable reste ouvert à l&#x27;écran. Ne touche plus à rien. Parle plus lentement.</p>
-<p class="say">What I verified: no breach in thirty-six months, a floor that survives a full gated month, and live references.</p>
-<p class="say">The limit: thirty-six months without a real crisis. Twenty percent is calibrated, not proven.</p>
+<p class="say">What I verified: no breach in thirty-six months, a floor that survives two fully gated months, and live references.</p>
+<p class="say">The limit: thirty-six months without a real crisis. Fifteen percent is calibrated, not proven.</p>
 <p class="say">The key decision was to change the measure, not the percentages.</p>
 <p class="say">The hardest moment was the floor. Too high, and it brings back the redemption problem. Too low, and the bank won&#x27;t accept the adjustment.</p>
-<p class="say">Weaknesses: the thirty days aren&#x27;t anchored in the offering memorandum. And two full gated months in a row would take the fund below the floor: that&#x27;s a choice, and I&#x27;d explain it to the client.</p>
+<p class="say">Weaknesses: the thirty days aren&#x27;t anchored in the offering memorandum, and the bank may push back on the floor.</p>
 <p class="say">One principle for someone less experienced: when the bank&#x27;s draft and your own playbook say the same thing, test them anyway on the fund&#x27;s data.</p>
 <p class="note">Fin. Arrête l&#x27;enregistrement.</p>
 </template>
