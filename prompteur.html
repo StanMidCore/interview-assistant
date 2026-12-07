@@ -145,75 +145,75 @@
 <p class="note">Le document Goal seul à l&#x27;écran. Ne bouge pas la souris. Ton posé, regarde la caméra de temps en temps.</p>
 <p class="say">Hi. I&#x27;m acting as legal counsel to a Cayman multi-strategy fund, managed by a French authorised AIFM.</p>
 <p class="say">A European bank has sent its opening draft of the ISDA Schedule. I have to send back the fund&#x27;s position on the NAV-based termination events.</p>
-<p class="say">I start from four files. The bank&#x27;s draft. The fund&#x27;s internal ISDA guide. An extract of the offering memorandum. And the administrator&#x27;s monthly NAV data for the last three years, with subscriptions and redemptions.</p>
-<p class="say">I work mainly in Word. I use Excel for one block of numbers at the start.</p>
-<p class="say">Four phases. One: in Excel, I build two NAV measures and I test the bank&#x27;s trigger against what actually happened. Two: I calibrate the thresholds and a NAV floor. Three: in Word, I rebuild the numbering and I lock the values into the document. Four: I align suspension and key person with the offering memorandum, and I fix the cross-references.</p>
+<p class="say">I start from 4 files. The bank&#x27;s draft. The fund&#x27;s internal ISDA guide. An extract of the offering memorandum. And the administrator&#x27;s monthly NAV data for the last 3 years, with subscriptions and redemptions.</p>
+<p class="say">I work mainly in Word. I use Excel for 1 block of numbers at the start.</p>
+<p class="say">4 phases. 1: in Excel, I build 2 NAV measures and I test the bank&#x27;s trigger against what actually happened. 2: I calibrate the thresholds and a NAV floor. 3: in Word, I rebuild the numbering and I lock the values into the document. 4: I align suspension and key person with the offering memorandum, and I fix the cross-references.</p>
 <p class="say">The decisions I expect: which NAV the trigger measures, where the thresholds sit, what floor I give the bank, how suspension is treated, and how long the key-person period is.</p>
-<p class="say">My constraints: the offering memorandum, with its fifteen percent redemption gate. AIFMD II on liquidity tools. And the bank&#x27;s legitimate credit concern.</p>
-<p class="say">The result is accepted if three things are true. No proposed trigger would have been hit in the last thirty-six months. The floor survives one full gated month. And every cross-reference still points to the right clause at the end.</p>
-<p class="note">Pause d&#x27;une seconde. Passe à Excel.</p>
+<p class="say">My constraints: the offering memorandum, with its 15% redemption gate. AIFMD II on liquidity tools. And the bank&#x27;s legitimate credit concern.</p>
+<p class="say">The result is accepted if 3 things are true. No proposed trigger would have been hit in the last 36 months. The floor survives 1 full gated month. And every cross-reference still points to the right clause at the end.</p>
+<p class="note">Pause : 1 seconde. Passe à Excel.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="2:00" id="sec1"><span class="tm">2:00</span><span class="ttl">Excel : ouvrir le fichier</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir… &gt; choisis le fichier de VL &gt; Ouvrir.</p>
 <p class="say">I&#x27;m switching to Excel. It&#x27;s empty. I go to the File menu, Open, and I pick the administrator&#x27;s NAV file.</p>
-<p class="say">Let me describe what&#x27;s on screen. One row per month. Row six is December 2023, row forty-one is November 2026.</p>
+<p class="say">Let me describe what&#x27;s on screen. 1 row per month. Row 6 is December 2023, row 41 is November 2026.</p>
 <p class="say">Column C is the NAV per share. Column D, subscriptions. Column E, redemptions, as negative numbers. Column F, net flows. Column G, total net assets, in millions of dollars. Column H, the number of shares.</p>
-<p class="say">The bank&#x27;s draft says the trigger runs on aggregate NAV, with no adjustment for subscriptions or redemptions. The fund&#x27;s guide gives exactly the same percentages: ten, twenty, thirty. So on paper, there&#x27;s nothing to negotiate. I want to see what that definition does on this fund&#x27;s own data.</p>
+<p class="say">The bank&#x27;s draft says the trigger runs on aggregate NAV, with no adjustment for subscriptions or redemptions. The fund&#x27;s guide gives exactly the same percentages: 10, 20, 30. So on paper, there&#x27;s nothing to negotiate. I want to see what that definition does on this fund&#x27;s own data.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="2:30" id="sec2"><span class="tm">2:30</span><span class="ttl">Excel : les six colonnes</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">En-têtes, Tab entre chaque : I5 1M Total | J5 1M Per share | K5 3M Total | L5 3M Per share | M5 12M Total | N5 12M Per share</p>
-<p class="say">Six columns: one, three and twelve months, each on total NAV and on NAV per share.</p>
+<p class="say">6 columns: 1, 3 and 12 months, each on total NAV and on NAV per share.</p>
 <p class="note">I7 : =G7/G6-1   —   J7 : =C7/C6-1   →  sélectionne I7:J7, double-clic sur le petit carré</p>
-<p class="say">One month. Total NAV in I, NAV per share in J.</p>
+<p class="say">1 month. Total NAV in I, NAV per share in J.</p>
 <p class="note">K9 : =G9/G6-1   —   L9 : =C9/C6-1   →  sélectionne K9:L9, double-clic sur le petit carré</p>
-<p class="say">Three months.</p>
+<p class="say">3 months.</p>
 <p class="note">M18 : =G18/G6-1   —   N18 : =C18/C6-1   →  sélectionne M18:N18, double-clic sur le petit carré</p>
-<p class="say">Twelve months.</p>
+<p class="say">12 months.</p>
 <p class="note">Sélectionne I7:N41 &gt; Accueil &gt; % &gt; une fois « Ajouter une décimale ».</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="3:30" id="sec3"><span class="tm">3:30</span><span class="ttl">Excel : le faux déclenchement</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">I7:I41 &gt; Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance &gt; Inférieur à… &gt; -10% &gt; OK. Résultat : I20 rouge.</p>
-<p class="say">The bank&#x27;s ten percent on total NAV: one month lights up. February 2025, minus twelve point one.</p>
+<p class="say">The bank&#x27;s 10% on total NAV: 1 month lights up. February 2025, minus 12.1.</p>
 <p class="note">J7:J41 &gt; même règle, -10%. Résultat : rien.</p>
-<p class="say">Per share: nothing. February is minus one point nine.</p>
+<p class="say">Per share: nothing. February is minus 1.9.</p>
 <p class="note">Clique sur E20 (−17,5).</p>
-<p class="say">What happened is a seventeen and a half million dollar redemption.</p>
-<p class="note">Ici la contrainte mord. Silence d&#x27;une seconde.</p>
+<p class="say">What happened is a 17.5 million dollar redemption.</p>
+<p class="note">Ici la contrainte mord. Silence : 1 seconde.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="4:30" id="sec4"><span class="tm">4:30</span><span class="ttl">D1 : quelle VL mesure le trigger</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">NAV per share doesn&#x27;t move when investors come in or go out. So it shows the manager&#x27;s performance, without the flows.</p>
-<p class="note">Les quatre formules. Lentement.</p>
-<p class="say">I have three options here. Keep total NAV, as the bank wants. Use the NAV per share of one class. Or use aggregate NAV, adjusted for flows.</p>
-<p class="say">What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month, under its gate. With total NAV, a ten percent trigger can be hit by the investors alone.</p>
-<p class="say">NAV per share gives the right answer on the numbers. But this is a multi-class fund, so in the contract I keep one aggregate measure, across all classes, adjusted for flows. It gives the same result.</p>
+<p class="note">Les 4 formules. Lentement.</p>
+<p class="say">I have 3 options here. Keep total NAV, as the bank wants. Use the NAV per share of 1 class. Or use aggregate NAV, adjusted for flows.</p>
+<p class="say">What decides it is the offering memorandum. The fund can lawfully take up to 15% of redemptions in a single month, under its gate. With total NAV, a 10% trigger can be hit by the investors alone.</p>
+<p class="say">NAV per share gives the right answer on the numbers. But this is a multi-class fund, so in the contract I keep 1 aggregate measure, across all classes, adjusted for flows. It gives the same result.</p>
 <p class="say">So I&#x27;m going with aggregate NAV, adjusted for flows. It measures the manager, not the investors.</p>
 <p class="say">A less experienced lawyer would sign the bank&#x27;s definition, because the percentages match the guide. And that would hand the bank a termination right that the fund&#x27;s own investors can trigger.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="5:30" id="sec5"><span class="tm">5:30</span><span class="ttl">Excel : les pires baisses</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Lis le « Min » dans la barre d&#x27;état (réglage AVANT l&#x27;enregistrement : clic droit sur la barre d&#x27;état &gt; coche « Minimum »).</p>
 <p class="note">J7:J41 → −6,8 %   |   L9:L41 → −7,6 %   |   N18:N41 → −4,8 %</p>
-<p class="say">Worst per share: minus six point eight on one month, minus seven point six on three, minus four point eight on twelve.</p>
+<p class="say">Worst per share: minus 6.8 on 1 month, minus 7.6 on 3, minus 4.8 on 12.</p>
 <p class="note">K9:K41 → −14,0 %   |   M18:M41 → −18,6 %</p>
-<p class="say">On total NAV, three and twelve months stay inside the bank&#x27;s twenty and thirty. Only the one-month trigger is the problem.</p>
+<p class="say">On total NAV, 3 and 12 months stay inside the bank&#x27;s 20 and 30. Only the 1-month trigger is the problem.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="6:30" id="sec6"><span class="tm">6:30</span><span class="ttl">D2 : les seuils</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Reclique sur I20. Les doubles se font de tête.</p>
-<p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen one month to twelve percent. I go back to I20: minus twelve point oh six. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
-<p class="say">I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p class="say">What decides it is the margin. On one month, the worst is minus six point eight. At ten percent, I&#x27;d have barely three points of headroom. Twice the worst is about fourteen. On three months, twice seven point six is about fifteen: the bank&#x27;s twenty covers it. On twelve months, twice four point eight is under ten: the bank&#x27;s thirty is more than enough.</p>
-<p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to five percent, and never below the bank&#x27;s number. That gives fifteen on one month, and the bank&#x27;s twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
+<p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen 1 month to 12%. I go back to I20: minus 12.06. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
+<p class="say">I have 3 options for the levels. Keep 10, 20, 30 on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
+<p class="say">What decides it is the margin. On 1 month, the worst is minus 6.8. At 10%, I&#x27;d have barely 3 points of headroom. Twice the worst is about 14. On 3 months, twice 7.6 is about 15: the bank&#x27;s 20 covers it. On 12 months, twice 4.8 is under 10: the bank&#x27;s 30 is more than enough.</p>
+<p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to 5%, and never below the bank&#x27;s number. That gives 15 on 1 month, and the bank&#x27;s 20 and 30 on the others. None of them would have been hit. I spend my negotiating capital on 1 number only.</p>
 <p class="say">A less experienced lawyer would ask for wider levels everywhere, without a reason. And that would make the bank refuse the whole package.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="8:00" id="sec7"><span class="tm">8:00</span><span class="ttl">D3 : le plancher</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Clique sur G41 (141,82) et laisse-le sélectionné pendant tout le calcul dit à voix haute.</p>
 <p class="say">The bank loses something with the flow adjustment. It no longer sees a fund that shrinks. That&#x27;s a real credit concern, so I&#x27;ll give it an absolute floor.</p>
-<p class="say">I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
-<p class="say">What decides it is the gate. Today&#x27;s NAV, in G41: one hundred and forty-one point eight million. One month at the full fifteen percent gate takes off about twenty-one million. That leaves one hundred and twenty point five. Add a small loss of half a percent, and the fund is just under one hundred and twenty.</p>
+<p class="say">I have 3 options: 120 million, 100, or 75.</p>
+<p class="say">What decides it is the gate. Today&#x27;s NAV, in G41: 141.8 million. 1 month at the full 15% gate takes off about 21 million. That leaves 120.5. Add a small loss of 0.5%, and the fund is just under 120.</p>
 <p class="note">Pause. C&#x27;est ici que la contrainte mord.</p>
-<p class="say">So a floor at one hundred and twenty would fire after one single month of perfectly lawful redemptions.</p>
-<p class="say">If the gate runs a second month, fifteen percent off one hundred and twenty is about one hundred and two. Still above one hundred.</p>
-<p class="say">And seventy-five would take about four gated months. The bank would see no protection at all.</p>
-<p class="say">So I&#x27;m going with one hundred million. It survives two full gated months.</p>
+<p class="say">So a floor at 120 would fire after 1 single month of perfectly lawful redemptions.</p>
+<p class="say">If the gate runs a second month, 15% off 120 is about 102. Still above 100.</p>
+<p class="say">And 75 would take about 4 gated months. The bank would see no protection at all.</p>
+<p class="say">So I&#x27;m going with 100 million. It survives 2 full gated months.</p>
 <p class="say">A less experienced lawyer would pick a round number close to today&#x27;s level. And that would fail the first time the gate is used.</p>
 <p class="note">Menu Fichier &gt; Enregistrer sous… &gt; nom « NAV trigger analysis » &gt; Enregistrer. Tu ne reviens plus dans Excel.</p>
 <p class="say">I save this. File, Save As, &quot;NAV trigger analysis&quot;. Done with Excel.</p>
@@ -223,11 +223,11 @@
 <p class="say">Now Word. It&#x27;s empty. File, Open, the bank&#x27;s draft. File, Open again, the offering memorandum extract. Window menu, Arrange All: the draft on the left, the offering memorandum on the right.</p>
 <p class="note">Dans le draft : onglet Affichage &gt; coche « Volet de navigation ». Onglet « Titres » du volet.</p>
 <p class="say">In the draft, View tab, I tick Navigation Pane. On the left I can see every heading.</p>
-<p class="say">Look at the numbers: one point one, one point two, one point three, one point four, and then one point six. One point five is missing. The numbers are typed by hand.</p>
+<p class="say">Look at the numbers: 1.1, 1.2, 1.3, 1.4, and then 1.6. 1.5 is missing. The numbers are typed by hand.</p>
 <p class="note">Fais défiler jusqu&#x27;à 5.2. Montre la ligne des renvois avec la souris.</p>
-<p class="say">I scroll down to clause five point two. It lists the cross-references as plain text: Section one point three, one point four (a), and so on, up to one point six. If I insert anything, those will all be wrong.</p>
+<p class="say">I scroll down to clause 5.2. It lists the cross-references as plain text: Section 1.3, 1.4 (a), and so on, up to 1.6. If I insert anything, those will all be wrong.</p>
 <p class="note">Clique sur le titre « 1.4 Additional Termination Events ». Montre la zone Styles de l&#x27;onglet Accueil.</p>
-<p class="say">I click on the heading one point four. In the Styles gallery, it&#x27;s Heading 2. And sub-clause (a) is Heading 3. So the headings have styles, but the numbers are typed.</p>
+<p class="say">I click on the heading 1.4. In the Styles gallery, it&#x27;s Heading 2. And sub-clause (a) is Heading 3. So the headings have styles, but the numbers are typed.</p>
 <p class="say">So before I touch the substance, I rebuild the structure.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="12:00" id="sec9"><span class="tm">12:00</span><span class="ttl">Word : la liste à plusieurs niveaux</span><span class="chev">▸</span></h2><div class="body">
@@ -236,11 +236,11 @@
 <p class="note">Accueil &gt; Liste à plusieurs niveaux (icône 1-a-i) &gt; Définir une nouvelle liste à plusieurs niveaux… Si la boîte est réduite, clique sur la flèche en bas à gauche.</p>
 <p class="say">Home tab, Multilevel List, Define New Multilevel List. I&#x27;m linking each level of numbering to a heading style.</p>
 <p class="note">Niveau 1 : Style de numérotation 1, 2, 3. Mise en forme : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Associer au style : Titre 1. Suivi du numéro par : Espace.</p>
-<p class="say">Level one. Number style one, two, three. In the format box, I type &quot;PART&quot;, a space, the number, and a full stop. I link this level to Heading 1. Followed by a space.</p>
+<p class="say">Level 1. Number style 1, 2, 3. In the format box, I type &quot;PART&quot;, a space, the number, and a full stop. I link this level to Heading 1. Followed by a space.</p>
 <p class="note">Niveau 2 : efface la mise en forme. « Inclure le numéro du niveau » : Niveau 1. Tape un point. Style de numérotation 1, 2, 3. Associer : Titre 2. Recommencer après : Niveau 1. Suivi par : Espace.</p>
-<p class="say">Level two. I clear the format box, I include the level-one number, I type a full stop, and then the level-two number. That gives one point one. Linked to Heading 2. Restart after level one.</p>
+<p class="say">Level 2. I clear the format box, I include the level-1 number, I type a full stop, and then the level-2 number. That gives 1.1. Linked to Heading 2. Restart after level 1.</p>
 <p class="note">Niveau 3 : Style a, b, c. Mise en forme : parenthèse ouvrante, lettre grise, parenthèse fermante. Associer : Titre 3. Recommencer après : Niveau 2. Suivi par : Espace.</p>
-<p class="say">Level three. Letters: a, b, c, in brackets. Linked to Heading 3. Restart after level two.</p>
+<p class="say">Level 3. Letters: a, b, c, in brackets. Linked to Heading 3. Restart after level 2.</p>
 <p class="note">Clique OK.</p>
 <p class="say">OK. Every heading now has an automatic number. You can see each one twice for now: the automatic number, and the typed one. I&#x27;ll remove the typed ones.</p>
 </div></section>
@@ -248,47 +248,47 @@
 <p class="note">Menu Édition &gt; Rechercher &gt; Rechercher et remplacer avancé… &gt; onglet Remplacer. Flèche en bas pour les options. Coche « Utiliser les caractères génériques ».</p>
 <p class="say">I&#x27;ll remove the typed numbers with a wildcard search, limited to each heading style, so I don&#x27;t touch the body text. Edit menu, Find, Advanced Find and Replace. Replace tab. I tick &quot;Use wildcards&quot;.</p>
 <p class="note">Rechercher : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Format &gt; Style… &gt; Titre 2 &gt; OK. Remplacer par : vide. Remplacer tout. Word annonce 7.</p>
-<p class="say">For Heading 2: find one or two digits, a dot, one or two digits, and a space. Format, Style, Heading 2. Replace with nothing. Replace All. Seven replacements.</p>
+<p class="say">For Heading 2: find 1 or 2 digits, a dot, 1 or 2 digits, and a space. Format, Style, Heading 2. Replace with nothing. Replace All. 7 replacements.</p>
 <p class="note">Bouton « Sans attributs ». Rechercher : PART [0-9]. (espace final). Format &gt; Style &gt; Titre 1. Remplacer tout : 2.</p>
-<p class="say">For Heading 1: &quot;PART&quot;, a digit, a dot, a space. Style Heading 1. Replace All. Two.</p>
+<p class="say">For Heading 1: &quot;PART&quot;, a digit, a dot, a space. Style Heading 1. Replace All. 2.</p>
 <p class="note">« Sans attributs ». Rechercher : \([a-z]\) (espace final). Format &gt; Style &gt; Titre 3. Remplacer tout : 3. Ferme la boîte.</p>
-<p class="say">For Heading 3: a letter in brackets. Style Heading 3. Replace All. Three. I close the box.</p>
+<p class="say">For Heading 3: a letter in brackets. Style Heading 3. Replace All. 3. I close the box.</p>
 <p class="note">SI ÇA RATE : efface les numéros à la main, titre par titre, et dis « I&#x27;ll do this by hand, it&#x27;s safer ».</p>
 <p class="note">Clic droit sur « PART 2. » &gt; Définir la valeur de numérotation… &gt; Définir la valeur à : 5 &gt; OK.</p>
-<p class="say">One thing: Word has called the last part &quot;Part 2&quot;, because there are no Parts 2 to 4 in this draft. I right-click on the number, Set Numbering Value, and I set it to five. Now it&#x27;s Part 5, with five point one and five point two.</p>
+<p class="say">One thing: Word has called the last part &quot;Part 2&quot;, because there are no Parts 2 to 4 in this draft. I right-click on the number, Set Numbering Value, and I set it to 5. Now it&#x27;s Part 5, with 5.1 and 5.2.</p>
 <p class="note">Montre le volet de navigation.</p>
-<p class="say">In the navigation pane: one point one to one point five. Set-Off is now one point five, not one point six.</p>
+<p class="say">In the navigation pane: 1.1 to 1.5. Set-Off is now 1.5, not 1.6.</p>
 <p class="note">Fais défiler jusqu&#x27;à 5.2. Pointe « Section 1.6 » avec la souris.</p>
-<p class="say">And look at five point two. It still says Section one point six. That reference now points to nothing. That&#x27;s exactly why I&#x27;ll replace these with real cross-references at the end.</p>
+<p class="say">And look at 5.2. It still says Section 1.6. That reference now points to nothing. That&#x27;s exactly why I&#x27;ll replace these with real cross-references at the end.</p>
 <p class="note">Clique dans le titre « PART 1. ». Onglet Révision &gt; Nouveau commentaire. Tape le commentaire.</p>
-<p class="say">I&#x27;m doing this before I switch on track changes, so the bank sees my substantive changes, not forty lines of formatting. Review tab, New Comment. I type: &quot;Numbering rebuilt on heading styles; no change of substance.&quot;</p>
+<p class="say">I&#x27;m doing this before I switch on track changes, so the bank sees my substantive changes, not 40 lines of formatting. Review tab, New Comment. I type: &quot;Numbering rebuilt on heading styles; no change of substance.&quot;</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="17:00" id="sec11"><span class="tm">17:00</span><span class="ttl">Word : suivi des modifications et tableau</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Onglet Révision &gt; Suivi des modifications : le bouton reste enfoncé.</p>
 <p class="say">Now, Review tab, Track Changes on. Everything from here is visible to the bank.</p>
 <p class="note">Curseur à la fin de la phrase d&#x27;introduction de 1.4 (« …sole Affected Party: »). Entrée.</p>
-<p class="say">I go to clause one point four, at the end of the opening sentence, and I press enter.</p>
+<p class="say">I go to clause 1.4, at the end of the opening sentence, and I press enter.</p>
 <p class="note">Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter | Value | Bookmark ; One-Month Decline Percentage | 15% | NAV_1M ; Three-Month Decline Percentage | 20% | NAV_3M ; Twelve-Month Decline Percentage | 30% | NAV_12M ; NAV Floor | USD 100,000,000 | NAV_Floor ; Suspension Grace Period | thirty (30) calendar days | Susp_Grace ; Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
-<p class="say">Insert tab, Table, three columns, seven rows. At the top of one point four, I put a small table with every negotiated value.</p>
-<p class="say">Headers: Parameter, Value, Bookmark. One-Month Decline Percentage, fifteen percent. Three-Month, twenty percent. Twelve-Month, thirty percent. NAV Floor, USD one hundred million. Suspension Grace Period, thirty calendar days. Key Person Replacement Period, ninety calendar days.</p>
+<p class="say">Insert tab, Table, 3 columns, 7 rows. At the top of 1.4, I put a small table with every negotiated value.</p>
+<p class="say">Headers: Parameter, Value, Bookmark. 1-Month Decline Percentage, 15%. 3-Month, 20%. 12-Month, 30%. NAV Floor, USD 100 million. Suspension Grace Period, 30 calendar days. Key Person Replacement Period, 90 calendar days.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="18:30" id="sec12"><span class="tm">18:30</span><span class="ttl">Word : les signets</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Double-clic sur « 15 » puis Maj+flèche droite pour prendre le %. Pas la fin de cellule.</p>
-<p class="say">Each value becomes a bookmark. I select &quot;fifteen percent&quot;, only the text.</p>
+<p class="say">Each value becomes a bookmark. I select &quot;15%&quot;, only the text.</p>
 <p class="note">Insertion &gt; Signet… &gt; Nom du signet : NAV_1M &gt; Ajouter. Des crochets gris apparaissent.</p>
-<p class="say">Insert, Bookmark. I name it NAV underscore one M, and Add. You can see grey brackets around the value.</p>
+<p class="say">Insert, Bookmark. I name it NAV underscore 1 M, and Add. You can see grey brackets around the value.</p>
 <p class="note">Même geste : 20% → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
-<p class="say">Same thing for the others. Twenty percent, NAV three M. Thirty percent, NAV twelve M. The floor, NAV Floor. Thirty days, Susp Grace. Ninety days, KP Period.</p>
+<p class="say">Same thing for the others. 20%, NAV 3M. 30%, NAV 12M. The floor, NAV Floor. 30 days, Susp Grace. 90 days, KP Period.</p>
 <p class="note">Rouvre Insertion &gt; Signet pour montrer les 6 noms, puis Annuler.</p>
-<p class="say">Here are the six bookmarks. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves one number in the next round, I change it once.</p>
+<p class="say">Here are the 6 bookmarks. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves 1 number in the next round, I change it once.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="20:00" id="sec13"><span class="tm">20:00</span><span class="ttl">Word : 1.4(a) avec des champs REF</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Dans le premier tiret de (a), sélectionne « 10.0% » et supprime-le.</p>
-<p class="say">Now I rewrite the trigger itself. In sub-clause (a), I select the bank&#x27;s ten percent and delete it.</p>
+<p class="say">Now I rewrite the trigger itself. In sub-clause (a), I select the bank&#x27;s 10% and delete it.</p>
 <p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Signet. Insérer un renvoi à : Texte du signet. Choisis NAV_1M. Insérer. Fermer.</p>
-<p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV one M, Insert. Fifteen percent appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
+<p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV 1M, Insert. 15% appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
 <p class="note">Même geste : 20.0% → NAV_3M ; 30.0% → NAV_12M. Supprime aussi « (hardcoded threshold) » s&#x27;il est là.</p>
-<p class="say">Same for twenty, NAV three M. And thirty, NAV twelve M.</p>
+<p class="say">Same for 20, NAV 3M. And 30, NAV 12M.</p>
 <p class="note">Dans l&#x27;introduction de (a), remplace « the Net Asset Value of Party B declines by » par le texte ci-dessous.</p>
 <p class="say">Now the measure. I replace &quot;the Net Asset Value of Party B declines by&quot; with:</p>
 <p class="type">the Flow-Adjusted NAV Decline of Party B over the relevant period equals or exceeds</p>
@@ -297,62 +297,62 @@
 <p class="type">&quot;Flow-Adjusted NAV Decline&quot; means, for any period, the decline in the Net Asset Value of Party B over that period after adding back all redemptions and deducting all subscriptions with a dealing date within that period, calculated for each calendar month and compounded, on the basis of the statements delivered under Section</p>
 <p class="say">Add back redemptions, take out subscriptions, by dealing date. Dealing date matters: a redemption dealt in January and paid in February has to stay in January.</p>
 <p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre. Insérer un renvoi à : Numéro de titre (contexte complet). Choisis « NAV Reporting and Delivery ». Insérer. Fermer. Tape un point.</p>
-<p class="say">And the reference to the reporting clause is a real cross-reference. Insert, Cross-reference, Heading, heading number, full context. NAV Reporting and Delivery. Five point one appears in grey.</p>
+<p class="say">And the reference to the reporting clause is a real cross-reference. Insert, Cross-reference, Heading, heading number, full context. NAV Reporting and Delivery. 5.1 appears in grey.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="23:00" id="sec14"><span class="tm">23:00</span><span class="ttl">Word : le nouveau (b) NAV Floor Event</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Curseur à la fin du dernier paragraphe de (a). Entrée. Accueil &gt; galerie Styles &gt; Titre 3. Tape le titre.</p>
 <p class="say">Then a new sub-clause for the floor. At the end of (a), enter, and I apply Heading 3. Word letters it (b) on its own. I type &quot;NAV Floor Event&quot;.</p>
 <p class="note">Montre le volet de navigation.</p>
-<p class="say">Look at the navigation pane. The old suspension clause is now (c), key person is now (d). Every reference in five point two is now off by one letter as well.</p>
+<p class="say">Look at the navigation pane. The old suspension clause is now (c), key person is now (d). Every reference in 5.2 is now off by 1 letter as well.</p>
 <p class="note">Entrée. Accueil &gt; Styles &gt; Normal. Tape le texte, puis Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; NAV_Floor &gt; Insérer. Tape un point.</p>
 <p class="say">Enter, Normal style, and I type:</p>
 <p class="type">It shall constitute an Additional Termination Event if the Net Asset Value of Party B as of any Valuation Date is less than</p>
-<p class="say">And a cross-reference to the NAV Floor bookmark. One hundred million.</p>
+<p class="say">And a cross-reference to the NAV Floor bookmark. 100 million.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="25:00" id="sec15"><span class="tm">25:00</span><span class="ttl">D4 : la suspension</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Clique dans la fenêtre de l&#x27;OM. Sélectionne 8.2 &gt; Accueil &gt; Surlignage jaune. Pareil pour 9.1 puis 9.2.</p>
-<p class="say">Suspension. First the offering memorandum. I highlight section eight point two: the board can suspend NAV and redemptions. Nine point one: the fifteen percent gate. Nine point two: side pockets.</p>
+<p class="say">Suspension. First the offering memorandum. I highlight section 8.2: the board can suspend NAV and redemptions. 9.1: the 15% gate. 9.2: side pockets.</p>
 <p class="note">Retour au draft, (c). Montre la phrase de la banque avec la souris.</p>
 <p class="say">The bank&#x27;s clause: an immediate termination event for any suspension, gate or side pocket, for any reason. So exactly the tools the offering memorandum gives the board.</p>
-<p class="note">Les quatre formules.</p>
-<p class="say">I have three options. Delete the clause. Accept it. Or carve out the offering memorandum&#x27;s tools, and give suspensions a grace period.</p>
+<p class="note">Les 4 formules.</p>
+<p class="say">I have 3 options. Delete the clause. Accept it. Or carve out the offering memorandum&#x27;s tools, and give suspensions a grace period.</p>
 <p class="say">What decides it is AIFMD II. Since April this year, the manager of an open-ended fund must select liquidity tools, and may suspend in the investors&#x27; interest, and it notifies its regulator. This applies to a French manager, even for a Cayman fund. A clause that terminates the hedges the moment the manager uses those tools punishes the fund for following the regulation.</p>
 <p class="say">So I&#x27;m going with the carve-out.</p>
 <p class="note">Sélectionne le paragraphe de la banque sous (c) et supprime-le. Tape (i), (ii), (iii).</p>
-<p class="say">I delete the bank&#x27;s paragraph and I type three short paragraphs. Paragraph (i):</p>
+<p class="say">I delete the bank&#x27;s paragraph and I type 3 short paragraphs. Paragraph (i):</p>
 <p class="type">(i) No Additional Termination Event shall occur by reason only of the application of a redemption gate or the designation of a side pocket in accordance with the Offering Memorandum of Party B.</p>
 <p class="say">A gate or a side pocket is never a termination event. Paragraph (ii):</p>
 <p class="type">(ii) It shall constitute an Additional Termination Event if Party B suspends the determination of its Net Asset Value or the payment of redemption proceeds and such suspension continues for more than</p>
 <p class="note">Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; Susp_Grace &gt; Insérer. Tape un point.</p>
-<p class="say">And a cross-reference to the grace period bookmark: thirty days. The offering memorandum doesn&#x27;t give a number. Thirty days covers a market closure, and stays within one dealing cycle. Paragraph (iii):</p>
+<p class="say">And a cross-reference to the grace period bookmark: 30 days. The offering memorandum doesn&#x27;t give a number. 30 days covers a market closure, and stays within 1 dealing cycle. Paragraph (iii):</p>
 <p class="type">(iii) Party B shall notify Party A of any such suspension within two (2) Business Days of its declaration.</p>
 <p class="say">A less experienced lawyer would delete the clause, and the bank would refuse. Or accept it, and the fund would lose its hedges in the middle of a crisis.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="31:00" id="sec16"><span class="tm">31:00</span><span class="ttl">D5 : key person</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Fenêtre de l&#x27;OM : surligne la section 10, surtout « thirty (30) to ninety (90) calendar days ».</p>
-<p class="say">Key person. In the offering memorandum, section ten: thirty to ninety days, depending on whether the replacement is interim or permanent.</p>
+<p class="say">Key person. In the offering memorandum, section 10: 30 to 90 days, depending on whether the replacement is interim or permanent.</p>
 <p class="note">Retour au draft, (d). Montre « thirty (30) calendar days » et « sole discretion ».</p>
-<p class="say">The bank wants a replacement it approves in its sole discretion, within thirty days. The guide also says thirty.</p>
-<p class="say">I have three options: thirty, sixty or ninety days.</p>
-<p class="say">What decides it is section ten of the offering memorandum. A permanent replacement needs ninety days. If the ISDA is shorter, the bank can terminate while the board is still running a lawful process.</p>
-<p class="say">So I&#x27;m going with ninety days.</p>
+<p class="say">The bank wants a replacement it approves in its sole discretion, within 30 days. The guide also says 30.</p>
+<p class="say">I have 3 options: 30, 60 or 90 days.</p>
+<p class="say">What decides it is section 10 of the offering memorandum. A permanent replacement needs 90 days. If the ISDA is shorter, the bank can terminate while the board is still running a lawful process.</p>
+<p class="say">So I&#x27;m going with 90 days.</p>
 <p class="note">Sélectionne « acceptable to Party A in its sole discretion », supprime, tape à la place :</p>
 <p class="say">I take out the bank&#x27;s sole discretion, and I type instead:</p>
 <p class="type">approved by the board of directors of Party B and notified to investors in accordance with the Offering Memorandum</p>
 <p class="note">Sélectionne « thirty (30) calendar days », supprime. Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; KP_Period &gt; Insérer.</p>
-<p class="say">I delete &quot;thirty calendar days&quot; and I insert a cross-reference to the KP Period bookmark. Ninety days.</p>
+<p class="say">I delete &quot;30 calendar days&quot; and I insert a cross-reference to the KP Period bookmark. 90 days.</p>
 <p class="note">Clique à la fin du paragraphe et tape :</p>
 <p class="say">And the bank gets notice:</p>
 <p class="type">Party B shall notify Party A of any such cessation within five (5) Business Days.</p>
-<p class="say">A less experienced lawyer would keep thirty because the guide says so. And that would make the ISDA stricter than the fund&#x27;s own governance.</p>
+<p class="say">A less experienced lawyer would keep 30 because the guide says so. And that would make the ISDA stricter than the fund&#x27;s own governance.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="35:00" id="sec17"><span class="tm">35:00</span><span class="ttl">Word : les renvois automatiques de 5.2</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Va en 5.2. Sélectionne seulement « 1.3 » (pas le mot Section) et supprime-le.</p>
-<p class="say">Now five point two. I replace each typed reference with a real cross-reference. I select &quot;one point three&quot; and delete it.</p>
+<p class="say">Now 5.2. I replace each typed reference with a real cross-reference. I select &quot;1.3&quot; and delete it.</p>
 <p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre &gt; Numéro de titre (contexte complet) &gt; « Cross Default » &gt; Insérer. Laisse la boîte ouverte.</p>
 <p class="say">Insert, Cross-reference, Heading, heading number in full context. Cross Default. Insert. I leave the box open.</p>
 <p class="note">Dans le texte, supprime « 1.4(a) » ; dans la boîte, choisis « Net Asset Value (NAV) Trigger Event » &gt; Insérer. Puis (b) NAV Floor Event, (c) Suspension, (d) Key Person, et « 1.6 » → Set-Off.</p>
-<p class="say">One point four (a), the NAV trigger. (b), the floor. (c), suspension. (d), key person. And the old one point six: Set-Off, which now shows one point five.</p>
+<p class="say">1.4 (a), the NAV trigger. (b), the floor. (c), suspension. (d), key person. And the old 1.6: Set-Off, which now shows 1.5.</p>
 <p class="note">Ferme la boîte. Cmd+A, puis F9 (ou fn+F9). Clique ailleurs.</p>
 <p class="say">I close the box. Select all, and update fields.</p>
 <p class="note">Option+F9 : les codes de champ s&#x27;affichent. Montre-les. Option+F9 à nouveau.</p>
@@ -360,24 +360,24 @@
 </div></section>
 <section class="sec"><h2 class="lh" data-time="39:00" id="sec18"><span class="tm">39:00</span><span class="ttl">Test final</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Dans le tableau : clique juste après « USD 1 », supprime le 0 suivant (Suppr ou fn+Retour arrière), tape 2. Ne retape pas toute la valeur : ça effacerait le signet.</p>
-<p class="say">Final check. If the bank moves the floor, does the clause follow? In the table, I change one hundred to one hundred and twenty.</p>
+<p class="say">Final check. If the bank moves the floor, does the clause follow? In the table, I change 100 to 120.</p>
 <p class="note">Cmd+A, F9. Va voir la clause (b).</p>
-<p class="say">Select all, update. Clause (b) now says one hundred and twenty million. It follows.</p>
+<p class="say">Select all, update. Clause (b) now says 120 million. It follows.</p>
 <p class="note">Remets 0 à la place du 2. Cmd+A, F9.</p>
-<p class="say">And back to one hundred. Update again.</p>
+<p class="say">And back to 100. Update again.</p>
 <p class="note">Volet de navigation : fais-le défiler du haut en bas.</p>
-<p class="say">The numbering runs from one point one to one point five, (a) to (d), with no gap. Five point one and five point two.</p>
-<p class="say">And in Excel, zero breaches on the new set of thresholds.</p>
+<p class="say">The numbering runs from 1.1 to 1.5, (a) to (d), with no gap. 5.1 and 5.2.</p>
+<p class="say">And in Excel, 0 breaches on the new set of thresholds.</p>
 <p class="note">Fichier &gt; Enregistrer sous… &gt; « Schedule – Fund mark-up » &gt; format .docx &gt; Enregistrer. Laisse le document ouvert, plein écran.</p>
 <p class="say">I save the mark-up. File, Save As, &quot;Schedule, Fund mark-up&quot;. That&#x27;s my deliverable.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="41:00" id="sec19"><span class="tm">41:00</span><span class="ttl">Épilogue</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Le livrable reste ouvert à l&#x27;écran. Ne touche plus à rien. Parle plus lentement.</p>
-<p class="say">What I verified: no breach in thirty-six months, a floor that survives two fully gated months, and live references.</p>
-<p class="say">The limit: thirty-six months without a real crisis. Fifteen percent is calibrated, not proven.</p>
+<p class="say">What I verified: no breach in 36 months, a floor that survives 2 fully gated months, and live references.</p>
+<p class="say">The limit: 36 months without a real crisis. 15% is calibrated, not proven.</p>
 <p class="say">The key decision was to change the measure, not the percentages.</p>
 <p class="say">The hardest moment was the floor. Too high, and it brings back the redemption problem. Too low, and the bank won&#x27;t accept the adjustment.</p>
-<p class="say">Weaknesses: the thirty days aren&#x27;t anchored in the offering memorandum, and the bank may push back on the floor.</p>
+<p class="say">Weaknesses: the 30 days aren&#x27;t anchored in the offering memorandum, and the bank may push back on the floor.</p>
 <p class="say">One principle for someone less experienced: when the bank&#x27;s draft and your own playbook say the same thing, test them anyway on the fund&#x27;s data.</p>
 <p class="note">Fin. Arrête l&#x27;enregistrement.</p>
 </div></section>
@@ -400,19 +400,19 @@
 <p><strong>À l'écran :</strong> le document Goal seul. La souris ne bouge presque pas.</p>
 <blockquote>
 <p>Hi. I'm acting as legal counsel to a Cayman multi-strategy fund managed by a French authorised AIFM. A European bank has sent its opening draft of the ISDA Schedule, and I have to send back the fund's position on the NAV-based termination events.</p>
-<p>I start from four files: the bank's draft, the fund's internal ISDA guide, an extract of the offering memorandum, and the administrator's monthly NAV data for the last three years, with subscriptions and redemptions. I work mainly in Word. I use Excel for one block of numbers at the start.</p>
-<p>Four phases. One: in Excel, I measure the NAV over one, three and twelve months, on total NAV and per share, and I test the bank's trigger against what actually happened. Two: I calibrate the thresholds and a NAV floor. Three: in Word, I rebuild the numbering and lock the values into the document. Four: I align suspension and key person with the offering memorandum and fix the cross-references.</p>
+<p>I start from 4 files: the bank's draft, the fund's internal ISDA guide, an extract of the offering memorandum, and the administrator's monthly NAV data for the last 3 years, with subscriptions and redemptions. I work mainly in Word. I use Excel for 1 block of numbers at the start.</p>
+<p>Four phases. 1: in Excel, I measure the NAV over 1, 3 and 12 months, on total NAV and per share, and I test the bank's trigger against what actually happened. 2: I calibrate the thresholds and a NAV floor. 3: in Word, I rebuild the numbering and lock the values into the document. 4: I align suspension and key person with the offering memorandum and fix the cross-references.</p>
 <p>The decisions I expect: which NAV the trigger measures, where the thresholds sit, what floor I give the bank, how suspension is treated, and how long the key-person period is.</p>
-<p>My constraints: the offering memorandum, with its fifteen percent redemption gate; AIFMD II on liquidity tools; and the bank's legitimate credit concern.</p>
-<p>The result is accepted if no proposed trigger would have been hit in the last thirty-six months, the floor survives one full gated month, and every cross-reference still points to the right clause at the end.</p>
+<p>My constraints: the offering memorandum, with its 15% redemption gate; AIFMD II on liquidity tools; and the bank's legitimate credit concern.</p>
+<p>The result is accepted if no proposed trigger would have been hit in the last 36 months, the floor survives 1 full gated month, and every cross-reference still points to the right clause at the end.</p>
 </blockquote>
 <p><strong>Intention :</strong> le reviewer coche en deux minutes objectif, inputs, apps, phases, décisions, contraintes et critère d'acceptation.</p>
 <h2>2:00–4:30 — Six colonnes et le faux déclenchement</h2>
 <p><strong>À l'écran :</strong> Fichier &gt; Ouvrir, l'historique de VL. En-têtes I5 à N5 ; I7 <code>=G7/G6-1</code>, J7 <code>=C7/C6-1</code>, K9 <code>=G9/G6-1</code>, L9 <code>=C9/C6-1</code>, M18 <code>=G18/G6-1</code>, N18 <code>=C18/C6-1</code>, recopie par double-clic. Mise en forme conditionnelle sur I, puis sur J.</p>
 <blockquote>
-<p>The bank's draft says the trigger runs on aggregate NAV, without adjustment for subscriptions or redemptions. The fund's guide gives exactly the same percentages: ten, twenty, thirty. So on paper there's nothing to negotiate. I want to see what that definition does on this fund's own data.</p>
-<p>Six columns: one, three and twelve months, each on total NAV and on NAV per share.</p>
-<p>The bank's ten percent on total NAV: one month lights up. February 2025, minus twelve point one. Per share: nothing. February is minus one point nine. What happened is a seventeen and a half million dollar redemption.</p>
+<p>The bank's draft says the trigger runs on aggregate NAV, without adjustment for subscriptions or redemptions. The fund's guide gives exactly the same percentages: 10, 20, 30. So on paper there's nothing to negotiate. I want to see what that definition does on this fund's own data.</p>
+<p>Six columns: 1, 3 and 12 months, each on total NAV and on NAV per share.</p>
+<p>The bank's 10% on total NAV: 1 month lights up. February 2025, minus 12.1. Per share: nothing. February is minus 1.9. What happened is a 17.5 million dollar redemption.</p>
 </blockquote>
 <table class="clair">
 <thead>
@@ -431,9 +431,9 @@
 <p><strong>À l'écran :</strong> I20 rouge, J20 (−1,9 %), E20 (17,5 de rachats).</p>
 <blockquote>
 <p>NAV per share doesn't move when investors come in or go out. So it shows the manager's performance, without the flows.</p>
-<p>I have three options here. Keep total NAV, as the bank wants. Use NAV per share of one class. Or use aggregate NAV adjusted for flows.</p>
-<p>What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month under its gate. With total NAV, a ten percent trigger can be hit by investors alone.</p>
-<p>NAV per share gives the right answer on the numbers. But this is a multi-class fund, so in the contract I keep one aggregate measure across all classes, adjusted for flows. It gives the same result.</p>
+<p>I have 3 options here. Keep total NAV, as the bank wants. Use NAV per share of 1 class. Or use aggregate NAV adjusted for flows.</p>
+<p>What decides it is the offering memorandum. The fund can lawfully take up to 15% of redemptions in a single month under its gate. With total NAV, a 10% trigger can be hit by investors alone.</p>
+<p>NAV per share gives the right answer on the numbers. But this is a multi-class fund, so in the contract I keep 1 aggregate measure across all classes, adjusted for flows. It gives the same result.</p>
 <p>So I'm going with aggregate NAV adjusted for flows. It measures the manager, not the investors.</p>
 <p>A less experienced lawyer would sign the bank's definition because the percentages match the guide, and that would hand the bank a termination right that the fund's own investors can trigger.</p>
 </blockquote>
@@ -441,25 +441,25 @@
 <h2>5:30–6:30 — Les pires baisses</h2>
 <p><strong>À l'écran :</strong> sélection de J, L et N, puis de K et M : le « Min » s'affiche dans la barre d'état (aucune formule).</p>
 <blockquote>
-<p>Worst per share: minus six point eight on one month, minus seven point six on three, minus four point eight on twelve.</p>
-<p>On total NAV, three and twelve months stay inside the bank's twenty and thirty. Only the one-month trigger is the problem.</p>
+<p>Worst per share: minus 6.8 on 1 month, minus 7.6 on 3, minus 4.8 on 12.</p>
+<p>On total NAV, 3 and 12 months stay inside the bank's 20 and 30. Only the 1-month trigger is the problem.</p>
 </blockquote>
 <h2>6:30–8:00 — D2 : les seuils</h2>
 <p><strong>À l'écran :</strong> retour sur I20 ; les doubles se disent de tête.</p>
 <blockquote>
-<p>First the obvious fix: keep the bank's measure and widen one month to twelve percent. February 2025 is minus twelve point oh six. Still a breach. Widening doesn't fix a definition problem.</p>
-<p>I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p>What decides it is the margin. On one month, the worst is minus six point eight. At ten percent I'd have barely three points of headroom. Twice the worst is about fourteen. On three months, twice seven point six is about fifteen: the bank's twenty covers it. On twelve months, twice four point eight is under ten: the bank's thirty is more than enough.</p>
-<p>So I'm going with a rule: at least twice the worst decline, rounded up to five percent, never below the bank's number. Fifteen on one month, the bank's twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
+<p>First the obvious fix: keep the bank's measure and widen 1 month to 12%. February 2025 is minus 12.06. Still a breach. Widening doesn't fix a definition problem.</p>
+<p>I have 3 options for the levels. Keep 10, 20, 30 on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
+<p>What decides it is the margin. On 1 month, the worst is minus 6.8. At 10% I'd have barely 3 points of headroom. Twice the worst is about 14. On 3 months, twice 7.6 is about 15: the bank's 20 covers it. On 12 months, twice 4.8 is under 10: the bank's 30 is more than enough.</p>
+<p>So I'm going with a rule: at least twice the worst decline, rounded up to 5%, never below the bank's number. 15 on 1 month, the bank's 20 and 30 on the others. None of them would have been hit. I spend my negotiating capital on 1 number only.</p>
 <p>A less experienced lawyer would ask for wider levels everywhere without a reason, and that would make the bank refuse the whole package.</p>
 </blockquote>
 <h2>8:00–9:00 — D3 : le plancher</h2>
 <p><strong>À l'écran :</strong> G41 sélectionné (141,82) ; le calcul se dit à voix haute : ≈ 120,5 après un mois de gate, 119,9 avec une petite perte ; ≈ 102 après deux mois. Fichier &gt; Enregistrer sous.</p>
 <blockquote>
 <p>The bank loses something with the flow adjustment: it no longer sees a fund that shrinks. That's a real credit concern, so I'll give it an absolute floor.</p>
-<p>I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
-<p>What decides it is the gate. From today's one hundred and forty-one point eight, one month at the full fifteen percent gate with a small loss gives one hundred and nineteen point nine. A floor at one hundred and twenty would fire after one month of lawful redemptions. Seventy-five would take about four gated months: the bank would see no protection at all.</p>
-<p>So I'm going with one hundred million. Even after two full gated months the fund is still at one hundred and two. And it's still well below today's level.</p>
+<p>I have 3 options: 120 million, 100, or 75.</p>
+<p>What decides it is the gate. From today's 141.8, 1 month at the full 15% gate with a small loss gives 119.9. A floor at 120 would fire after 1 month of lawful redemptions. 75 would take about 4 gated months: the bank would see no protection at all.</p>
+<p>So I'm going with 100 million. Even after 2 full gated months the fund is still at 102. And it's still well below today's level.</p>
 <p>A less experienced lawyer would pick a round number close to the historical low, and that would fail the first time the gate is used.</p>
 </blockquote>
 <table class="clair">
@@ -484,7 +484,7 @@
 <blockquote>
 <p>I link each numbering level to a heading style: Part, clause, sub-clause. Then I remove the typed numbers with a wildcard search, limited to the heading style, so I don't touch the body text.</p>
 <p>Now Set-Off is 1.5, not 1.6. And look at 5.2: it still says Section 1.6. That reference now points to nothing. That's exactly why I'll replace these with real cross-references at the end.</p>
-<p>I'm doing this before I switch on track changes, so the bank sees my substantive changes, not forty lines of formatting. I flag it in a comment.</p>
+<p>I'm doing this before I switch on track changes, so the bank sees my substantive changes, not 40 lines of formatting. I flag it in a comment.</p>
 </blockquote>
 <table class="clair">
 <thead>
@@ -501,14 +501,14 @@
 <h2>17:00–20:00 — Tableau des paramètres et signets</h2>
 <p><strong>À l'écran :</strong> Révision &gt; Suivi des modifications. Tableau en tête de 1.4. Insertion &gt; Signet, six fois.</p>
 <blockquote>
-<p>Track changes on. At the top of 1.4, I put a small table with every negotiated value: fifteen, twenty, thirty, the hundred million floor, and the two grace periods. Each value becomes a bookmark. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves one number in the next round, I change it once.</p>
+<p>Track changes on. At the top of 1.4, I put a small table with every negotiated value: 15, 20, 30, the hundred million floor, and the 2 grace periods. Each value becomes a bookmark. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves 1 number in the next round, I change it once.</p>
 </blockquote>
 <h2>20:00–25:00 — 1.4(a) et le nouveau (b)</h2>
 <p><strong>À l'écran :</strong> réécriture de (a), Insertion &gt; Champ &gt; Ref. Nouveau titre 3 « NAV Floor Event ».</p>
 <blockquote>
 <p>I rewrite the trigger. The decline is now the flow-adjusted decline, and I define it: add back redemptions, take out subscriptions, by dealing date, month by month and compounded. Dealing date matters: a redemption dealt in January and paid in February must stay in January.</p>
 <p>In place of the numbers, REF fields to the bookmarks.</p>
-<p>Then a new sub-clause for the floor. I add a heading, and Word letters it (b). The old suspension clause becomes (c), key person becomes (d). Every reference in 5.2 is now off by one letter as well.</p>
+<p>Then a new sub-clause for the floor. I add a heading, and Word letters it (b). The old suspension clause becomes (c), key person becomes (d). Every reference in 5.2 is now off by 1 letter as well.</p>
 </blockquote>
 <table class="clair">
 <thead>
@@ -525,10 +525,10 @@
 <h2>25:00–31:00 — D4 : la suspension</h2>
 <p><strong>À l'écran :</strong> OM à côté, surlignage de 8.2, 9.1, 9.2. Réécriture en (i), (ii), (iii).</p>
 <blockquote>
-<p>The bank's clause: an immediate termination event for any suspension, gate or side pocket, for any reason. The offering memorandum gives the board exactly those tools: suspension in 8.2, the fifteen percent gate in 9.1, side pockets in 9.2.</p>
-<p>I have three options. Delete the clause. Accept it. Or carve out the offering memorandum's tools and give suspensions a grace period.</p>
+<p>The bank's clause: an immediate termination event for any suspension, gate or side pocket, for any reason. The offering memorandum gives the board exactly those tools: suspension in 8.2, the 15% gate in 9.1, side pockets in 9.2.</p>
+<p>I have 3 options. Delete the clause. Accept it. Or carve out the offering memorandum's tools and give suspensions a grace period.</p>
 <p>What decides it is AIFMD II. Since April this year, the manager of an open-ended fund must select liquidity tools and may suspend in investors' interest, and it notifies its regulator. This applies to a French manager even for a Cayman fund. A clause that terminates the hedges the moment the manager uses those tools punishes the fund for following the regulation.</p>
-<p>So I'm going with the carve-out. A gate or side pocket under the offering memorandum is never a termination event. A suspension becomes one only if it lasts more than thirty days. The offering memorandum doesn't give a number; thirty days covers a market closure and stays within one dealing cycle. And the bank gets notice within two business days.</p>
+<p>So I'm going with the carve-out. A gate or side pocket under the offering memorandum is never a termination event. A suspension becomes one only if it lasts more than 30 days. The offering memorandum doesn't give a number; 30 days covers a market closure and stays within 1 dealing cycle. And the bank gets notice within 2 business days.</p>
 <p>A less experienced lawyer would delete the clause, and the bank would refuse; or accept it, and the fund would lose its hedges in the middle of a crisis.</p>
 </blockquote>
 <table class="clair">
@@ -546,11 +546,11 @@
 <h2>31:00–35:00 — D5 : key person</h2>
 <p><strong>À l'écran :</strong> OM section 10 surlignée ; suppression de « acceptable to Party A in its sole discretion » ; REF KP_Period.</p>
 <blockquote>
-<p>Key person. The bank wants a replacement it approves in its sole discretion within thirty days. The guide also says thirty.</p>
-<p>I have three options: thirty, sixty or ninety days.</p>
-<p>What decides it is section 10 of the offering memorandum: thirty to ninety days, depending on interim or permanent replacement. A permanent replacement needs ninety. If the ISDA is shorter, the bank can terminate while the board is still running a lawful process.</p>
-<p>So I'm going with ninety days, a replacement approved by the board and notified to investors, and notice to the bank within five business days. I take out the bank's sole discretion.</p>
-<p>A less experienced lawyer would keep thirty because the guide says so, and that would make the ISDA stricter than the fund's own governance.</p>
+<p>Key person. The bank wants a replacement it approves in its sole discretion within 30 days. The guide also says 30.</p>
+<p>I have 3 options: 30, 60 or 90 days.</p>
+<p>What decides it is section 10 of the offering memorandum: 30 to 90 days, depending on interim or permanent replacement. A permanent replacement needs 90. If the ISDA is shorter, the bank can terminate while the board is still running a lawful process.</p>
+<p>So I'm going with 90 days, a replacement approved by the board and notified to investors, and notice to the bank within 5 business days. I take out the bank's sole discretion.</p>
+<p>A less experienced lawyer would keep 30 because the guide says so, and that would make the ISDA stricter than the fund's own governance.</p>
 </blockquote>
 <h2>35:00–39:00 — Renvois automatiques</h2>
 <p><strong>À l'écran :</strong> 5.2, Insertion &gt; Renvoi, contexte complet, six fois. Cmd+A, F9. Option+F9 aller-retour.</p>
@@ -560,15 +560,15 @@
 <h2>39:00–41:00 — Test final</h2>
 <p><strong>À l'écran :</strong> NAV_Floor à 120, F9, puis retour à 100. Volet de navigation. Enregistrer sous. Le livrable reste ouvert.</p>
 <blockquote>
-<p>Final check. If I change the floor in the table, the clause follows. Back to one hundred. Numbering runs 1.1 to 1.5, (a) to (d), with no gap. In Excel, zero breaches on the new set.</p>
+<p>Final check. If I change the floor in the table, the clause follows. Back to 100. Numbering runs 1.1 to 1.5, (a) to (d), with no gap. In Excel, 0 breaches on the new set.</p>
 </blockquote>
 <h2>41:00–45:00 — Épilogue</h2>
 <p><strong>À l'écran :</strong> le livrable final ouvert.</p>
 <blockquote>
-<p>What I verified: no breach in thirty-six months, a floor that survives two fully gated months, and live references. The limit is thirty-six months without a real crisis: fifteen percent is calibrated, not proven.</p>
+<p>What I verified: no breach in 36 months, a floor that survives 2 fully gated months, and live references. The limit is 36 months without a real crisis: 15% is calibrated, not proven.</p>
 <p>The key decision was to change the measure, not the percentages.</p>
 <p>The hardest moment was the floor: too high, it brings back the redemption problem; too low, the bank won't accept the adjustment.</p>
-<p>Weaknesses: the thirty days aren't anchored in the offering memorandum, and the bank may push back on the floor.</p>
+<p>Weaknesses: the 30 days aren't anchored in the offering memorandum, and the bank may push back on the floor.</p>
 <p>One principle: when the bank's draft and your own playbook say the same thing, test them anyway on the fund's data.</p>
 </blockquote></template>
 <template id="t1-dossier"><h1>Task 1 — Triggers de VL de l'ISDA Schedule : dossier de préparation</h1>
