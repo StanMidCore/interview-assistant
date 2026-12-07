@@ -42,37 +42,27 @@
   .pane { display:none; flex:1; min-height:0; flex-direction:column; }
   .pane.on { display:flex; }
 
-  /* Prompteur */
+  /* Prompteur défilant */
   .bar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding-bottom:6px; }
-  .clock { margin-left:auto; font-variant-numeric:tabular-nums; font-size:.95rem; text-align:right; line-height:1.2; }
-  .delta.ok { color:var(--green); } .delta.late { color:var(--accent); } .delta.bad { color:var(--red); }
-  #section { font-size:.85rem; color:var(--accent); font-weight:700; padding:6px 2px 2px; text-transform:uppercase; letter-spacing:.4px; }
-  #feed { flex:1; overflow-y:auto; padding:4px 2px 40vh; }
-  .h { color:var(--accent); font-weight:800; font-size:calc(var(--fs) * .8); margin:22px 0 8px; text-transform:uppercase; letter-spacing:.5px; }
-  .h .num { display:inline-block; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border-radius:50%; background:var(--accent); color:#111; margin-right:8px; }
-  .cue { display:flex; gap:10px; align-items:baseline; font-size:var(--fs); line-height:1.45; padding:8px 10px; margin:3px 0; border-radius:8px; border-left:4px solid transparent; }
-  .cue .n { flex:0 0 auto; min-width:2.4em; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; padding:4px 6px; margin:-4px 0 -4px -6px; border-radius:6px; background:rgba(241,154,62,.08); }
-  .cue .t { flex:1; cursor:pointer; }
-  .cue .chev { color:var(--dim); font-size:.8em; padding-left:6px; }
-  .cue.sub { margin-left:2.6em; font-size:calc(var(--fs) * .92); cursor:pointer; }
-  .cue.sub .n { min-width:1.6em; color:var(--green); background:none; }
-  .cue b { color:#ffd59e; }
-  .cue.done { color:var(--dim); } .cue.done b { color:var(--dim); }
-  .cue.done .n { color:var(--green); } .cue.done .n::after { content:" ✓"; font-size:.8em; }
-  .cue.cur { background:#3a2a14; border-left-color:var(--accent); color:#fff; font-size:calc(var(--fs) * 1.1); }
-  .cue.cur b { color:var(--accent); }
-  .cue.next { border-left-color:#555; }
-  .det { display:none; margin:2px 0 8px 3.4em; padding:10px 12px; background:#1d2633; border-left:3px solid var(--blue); border-radius:8px; font-size:calc(var(--fs) * .85); line-height:1.45; color:#d7e3f7; }
-  .det.open { display:block; }
-  .det p { margin:2px 0; } .det p::before { content:"• "; color:var(--blue); }
-  #nextBox { border-top:1px solid var(--border); padding:8px 4px 2px; font-size:.95rem; color:#bac2de; }
-  #nextBox .lbl { color:var(--dim); font-size:.75rem; text-transform:uppercase; }
-  #heard { font-size:.75rem; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-top:4px; }
-  #editor { display:none; flex:1; flex-direction:column; gap:8px; }
-  #editor textarea { flex:1; width:100%; background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:.85rem; line-height:1.4; }
-  #editor .help { font-size:.75rem; color:var(--dim); }
-  .editing #feed, .editing #nextBox, .editing #heard, .editing #section { display:none !important; }
-  .editing #editor { display:flex; }
+  .bar .btn { padding:9px 11px; }
+  .bar select { flex:1; min-width:0; background:#333; color:var(--text); border:none; border-radius:9px; padding:10px 8px; font-size:.9rem; }
+  .val { min-width:2.4em; text-align:center; font-variant-numeric:tabular-nums; color:var(--dim); font-size:.85rem; }
+  #reader { flex:1; min-height:0; overflow-y:auto; padding:0 6px; }
+  #reader::before { content:""; display:block; height:30vh; }
+  #reader::after { content:""; display:block; height:70vh; } #reader { font-size:var(--fs); line-height:1.5; -webkit-overflow-scrolling:touch; }
+  #reader .lh { color:var(--accent); font-size:calc(var(--fs) * .8); text-transform:uppercase; letter-spacing:.5px; margin:1.6em 0 .6em; padding-top:.6em; border-top:1px solid var(--border); }
+  #reader .lh .tm { display:inline-block; background:var(--accent); color:#111; border-radius:6px; padding:0 .4em; margin-right:.5em; font-variant-numeric:tabular-nums; }
+  #reader p { margin:0 0 .7em; }
+  #reader .say { color:#f2f2f2; }
+  #reader .note { color:#ff6b6b; font-size:calc(var(--fs) * .78); line-height:1.35; border-left:3px solid #ff6b6b; padding-left:.6em; }
+  #reader .note::before { content:"▶ "; }
+  #reader .type { color:#9be39b; font-family:Menlo,monospace; font-size:calc(var(--fs) * .8); background:#18221a; border-radius:8px; padding:.5em .7em; }
+  #reader .type::before { content:"TAPE : "; color:var(--dim); font-family:-apple-system,sans-serif; font-size:.8em; }
+  .bottom { flex:0 0 auto; display:flex; gap:8px; align-items:center; padding-top:8px; border-top:1px solid var(--border); }
+  #playBtn { flex:1; font-size:1.35rem; padding:18px 10px; border-radius:14px; background:var(--green); color:#111; }
+  #playBtn.on { background:var(--red); }
+  #chrono { font-variant-numeric:tabular-nums; font-size:1.1rem; min-width:3.6em; text-align:center; color:var(--dim); }
+  #chrono.on { color:var(--text); }
 
   /* Documents (script, dossier) */
   .doc { flex:1; overflow-y:auto; padding:4px 4px 60px; font-size:1rem; line-height:1.55; }
@@ -120,22 +110,20 @@
 
   <div id="pane-prompt" class="pane">
     <div class="bar">
-      <button id="goBtn" class="btn go" onclick="toggleListen()">▶ Start</button>
-      <button class="btn" onclick="step(-1)">◀</button>
-      <button class="btn" onclick="step(1)">▶</button>
-      <button class="btn" onclick="zoom(-1)">A−</button>
-      <button class="btn" onclick="zoom(1)">A+</button>
-      <button class="btn" onclick="toggleEdit()">✎</button>
-      <div class="clock"><div id="elapsed">0:00</div><div id="delta" class="delta ok">planned 0:00</div></div>
+      <button class="btn" onclick="toStart()" title="Revenir au début">⟲</button>
+      <select id="jump" onchange="jumpTo(this.value)"></select>
     </div>
-    <div id="section"></div>
-    <div id="feed"></div>
-    <div id="nextBox"><span class="lbl">Next · </span><span id="nextText">–</span></div>
-    <div id="heard">Mic off · tape le texte d'un point pour le déplier, son numéro pour t'y placer</div>
-    <div id="editor">
-      <div class="help"><b>## 11:00 — Titre</b> = section · <b>- ligne</b> = point · <b>  ? phrase</b> = détail du point · <b>    - ligne</b> = sous-point · <b>**mot**</b> = mot clé suivi. Enregistré sur cet iPhone.</div>
-      <textarea id="src"></textarea>
-      <div style="display:flex;gap:6px"><button class="btn go" onclick="saveEdit()">Enregistrer</button><button class="btn" onclick="resetDefault()">Version d'origine</button><button class="btn" onclick="toggleEdit()">Annuler</button></div>
+    <div class="bar">
+      <button class="btn" onclick="zoom(-1)">A−</button><span class="val" id="fsVal"></span><button class="btn" onclick="zoom(1)">A+</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="speed(-1)">Vitesse −</button><span class="val" id="spVal"></span><button class="btn" onclick="speed(1)">+</button>
+    </div>
+    <div id="reader"></div>
+    <div class="bottom">
+      <button class="btn" onclick="nudge(-1)">▲</button>
+      <button id="playBtn" class="btn" onclick="togglePlay()">▶ Lecture</button>
+      <button class="btn" onclick="nudge(1)">▼</button>
+      <div id="chrono">0:00</div>
     </div>
   </div>
   <div id="pane-script" class="pane"><div class="doc" id="scriptDoc"></div></div>
@@ -143,228 +131,251 @@
 </div>
 
 <!-- ============ DATA ============ -->
-<script type="text/plain" id="t1-cues">
-## 0:00 — Opening (Goal doc on screen)
-- **Context**
-  ? I act as the fund's lawyer.
-  ? The bank sent its first draft.
-  ? I answer on the NAV triggers.
-    - **Cayman fund**, **French AIFM**.
-    - Bank's **opening draft** of the **Schedule**.
-- **Inputs and apps**
-  ? Four files to start from.
-  ? Word for the legal work.
-  ? Excel for one block of numbers.
-    - **Draft**, **guide**, **offering memorandum**, **NAV data**.
-    - **Word**, plus **Excel** at the start.
-- **Four phases**
-  ? Two in Excel, two in Word.
-  ? Each uses the one before.
-    - **Two measures**, then **calibrate**.
-    - **Numbering** and **bookmarks**, then **memorandum** and **cross-references**.
-- **Decisions and constraints**
-  ? Five choices in this task.
-  ? Three outside limits.
-    - **Measure**, **thresholds**, **floor**, **suspension**, **key person**.
-    - **Gate**, **AIFMD II**, bank's **credit concern**.
-- **Acceptance test**
-  ? Three things must be true.
-    - **Zero breaches** in **thirty-six months**.
-    - Floor survives one **gated month**.
-    - Every **cross-reference** still right.
-
-## 2:00 — Excel: two measures
-- **Bank's definition**
-  ? Total NAV, no flow adjustment.
-  ? The guide says the same.
-    - **Ten**, **twenty**, **thirty**: draft and **guide** match.
-- **Two columns**
-  ? Bank measure, then adjusted.
-    - **Total NAV**, then **remove the net flows**.
-- **Flag minus ten**
-  ? Conditional format on both.
-  ? One month lights up.
-    - **February 2025**: **minus twelve point one**.
-    - Adjusted: **minus one point nine**.
-    - A **seventeen and a half million** redemption.
-
-## 4:30 — Decision 1: which NAV
-- **Three options**
-  ? Total, per share, or adjusted.
-    - **Total NAV**, **one class**, **adjusted for flows**.
-- **What decides it**
-  ? The gate allows big redemptions.
-    - **Fifteen percent** **gate** in the **memorandum**.
-- **Same as per share**
-  ? Show C19 and C20.
-    - **103.50** to **101.53**: same **minus one point nine**.
-    - Multi-class: keep the **aggregate** in the contract.
-- **Going with adjusted**
-  ? It measures the manager.
-    - Not the **investors**.
-- **Less experienced lawyer**
-  ? Signs because the guide matches.
-    - Investors can **trigger** termination.
-
-## 5:30 — Three and twelve months
-- **Per share over the period**
-  ? No need to chain months.
-    - **NAV per share** now against **three** and **twelve months** ago.
-- **Worst adjusted**
-  ? Say the three numbers once.
-    - **Minus six point eight**, **seven point six**, **four point eight**.
-
-## 6:30 — Decision 2: thresholds
-- **Widen to twelve?**
-  ? The easy fix fails.
-    - February is **twelve point oh six**: still a **breach**.
-- **Three options**
-  ? Keep, widen all, or a rule.
-    - **Keep ten twenty thirty**, **wider everywhere**, **data rule**.
-- **What decides it: margin**
-  ? Only one month is thin.
-    - **Twice the worst**: **thirteen point six**.
-- **Going with the rule**
-  ? Round up, never below the bank.
-    - **Fifteen**, **twenty**, **thirty**.
-    - **None** would have been hit.
-- **Less experienced lawyer**
-  ? Asks wider everywhere.
-    - Bank **refuses** the package.
-
-## 8:00 — Decision 3: floor
-- **Bank loses something**
-  ? It no longer sees shrinkage.
-    - So I give an **absolute floor**.
-- **Three options**
-  ? Three round numbers.
-    - **One twenty**, **one hundred**, **seventy-five**.
-- **What decides it: the gate**
-  ? One gated month from today.
-    - **One forty-one point eight** to **one nineteen point nine**.
-    - One twenty **fails**; seventy-five gives **nothing**.
-- **Going with one hundred**
-  ? Two gated months still above.
-    - **One hundred and two** after **two gated months**.
-    - **Nineteen percent** below the **lowest NAV**.
-- **Less experienced lawyer**
-  ? Picks a number near the low.
-    - Fails the first **gate**.
-
-## 9:00 — Word: reading the draft
-- **Typed numbers**
-  ? The navigation pane shows a gap.
-    - **One point four** jumps to **one point six**.
-- **Plain text references**
-  ? Clause five point two.
-    - They will **break** when I insert.
-
-## 12:00 — Numbering on styles
-- **Link levels to headings**
-  ? Part, clause, sub-clause.
-    - **Multilevel list**, **heading styles**.
-- **Remove typed numbers**
-  ? Wildcard search on headings only.
-    - **Set-Off** is now **one point five**.
-- **The reference breaks**
-  ? Five point two still says one point six.
-    - Points to **nothing**.
-- **Track changes after**
-  ? Formatting stays out of the redline.
-    - Flag it in a **comment**.
-
-## 17:00 — Table and bookmarks
-- **Track changes on**
-  ? Substance only from here.
-- **Parameter table**
-  ? Every negotiated value once.
-    - **Fifteen**, **twenty**, **thirty**, **hundred million**, **thirty days**, **ninety days**.
-- **Six bookmarks**
-  ? Clauses point to bookmarks.
-    - Change it **once**.
-
-## 20:00 — Trigger and new floor clause
-- **Rewrite the trigger**
-  ? Flow-adjusted decline, defined.
-    - **Add back redemptions**, **take out subscriptions**.
-    - By **dealing date**.
-- **REF fields**
-  ? No typed numbers in clauses.
-- **New floor sub-clause**
-  ? Word letters it b.
-    - Suspension becomes **c**, key person **d**.
-
-## 25:00 — Decision 4: suspension
-- **Bank's clause**
-  ? Immediate, for any reason.
-    - Even a **gate** or **side pocket**.
-- **Memorandum tools**
-  ? Highlight the three sections.
-    - **Eight point two**, **nine point one**, **nine point two**.
-- **Three options**
-  ? Delete, accept, or carve out.
-    - **Delete**, **accept**, **carve out** with **grace**.
-- **What decides it: AIFMD II**
-  ? Manager must hold these tools.
-  ? Applies to a French manager.
-    - **Since April**, **notify** the **regulator**.
-- **Going with the carve-out**
-  ? Tools never trigger.
-  ? Suspension only after thirty days.
-    - **Thirty days**, notice in **two business days**.
-    - Thirty is **negotiated**, not in the memorandum.
-- **Less experienced lawyer**
-  ? Deletes or accepts.
-    - Fund **loses** its **hedges** in a crisis.
-
-## 31:00 — Decision 5: key person
-- **Bank's clause**
-  ? Thirty days, sole discretion.
-    - The **guide** also says **thirty**.
-- **Three options**
-  ? Thirty, sixty or ninety.
-- **What decides it: section ten**
-  ? Thirty to ninety days.
-    - **Permanent** replacement needs **ninety**.
-- **Going with ninety**
-  ? Board approves, investors told.
-    - **Sole discretion** out; notice in **five business days**.
-- **Less experienced lawyer**
-  ? Keeps thirty.
-    - Stricter than the fund's **governance**.
-
-## 35:00 — Live cross-references
-- **Replace typed references**
-  ? Cross-reference to each heading.
-    - **One point three** to **one point five**.
-- **Update and show codes**
-  ? Select all, update, codes on and off.
-    - Every number is a **field**.
-
-## 39:00 — Final test
-- **Change the floor**
-  ? One twenty, update, back to one hundred.
-    - The clause **follows**.
-- **Check numbering**
-  ? No gap anywhere.
-    - **Zero breaches** in Excel.
-
-## 41:00 — Epilogue
-- **What I verified**
-  ? Say the limit too.
-    - **Thirty-six months**, no real **crisis**.
-- **Key decision**
-  ? Measure, not percentages.
-- **Hardest moment**
-  ? The floor.
-    - Too **high** or too **low**.
-- **Weaknesses**
-  ? Thirty days not anchored.
-    - Bank may push on the **floor**.
-- **One principle**
-  ? Same numbers still get tested.
-    - **Test them anyway**.
-</script>
+<template id="t1-lecture">
+<h2 class="lh" data-time="0:00" id="sec0"><span class="tm">0:00</span>Opening</h2>
+<p class="note">Le document Goal seul à l&#x27;écran. Ne bouge pas la souris. Ton posé, regarde la caméra de temps en temps.</p>
+<p class="say">Hi. I&#x27;m acting as legal counsel to a Cayman multi-strategy fund, managed by a French authorised AIFM.</p>
+<p class="say">A European bank has sent its opening draft of the ISDA Schedule. I have to send back the fund&#x27;s position on the NAV-based termination events.</p>
+<p class="say">I start from four files. The bank&#x27;s draft. The fund&#x27;s internal ISDA guide. An extract of the offering memorandum. And the administrator&#x27;s monthly NAV data for the last three years, with subscriptions and redemptions.</p>
+<p class="say">I work mainly in Word. I use Excel for one block of numbers at the start.</p>
+<p class="say">Four phases. One: in Excel, I build two NAV measures and I test the bank&#x27;s trigger against what actually happened. Two: I calibrate the thresholds and a NAV floor. Three: in Word, I rebuild the numbering and I lock the values into the document. Four: I align suspension and key person with the offering memorandum, and I fix the cross-references.</p>
+<p class="say">The decisions I expect: which NAV the trigger measures, where the thresholds sit, what floor I give the bank, how suspension is treated, and how long the key-person period is.</p>
+<p class="say">My constraints: the offering memorandum, with its fifteen percent redemption gate. AIFMD II on liquidity tools. And the bank&#x27;s legitimate credit concern.</p>
+<p class="say">The result is accepted if three things are true. No proposed trigger would have been hit in the last thirty-six months. The floor survives one full gated month. And every cross-reference still points to the right clause at the end.</p>
+<p class="note">Pause d&#x27;une seconde. Passe à Excel.</p>
+<h2 class="lh" data-time="2:00" id="sec1"><span class="tm">2:00</span>Excel : ouvrir le fichier</h2>
+<p class="note">Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir… &gt; choisis le fichier de VL &gt; Ouvrir.</p>
+<p class="say">I&#x27;m switching to Excel. It&#x27;s empty. I go to the File menu, Open, and I pick the administrator&#x27;s NAV file.</p>
+<p class="say">Let me describe what&#x27;s on screen. One row per month. Row six is December 2023, row forty-one is November 2026.</p>
+<p class="say">Column C is the NAV per share. Column D, subscriptions. Column E, redemptions, as negative numbers. Column F, net flows. Column G, total net assets, in millions of dollars. Column H, the number of shares.</p>
+<p class="say">The bank&#x27;s draft says the trigger runs on aggregate NAV, with no adjustment for subscriptions or redemptions. The fund&#x27;s guide gives exactly the same percentages: ten, twenty, thirty. So on paper, there&#x27;s nothing to negotiate. I want to see what that definition does on this fund&#x27;s own data.</p>
+<h2 class="lh" data-time="2:30" id="sec2"><span class="tm">2:30</span>Excel : les deux mesures</h2>
+<p class="note">Clique en I5. Tape les quatre en-têtes en appuyant sur Tab entre chaque, Entrée à la fin.</p>
+<p class="say">I&#x27;m clicking in cell I5, and I&#x27;m adding four headers. I type &quot;1M Total NAV&quot;, tab, &quot;1M Flow-Adjusted&quot;, tab, &quot;3M per share&quot;, tab, &quot;12M per share&quot;, and enter.</p>
+<p class="note">Clique en I7. Tape =G7/G6-1 puis Entrée.</p>
+<p class="say">First column: the bank&#x27;s measure. In I7, I type: equals G7 divided by G6, minus one. Enter. That&#x27;s the change in total NAV from one month to the next.</p>
+<p class="note">Clique en J7. Tape =(G7-F7)/G6-1 puis Entrée.</p>
+<p class="say">Second column: the same month, adjusted for flows. In J7, I type: equals, open bracket, G7 minus F7, close bracket, divided by G6, minus one. Enter.</p>
+<p class="say">In plain words: I take this month&#x27;s NAV, I remove the money that came in or went out, and I compare with last month.</p>
+<p class="note">Clique sur I7, Maj+clic sur J7. Double-clic sur le petit carré en bas à droite de la sélection.</p>
+<p class="say">Now I select I7 and J7, and I double-click the small square at the bottom right of the selection. Both formulas fill down to row forty-one.</p>
+<p class="note">Sélectionne de I7 à L41 (clic sur I7, Maj+clic sur L41). Accueil &gt; bouton % &gt; une fois « Ajouter une décimale ».</p>
+<p class="say">I select I7 to L41, and on the Home tab I click the percent button, then &quot;Increase decimal&quot; once. Percentages with one decimal.</p>
+<h2 class="lh" data-time="3:30" id="sec3"><span class="tm">3:30</span>Excel : le faux déclenchement</h2>
+<p class="note">Sélectionne I7 à I41. Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… &gt; tape -10% &gt; OK.</p>
+<p class="say">Now I flag anything at minus ten percent or worse. I select column I, from I7 to I41. Home tab, Conditional Formatting, Highlight Cells Rules, Less Than. I type minus ten percent, and OK.</p>
+<p class="note">Une seule cellule devient rouge : I20. Laisse-la à l&#x27;écran deux secondes.</p>
+<p class="say">On the bank&#x27;s measure, one month lights up. Row twenty: February 2025. Minus twelve point one percent.</p>
+<p class="note">Sélectionne J7 à J41. Refais exactement la même règle.</p>
+<p class="say">Now the same rule on column J, the adjusted measure. J7 to J41. Conditional Formatting, Highlight Cells Rules, Less Than, minus ten percent, OK.</p>
+<p class="say">Nothing lights up.</p>
+<p class="note">Clique sur E20.</p>
+<p class="say">So what happened in February? I click on E20, the redemptions. Seventeen and a half million dollars left the fund that month.</p>
+<p class="note">Clique sur J20.</p>
+<p class="say">And J20, the adjusted measure: minus one point nine percent. The fund barely lost anything. Investors left, that&#x27;s all.</p>
+<p class="note">Ici la contrainte mord. Laisse un silence d&#x27;une seconde.</p>
+<h2 class="lh" data-time="4:30" id="sec4"><span class="tm">4:30</span>D1 : quelle VL mesure le trigger</h2>
+<p class="note">Clique sur C19, puis sur C20.</p>
+<p class="say">Let me check one more thing. NAV per share. I click on C19: one hundred and three fifty. And C20: one hundred and one fifty-three. That&#x27;s the same minus one point nine.</p>
+<p class="say">That&#x27;s not a coincidence. When investors come in or go out, they buy or return shares at that day&#x27;s price. So NAV per share doesn&#x27;t move. Adjusting for flows gives exactly the per-share performance.</p>
+<p class="note">Les quatre formules. Lentement.</p>
+<p class="say">I have three options here. Keep total NAV, as the bank wants. Use the NAV per share of one class. Or use aggregate NAV, adjusted for flows.</p>
+<p class="say">What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month, under its gate. With total NAV, a ten percent trigger can be hit by the investors alone.</p>
+<p class="say">NAV per share would work on the numbers. But this is a multi-class fund, so in the contract I keep one aggregate measure, across all classes.</p>
+<p class="say">So I&#x27;m going with aggregate NAV, adjusted for flows. It measures the manager, not the investors.</p>
+<p class="say">A less experienced lawyer would sign the bank&#x27;s definition, because the percentages match the guide. And that would hand the bank a termination right that the fund&#x27;s own investors can trigger.</p>
+<h2 class="lh" data-time="5:30" id="sec5"><span class="tm">5:30</span>Excel : trois et douze mois</h2>
+<p class="note">Clique en K9. Tape =C9/C6-1 puis Entrée. Reclique sur K9, double-clic sur le petit carré.</p>
+<p class="say">Now three and twelve months. Because the adjusted measure is the per-share performance, I can simply compare NAV per share over the period.</p>
+<p class="say">In K9, I type: equals C9 divided by C6, minus one. That&#x27;s three months, from December to March. Enter. I click K9 again and double-click the small square. It fills down.</p>
+<p class="note">Clique en L18. Tape =C18/C6-1 puis Entrée. Reclique sur L18, double-clic sur le petit carré.</p>
+<p class="say">Twelve months. In L18: equals C18 divided by C6, minus one. Enter. And I fill it down the same way.</p>
+<p class="note">Les colonnes K et L sont déjà en % (étape de 2:30).</p>
+<p class="note">Clique en N5 et tape les libellés, Entrée après chacun : Worst 1M total / Worst 1M adjusted / Worst 3M per share / Worst 12M per share / Twice worst 1M / Twice worst 3M / Twice worst 12M / Lowest total NAV / One gate month / Two gate months (N5 à N14).</p>
+<p class="say">Now a small summary block on the right. In column N, the labels. In column O, the numbers.</p>
+<p class="note">O5 : =MIN(I7:I41)</p>
+<p class="say">In O5: equals MIN, open bracket, I7 colon I41, close bracket. The worst month on the bank&#x27;s measure: minus twelve point one.</p>
+<p class="note">O6 : =MIN(J7:J41) — O7 : =MIN(K9:K41) — O8 : =MIN(L18:L41)</p>
+<p class="say">In O6, the same on column J. In O7, on column K. In O8, on column L.</p>
+<p class="say">Worst cases on the adjusted measure: minus six point eight over one month. Minus seven point six over three months. Minus four point eight over twelve.</p>
+<h2 class="lh" data-time="6:30" id="sec6"><span class="tm">6:30</span>D2 : les seuils</h2>
+<p class="note">Reclique sur I20.</p>
+<p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen one month to twelve percent. I go back to I20: minus twelve point oh six. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
+<p class="note">O9 : =2*O6 — O10 : =2*O7 — O11 : =2*O8</p>
+<p class="say">In O9, I type: equals two times O6. Then two times O7 in O10, and two times O8 in O11.</p>
+<p class="note">Sélectionne O5 à O11 &gt; Accueil &gt; % &gt; une fois « Ajouter une décimale ».</p>
+<p class="say">I put these in percent as well.</p>
+<p class="say">I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
+<p class="say">What decides it is the margin. On one month, the worst is minus six point eight. At ten percent, I&#x27;d have barely three points of headroom. Twice the worst is thirteen point six. On three and twelve months, twice the worst is still well inside the bank&#x27;s twenty and thirty.</p>
+<p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to five percent, and never below the bank&#x27;s number. That gives fifteen on one month, and the bank&#x27;s twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
+<p class="say">A less experienced lawyer would ask for wider levels everywhere, without a reason. And that would make the bank refuse the whole package.</p>
+<h2 class="lh" data-time="8:00" id="sec7"><span class="tm">8:00</span>D3 : le plancher</h2>
+<p class="note">O12 : =MIN(G6:G41)</p>
+<p class="say">The bank loses something with the flow adjustment. It no longer sees a fund that shrinks. That&#x27;s a real credit concern, so I&#x27;ll give it an absolute floor.</p>
+<p class="say">In O12: equals MIN of G6 to G41. The lowest total NAV in three years: one hundred and twenty-three point seven million.</p>
+<p class="note">O13 : =G41*0,85*0,995 (virgule en Excel français)</p>
+<p class="say">I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
+<p class="say">What decides it is the gate. In O13, I type: equals G41, times zero point eight five, times zero point nine nine five. That&#x27;s today&#x27;s NAV, after one month at the full fifteen percent gate, with a small loss. One hundred and nineteen point nine.</p>
+<p class="say">So a floor at one hundred and twenty would fire after one month of perfectly lawful redemptions.</p>
+<p class="note">O14 : =G41*0,85*0,85</p>
+<p class="say">In O14: G41 times zero point eight five, times zero point eight five. Two full gated months: one hundred and two point five. Still above one hundred.</p>
+<p class="say">And seventy-five would take about four gated months. The bank would see no protection at all.</p>
+<p class="say">So I&#x27;m going with one hundred million. It survives two full gated months, and it&#x27;s nineteen percent below the lowest NAV in three years.</p>
+<p class="say">A less experienced lawyer would pick a round number close to the historical low. And that would fail the first time the gate is used.</p>
+<p class="note">Menu Fichier &gt; Enregistrer sous… &gt; nom « NAV trigger analysis » &gt; Enregistrer. Tu ne reviens plus dans Excel.</p>
+<p class="say">I save this. File, Save As, &quot;NAV trigger analysis&quot;. Done with Excel.</p>
+<h2 class="lh" data-time="9:00" id="sec8"><span class="tm">9:00</span>Word : lire le draft</h2>
+<p class="note">Word est ouvert, vide. Fichier &gt; Ouvrir… &gt; le draft de la banque. Puis Fichier &gt; Ouvrir… &gt; l&#x27;extrait d&#x27;OM. Menu Fenêtre &gt; Réorganiser tout.</p>
+<p class="say">Now Word. It&#x27;s empty. File, Open, the bank&#x27;s draft. File, Open again, the offering memorandum extract. Window menu, Arrange All: the draft on the left, the offering memorandum on the right.</p>
+<p class="note">Dans le draft : onglet Affichage &gt; coche « Volet de navigation ». Onglet « Titres » du volet.</p>
+<p class="say">In the draft, View tab, I tick Navigation Pane. On the left I can see every heading.</p>
+<p class="say">Look at the numbers: one point one, one point two, one point three, one point four, and then one point six. One point five is missing. The numbers are typed by hand.</p>
+<p class="note">Fais défiler jusqu&#x27;à 5.2. Montre la ligne des renvois avec la souris.</p>
+<p class="say">I scroll down to clause five point two. It lists the cross-references as plain text: Section one point three, one point four (a), and so on, up to one point six. If I insert anything, those will all be wrong.</p>
+<p class="note">Clique sur le titre « 1.4 Additional Termination Events ». Montre la zone Styles de l&#x27;onglet Accueil.</p>
+<p class="say">I click on the heading one point four. In the Styles gallery, it&#x27;s Heading 2. And sub-clause (a) is Heading 3. So the headings have styles, but the numbers are typed.</p>
+<p class="say">So before I touch the substance, I rebuild the structure.</p>
+<h2 class="lh" data-time="12:00" id="sec9"><span class="tm">12:00</span>Word : la liste à plusieurs niveaux</h2>
+<p class="note">Clique dans le titre « PART 1. TERMINATION PROVISIONS ».</p>
+<p class="say">I click in the first heading, Part 1.</p>
+<p class="note">Accueil &gt; Liste à plusieurs niveaux (icône 1-a-i) &gt; Définir une nouvelle liste à plusieurs niveaux… Si la boîte est réduite, clique sur la flèche en bas à gauche.</p>
+<p class="say">Home tab, Multilevel List, Define New Multilevel List. I&#x27;m linking each level of numbering to a heading style.</p>
+<p class="note">Niveau 1 : Style de numérotation 1, 2, 3. Mise en forme : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Associer au style : Titre 1. Suivi du numéro par : Espace.</p>
+<p class="say">Level one. Number style one, two, three. In the format box, I type &quot;PART&quot;, a space, the number, and a full stop. I link this level to Heading 1. Followed by a space.</p>
+<p class="note">Niveau 2 : efface la mise en forme. « Inclure le numéro du niveau » : Niveau 1. Tape un point. Style de numérotation 1, 2, 3. Associer : Titre 2. Recommencer après : Niveau 1. Suivi par : Espace.</p>
+<p class="say">Level two. I clear the format box, I include the level-one number, I type a full stop, and then the level-two number. That gives one point one. Linked to Heading 2. Restart after level one.</p>
+<p class="note">Niveau 3 : Style a, b, c. Mise en forme : parenthèse ouvrante, lettre grise, parenthèse fermante. Associer : Titre 3. Recommencer après : Niveau 2. Suivi par : Espace.</p>
+<p class="say">Level three. Letters: a, b, c, in brackets. Linked to Heading 3. Restart after level two.</p>
+<p class="note">Clique OK.</p>
+<p class="say">OK. Every heading now has an automatic number. You can see each one twice for now: the automatic number, and the typed one. I&#x27;ll remove the typed ones.</p>
+<h2 class="lh" data-time="13:30" id="sec10"><span class="tm">13:30</span>Word : retirer les numéros tapés</h2>
+<p class="note">Menu Édition &gt; Rechercher &gt; Rechercher et remplacer avancé… &gt; onglet Remplacer. Flèche en bas pour les options. Coche « Utiliser les caractères génériques ».</p>
+<p class="say">I&#x27;ll remove the typed numbers with a wildcard search, limited to each heading style, so I don&#x27;t touch the body text. Edit menu, Find, Advanced Find and Replace. Replace tab. I tick &quot;Use wildcards&quot;.</p>
+<p class="note">Rechercher : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Format &gt; Style… &gt; Titre 2 &gt; OK. Remplacer par : vide. Remplacer tout. Word annonce 7.</p>
+<p class="say">For Heading 2: find one or two digits, a dot, one or two digits, and a space. Format, Style, Heading 2. Replace with nothing. Replace All. Seven replacements.</p>
+<p class="note">Bouton « Sans attributs ». Rechercher : PART [0-9]. (espace final). Format &gt; Style &gt; Titre 1. Remplacer tout : 2.</p>
+<p class="say">For Heading 1: &quot;PART&quot;, a digit, a dot, a space. Style Heading 1. Replace All. Two.</p>
+<p class="note">« Sans attributs ». Rechercher : \([a-z]\) (espace final). Format &gt; Style &gt; Titre 3. Remplacer tout : 3. Ferme la boîte.</p>
+<p class="say">For Heading 3: a letter in brackets. Style Heading 3. Replace All. Three. I close the box.</p>
+<p class="note">SI ÇA RATE : efface les numéros à la main, titre par titre, et dis « I&#x27;ll do this by hand, it&#x27;s safer ».</p>
+<p class="note">Clic droit sur « PART 2. » &gt; Définir la valeur de numérotation… &gt; Définir la valeur à : 5 &gt; OK.</p>
+<p class="say">One thing: Word has called the last part &quot;Part 2&quot;, because there are no Parts 2 to 4 in this draft. I right-click on the number, Set Numbering Value, and I set it to five. Now it&#x27;s Part 5, with five point one and five point two.</p>
+<p class="note">Montre le volet de navigation.</p>
+<p class="say">In the navigation pane: one point one to one point five. Set-Off is now one point five, not one point six.</p>
+<p class="note">Fais défiler jusqu&#x27;à 5.2. Pointe « Section 1.6 » avec la souris.</p>
+<p class="say">And look at five point two. It still says Section one point six. That reference now points to nothing. That&#x27;s exactly why I&#x27;ll replace these with real cross-references at the end.</p>
+<p class="note">Clique dans le titre « PART 1. ». Onglet Révision &gt; Nouveau commentaire. Tape le commentaire.</p>
+<p class="say">I&#x27;m doing this before I switch on track changes, so the bank sees my substantive changes, not forty lines of formatting. Review tab, New Comment. I type: &quot;Numbering rebuilt on heading styles; no change of substance.&quot;</p>
+<h2 class="lh" data-time="17:00" id="sec11"><span class="tm">17:00</span>Word : suivi des modifications et tableau</h2>
+<p class="note">Onglet Révision &gt; Suivi des modifications : le bouton reste enfoncé.</p>
+<p class="say">Now, Review tab, Track Changes on. Everything from here is visible to the bank.</p>
+<p class="note">Curseur à la fin de la phrase d&#x27;introduction de 1.4 (« …sole Affected Party: »). Entrée.</p>
+<p class="say">I go to clause one point four, at the end of the opening sentence, and I press enter.</p>
+<p class="note">Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter / Value / Bookmark, puis les 6 lignes (voir antisèche).</p>
+<p class="say">Insert tab, Table, three columns, seven rows. At the top of one point four, I put a small table with every negotiated value.</p>
+<p class="say">Headers: Parameter, Value, Bookmark. One-Month Decline Percentage, fifteen percent. Three-Month, twenty percent. Twelve-Month, thirty percent. NAV Floor, USD one hundred million. Suspension Grace Period, thirty calendar days. Key Person Replacement Period, ninety calendar days.</p>
+<h2 class="lh" data-time="18:30" id="sec12"><span class="tm">18:30</span>Word : les signets</h2>
+<p class="note">Double-clic sur « 15 » puis Maj+flèche droite pour prendre le %. Pas la fin de cellule.</p>
+<p class="say">Each value becomes a bookmark. I select &quot;fifteen percent&quot;, only the text.</p>
+<p class="note">Insertion &gt; Signet… &gt; Nom du signet : NAV_1M &gt; Ajouter. Des crochets gris apparaissent.</p>
+<p class="say">Insert, Bookmark. I name it NAV underscore one M, and Add. You can see grey brackets around the value.</p>
+<p class="note">Même geste : 20% → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
+<p class="say">Same thing for the others. Twenty percent, NAV three M. Thirty percent, NAV twelve M. The floor, NAV Floor. Thirty days, Susp Grace. Ninety days, KP Period.</p>
+<p class="note">Rouvre Insertion &gt; Signet pour montrer les 6 noms, puis Annuler.</p>
+<p class="say">Here are the six bookmarks. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves one number in the next round, I change it once.</p>
+<h2 class="lh" data-time="20:00" id="sec13"><span class="tm">20:00</span>Word : 1.4(a) avec des champs REF</h2>
+<p class="note">Dans le premier tiret de (a), sélectionne « 10.0% » et supprime-le.</p>
+<p class="say">Now I rewrite the trigger itself. In sub-clause (a), I select the bank&#x27;s ten percent and delete it.</p>
+<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Signet. Insérer un renvoi à : Texte du signet. Choisis NAV_1M. Insérer. Fermer.</p>
+<p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV one M, Insert. Fifteen percent appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
+<p class="note">Même geste : 20.0% → NAV_3M ; 30.0% → NAV_12M. Supprime aussi « (hardcoded threshold) » s&#x27;il est là.</p>
+<p class="say">Same for twenty, NAV three M. And thirty, NAV twelve M.</p>
+<p class="note">Dans l&#x27;introduction de (a), remplace « the Net Asset Value of Party B declines by » par le texte ci-dessous.</p>
+<p class="say">Now the measure. I replace &quot;the Net Asset Value of Party B declines by&quot; with:</p>
+<p class="type">the Flow-Adjusted NAV Decline of Party B over the relevant period equals or exceeds</p>
+<p class="note">Sélectionne la phrase « For the avoidance of doubt, &quot;Net Asset Value&quot;… » et tape la définition à la place.</p>
+<p class="say">And I replace the bank&#x27;s definition with mine. I&#x27;m typing:</p>
+<p class="type">&quot;Flow-Adjusted NAV Decline&quot; means, for any period, the decline in the Net Asset Value of Party B over that period after adding back all redemptions and deducting all subscriptions with a dealing date within that period, calculated for each calendar month and compounded, on the basis of the statements delivered under Section</p>
+<p class="say">Add back redemptions, take out subscriptions, by dealing date. Dealing date matters: a redemption dealt in January and paid in February has to stay in January.</p>
+<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre. Insérer un renvoi à : Numéro de titre (contexte complet). Choisis « NAV Reporting and Delivery ». Insérer. Fermer. Tape un point.</p>
+<p class="say">And the reference to the reporting clause is a real cross-reference. Insert, Cross-reference, Heading, heading number, full context. NAV Reporting and Delivery. Five point one appears in grey.</p>
+<h2 class="lh" data-time="23:00" id="sec14"><span class="tm">23:00</span>Word : le nouveau (b) NAV Floor Event</h2>
+<p class="note">Curseur à la fin du dernier paragraphe de (a). Entrée. Accueil &gt; galerie Styles &gt; Titre 3. Tape le titre.</p>
+<p class="say">Then a new sub-clause for the floor. At the end of (a), enter, and I apply Heading 3. Word letters it (b) on its own. I type &quot;NAV Floor Event&quot;.</p>
+<p class="note">Montre le volet de navigation.</p>
+<p class="say">Look at the navigation pane. The old suspension clause is now (c), key person is now (d). Every reference in five point two is now off by one letter as well.</p>
+<p class="note">Entrée. Accueil &gt; Styles &gt; Normal. Tape le texte, puis Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; NAV_Floor &gt; Insérer. Tape un point.</p>
+<p class="say">Enter, Normal style, and I type:</p>
+<p class="type">It shall constitute an Additional Termination Event if the Net Asset Value of Party B as of any Valuation Date is less than</p>
+<p class="say">And a cross-reference to the NAV Floor bookmark. One hundred million.</p>
+<h2 class="lh" data-time="25:00" id="sec15"><span class="tm">25:00</span>D4 : la suspension</h2>
+<p class="note">Clique dans la fenêtre de l&#x27;OM. Sélectionne 8.2 &gt; Accueil &gt; Surlignage jaune. Pareil pour 9.1 puis 9.2.</p>
+<p class="say">Suspension. First the offering memorandum. I highlight section eight point two: the board can suspend NAV and redemptions. Nine point one: the fifteen percent gate. Nine point two: side pockets.</p>
+<p class="note">Retour au draft, (c). Montre la phrase de la banque avec la souris.</p>
+<p class="say">The bank&#x27;s clause: an immediate termination event for any suspension, gate or side pocket, for any reason. So exactly the tools the offering memorandum gives the board.</p>
+<p class="note">Les quatre formules.</p>
+<p class="say">I have three options. Delete the clause. Accept it. Or carve out the offering memorandum&#x27;s tools, and give suspensions a grace period.</p>
+<p class="say">What decides it is AIFMD II. Since April this year, the manager of an open-ended fund must select liquidity tools, and may suspend in the investors&#x27; interest, and it notifies its regulator. This applies to a French manager, even for a Cayman fund. A clause that terminates the hedges the moment the manager uses those tools punishes the fund for following the regulation.</p>
+<p class="say">So I&#x27;m going with the carve-out.</p>
+<p class="note">Sélectionne le paragraphe de la banque sous (c) et supprime-le. Tape (i), (ii), (iii).</p>
+<p class="say">I delete the bank&#x27;s paragraph and I type three short paragraphs. Paragraph (i):</p>
+<p class="type">(i) No Additional Termination Event shall occur by reason only of the application of a redemption gate or the designation of a side pocket in accordance with the Offering Memorandum of Party B.</p>
+<p class="say">A gate or a side pocket is never a termination event. Paragraph (ii):</p>
+<p class="type">(ii) It shall constitute an Additional Termination Event if Party B suspends the determination of its Net Asset Value or the payment of redemption proceeds and such suspension continues for more than</p>
+<p class="note">Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; Susp_Grace &gt; Insérer. Tape un point.</p>
+<p class="say">And a cross-reference to the grace period bookmark: thirty days. The offering memorandum doesn&#x27;t give a number. Thirty days covers a market closure, and stays within one dealing cycle. Paragraph (iii):</p>
+<p class="type">(iii) Party B shall notify Party A of any such suspension within two (2) Business Days of its declaration.</p>
+<p class="say">A less experienced lawyer would delete the clause, and the bank would refuse. Or accept it, and the fund would lose its hedges in the middle of a crisis.</p>
+<h2 class="lh" data-time="31:00" id="sec16"><span class="tm">31:00</span>D5 : key person</h2>
+<p class="note">Fenêtre de l&#x27;OM : surligne la section 10, surtout « thirty (30) to ninety (90) calendar days ».</p>
+<p class="say">Key person. In the offering memorandum, section ten: thirty to ninety days, depending on whether the replacement is interim or permanent.</p>
+<p class="note">Retour au draft, (d). Montre « thirty (30) calendar days » et « sole discretion ».</p>
+<p class="say">The bank wants a replacement it approves in its sole discretion, within thirty days. The guide also says thirty.</p>
+<p class="say">I have three options: thirty, sixty or ninety days.</p>
+<p class="say">What decides it is section ten of the offering memorandum. A permanent replacement needs ninety days. If the ISDA is shorter, the bank can terminate while the board is still running a lawful process.</p>
+<p class="say">So I&#x27;m going with ninety days.</p>
+<p class="note">Sélectionne « acceptable to Party A in its sole discretion », supprime, tape à la place :</p>
+<p class="say">I take out the bank&#x27;s sole discretion, and I type instead:</p>
+<p class="type">approved by the board of directors of Party B and notified to investors in accordance with the Offering Memorandum</p>
+<p class="note">Sélectionne « thirty (30) calendar days », supprime. Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; KP_Period &gt; Insérer.</p>
+<p class="say">I delete &quot;thirty calendar days&quot; and I insert a cross-reference to the KP Period bookmark. Ninety days.</p>
+<p class="note">Clique à la fin du paragraphe et tape :</p>
+<p class="say">And the bank gets notice:</p>
+<p class="type">Party B shall notify Party A of any such cessation within five (5) Business Days.</p>
+<p class="say">A less experienced lawyer would keep thirty because the guide says so. And that would make the ISDA stricter than the fund&#x27;s own governance.</p>
+<h2 class="lh" data-time="35:00" id="sec17"><span class="tm">35:00</span>Word : les renvois automatiques de 5.2</h2>
+<p class="note">Va en 5.2. Sélectionne seulement « 1.3 » (pas le mot Section) et supprime-le.</p>
+<p class="say">Now five point two. I replace each typed reference with a real cross-reference. I select &quot;one point three&quot; and delete it.</p>
+<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre &gt; Numéro de titre (contexte complet) &gt; « Cross Default » &gt; Insérer. Laisse la boîte ouverte.</p>
+<p class="say">Insert, Cross-reference, Heading, heading number in full context. Cross Default. Insert. I leave the box open.</p>
+<p class="note">Dans le texte, supprime « 1.4(a) » ; dans la boîte, choisis « Net Asset Value (NAV) Trigger Event » &gt; Insérer. Puis (b) NAV Floor Event, (c) Suspension, (d) Key Person, et « 1.6 » → Set-Off.</p>
+<p class="say">One point four (a), the NAV trigger. (b), the floor. (c), suspension. (d), key person. And the old one point six: Set-Off, which now shows one point five.</p>
+<p class="note">Ferme la boîte. Cmd+A, puis F9 (ou fn+F9). Clique ailleurs.</p>
+<p class="say">I close the box. Select all, and update fields.</p>
+<p class="note">Option+F9 : les codes de champ s&#x27;affichent. Montre-les. Option+F9 à nouveau.</p>
+<p class="say">Field codes on. Every negotiated number and every reference is now a field. Field codes off.</p>
+<h2 class="lh" data-time="39:00" id="sec18"><span class="tm">39:00</span>Test final</h2>
+<p class="note">Dans le tableau : clique juste après « USD 1 », supprime le 0 suivant (Suppr ou fn+Retour arrière), tape 2. Ne retape pas toute la valeur : ça effacerait le signet.</p>
+<p class="say">Final check. If the bank moves the floor, does the clause follow? In the table, I change one hundred to one hundred and twenty.</p>
+<p class="note">Cmd+A, F9. Va voir la clause (b).</p>
+<p class="say">Select all, update. Clause (b) now says one hundred and twenty million. It follows.</p>
+<p class="note">Remets 0 à la place du 2. Cmd+A, F9.</p>
+<p class="say">And back to one hundred. Update again.</p>
+<p class="note">Volet de navigation : fais-le défiler du haut en bas.</p>
+<p class="say">The numbering runs from one point one to one point five, (a) to (d), with no gap. Five point one and five point two.</p>
+<p class="say">And in Excel, zero breaches on the new set of thresholds.</p>
+<p class="note">Fichier &gt; Enregistrer sous… &gt; « Schedule – Fund mark-up » &gt; format .docx &gt; Enregistrer. Laisse le document ouvert, plein écran.</p>
+<p class="say">I save the mark-up. File, Save As, &quot;Schedule, Fund mark-up&quot;. That&#x27;s my deliverable.</p>
+<h2 class="lh" data-time="41:00" id="sec19"><span class="tm">41:00</span>Épilogue</h2>
+<p class="note">Le livrable reste ouvert à l&#x27;écran. Ne touche plus à rien. Parle plus lentement.</p>
+<p class="say">What I verified: no breach in thirty-six months, a floor that survives two fully gated months, and live references.</p>
+<p class="say">The limit: thirty-six months without a real crisis. Fifteen percent is calibrated, not proven.</p>
+<p class="say">The key decision was to change the measure, not the percentages.</p>
+<p class="say">The hardest moment was the floor. Too high, and it brings back the redemption problem. Too low, and the bank won&#x27;t accept the adjustment.</p>
+<p class="say">Weaknesses: the thirty days aren&#x27;t anchored in the offering memorandum, and the bank may push back on the floor.</p>
+<p class="say">One principle for someone less experienced: when the bank&#x27;s draft and your own playbook say the same thing, test them anyway on the fund&#x27;s data.</p>
+<p class="note">Fin. Arrête l&#x27;enregistrement.</p>
+</template>
 <template id="t1-script"><h1>Script de narration — Task 1</h1>
 <h2>Mode d'emploi</h2>
 <p>Ce script n'est pas à lire. Il sert à savoir ce que tu dis, pourquoi et à quel moment. Chaque segment a trois parties : <strong>À l'écran</strong>, le texte parlé en anglais (en citation) et <strong>Intention</strong>.</p>
@@ -1473,17 +1484,18 @@ function openTask(id, tab) {
   document.getElementById('taskName').innerText = curTask.code + ' — ' + curTask.title;
   document.getElementById('home').classList.remove('on');
   document.getElementById('task').classList.add('on');
-  loadDocs(); loadCues();
+  loadDocs(); loadLecture();
   showTab(tab || 'prompt');
   try { history.replaceState(null, '', '#' + id + '/' + (tab || 'prompt')); } catch(x){}
 }
 function goHome() {
-  if (listening) stopListen();
+  pause();
   document.getElementById('task').classList.remove('on');
   document.getElementById('home').classList.add('on');
   try { history.replaceState(null, '', '#'); } catch(x){}
 }
 function showTab(tab) {
+  if (tab !== 'prompt') pause();
   curTab = tab;
   ['prompt','script','dossier'].forEach(function(t){ document.getElementById('pane-' + t).classList.toggle('on', t === tab); });
   document.querySelectorAll('.tabs .btn').forEach(function(b){ b.classList.toggle('sel', b.dataset.tab === tab); });
@@ -1509,183 +1521,62 @@ function loadDocs() {
   });
 }
 
-// ---------- Cue parsing ----------
-const STOP = new Set(('the a an and or of to in on for with is it its this that be as at by from my our we i you your not no but if so then than there their they them are was were has have had do does will would can could should only also more most very just into out up down over under one two'.split(' ')));
-function norm(s) {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[’']/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/[^a-z0-9. ]+/g, ' ')
-    .replace(/(^|\s)\.|\.(\s|$)/g, ' ').trim().split(/\s+/).filter(Boolean);
+// ---------- Prompteur défilant ----------
+let playing = false, raf = null, lastT = 0, acc = 0, wakeLock = null;
+let fs = 1.5, sp = 30;
+try { fs = parseFloat(localStorage.getItem('lect_fs')) || 1.5; sp = parseInt(localStorage.getItem('lect_sp')) || 30; } catch(x){}
+let chronoS = 0, chronoTimer = null;
+function reader() { return document.getElementById('reader'); }
+function loadLecture() {
+  pause(); chronoS = 0; showChrono();
+  const r = reader(); r.innerHTML = '';
+  const tpl = document.getElementById(curTask.id + '-lecture');
+  if (!tpl) { r.innerHTML = '<p>Pas encore disponible.</p>'; return; }
+  r.appendChild(tpl.content.cloneNode(true));
+  const sel = document.getElementById('jump'); sel.innerHTML = '';
+  r.querySelectorAll('h2.lh').forEach(function(h) { const o = document.createElement('option'); o.value = h.id; o.innerText = h.dataset.time + ' — ' + h.lastChild.textContent; sel.appendChild(o); });
+  let pos = 0; try { pos = parseInt(localStorage.getItem('lect_pos_' + curTask.id)) || 0; } catch(x){}
+  setTimeout(function(){ r.scrollTop = pos; syncJump(); }, 0);
+  r.onscroll = function(){ syncJump(); try { localStorage.setItem('lect_pos_' + curTask.id, Math.round(r.scrollTop)); } catch(x){} };
+  ['touchstart','wheel','mousedown'].forEach(function(ev){ r.addEventListener(ev, function(){ if (playing) pause(); }, { passive:true }); });
 }
-const NUMW = {zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',ten:'10',fifteen:'15',twenty:'20',thirty:'30',forty:'40',fifty:'50',sixty:'60',ninety:'90',hundred:'100'};
-function stem(t) {
-  if (NUMW[t]) return NUMW[t];
-  if (/^\d/.test(t)) return t.replace(/\.0+$/, '');
-  if (t.length > 5) t = t.replace(/(ing|ed|es)$/, '');
-  else if (t.length > 4) t = t.replace(/s$/, '');
-  return t;
+function frame(t) {
+  if (!playing) return;
+  if (lastT) { acc += sp * (t - lastT) / 1000; const px = Math.floor(acc); if (px >= 1) { reader().scrollTop += px; acc -= px; } }
+  lastT = t;
+  const r = reader(); if (r.scrollTop + r.clientHeight >= r.scrollHeight - 2) { pause(); return; }
+  raf = requestAnimationFrame(frame);
 }
-function tokens(s) { return norm(s).map(stem).filter(function(t){ return t && !STOP.has(t) && (t.length >= 3 || /\d/.test(t)); }); }
-
-let cues = [], cur = 0;
-function parse(text) {
-  const out = []; let section = { title: '', time: 0, label: '0:00' }; let lastMain = null;
-  text.split('\n').forEach(function(line) {
-    const h = line.match(/^##\s*(\d+):(\d{2})\s*[—-]?\s*(.*)$/);
-    if (h) { section = { title: h[3].trim(), time: parseInt(h[1],10)*60 + parseInt(h[2],10), label: h[1]+':'+h[2] }; out.push({ head: true, section: section }); lastMain = null; return; }
-    const d = line.match(/^\s*\?\s+(.*)$/);
-    if (d) { if (lastMain) lastMain.details.push(d[1]); return; }
-    const b = line.match(/^(\s*)-\s+(.*)$/);
-    if (!b) return;
-    const raw = b[2];
-    const boldParts = (raw.match(/\*\*([^*]+)\*\*/g) || []).map(function(x){ return x.replace(/\*\*/g,''); });
-    let kw = Array.from(new Set(tokens(boldParts.join(' ').replace(/\[[^\]]*\]/g,''))));
-    if (kw.length === 0) kw = Array.from(new Set(tokens(raw.replace(/\*\*/g,'').replace(/\[[^\]]*\]/g,''))));
-    const c = { head: false, sub: b[1].length >= 2, raw: raw, kw: kw, section: section, details: [] };
-    out.push(c); if (!c.sub) lastMain = c;
-  });
-  return out;
+function play() {
+  if (playing) return; playing = true; lastT = 0; acc = 0; raf = requestAnimationFrame(frame);
+  keepAwake(true); clearInterval(chronoTimer); chronoTimer = setInterval(function(){ chronoS++; showChrono(); }, 1000);
+  const b = document.getElementById('playBtn'); b.innerText = '❚❚ Pause'; b.classList.add('on');
+  document.getElementById('chrono').classList.add('on');
 }
-
-// ---------- Cue rendering ----------
-function fmtRaw(s) { return esc(s).replace(/\*\*([^*]+?)\*\*/g, '<b>$1</b>'); }
-function renderCues() {
-  const feed = document.getElementById('feed'); feed.innerHTML = '';
-  let sec = 0, main = 0, sub = 0;
-  cues.forEach(function(c, i) {
-    if (c.head) {
-      sec++; main = 0; sub = 0; c.section.num = sec;
-      const el = document.createElement('div'); el.className = 'h';
-      el.innerHTML = '<span class="num">' + sec + '</span>' + esc(c.section.label + ' — ' + c.section.title);
-      c.el = el; feed.appendChild(el); return;
-    }
-    if (c.sub) { sub++; c.tag = String.fromCharCode(96 + sub) + ')'; } else { main++; sub = 0; c.tag = sec + '.' + main; }
-    const el = document.createElement('div');
-    el.className = 'cue' + (c.sub ? ' sub' : '');
-    el.innerHTML = '<span class="n">' + (c.sub ? '◦ ' : '') + c.tag + '</span><span class="t">' + fmtRaw(c.raw) + (c.details.length ? '<span class="chev">▸ infos</span>' : '') + '</span>';
-    c.el = el; feed.appendChild(el);
-    if (c.sub) { el.onclick = function(){ setCur(i, true); }; }
-    else {
-      el.querySelector('.n').onclick = function(e){ e.stopPropagation(); setCur(i, true); };
-      if (c.details.length) {
-        const det = document.createElement('div'); det.className = 'det';
-        det.innerHTML = c.details.map(function(s){ return '<p>' + esc(s) + '</p>'; }).join('');
-        feed.appendChild(det); c.det = det;
-        el.querySelector('.t').onclick = function(){ det.classList.toggle('open'); const ch = el.querySelector('.chev'); if (ch) ch.innerText = det.classList.contains('open') ? '▾ infos' : '▸ infos'; };
-      } else el.querySelector('.t').onclick = function(){ setCur(i, true); };
-    }
-  });
-  setCur(firstCue(0), true);
-}
-function firstCue(i) { while (i < cues.length && cues[i].head) i++; return Math.min(i, cues.length - 1); }
-function nextCue(i) { i++; while (i < cues.length && cues[i].head) i++; return i < cues.length ? i : -1; }
-function prevCue(i) { i--; while (i >= 0 && cues[i].head) i--; return i; }
-function setCur(i, manual) {
-  if (i < 0 || i >= cues.length || cues[i].head) return;
-  cur = i;
-  const n = nextCue(cur);
-  cues.forEach(function(c, j) {
-    if (c.head) return;
-    c.el.classList.toggle('done', j < cur);
-    c.el.classList.toggle('cur', j === cur);
-    c.el.classList.toggle('next', j === n);
-  });
-  document.getElementById('nextText').innerHTML = n >= 0 ? '<b>' + cues[n].tag + '</b> ' + fmtRaw(cues[n].raw) : 'Fin';
-  document.getElementById('section').innerText = cues[cur].section.num + ' · ' + cues[cur].section.label + ' — ' + cues[cur].section.title + '   (' + cues[cur].tag + ')';
-  cues[cur].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  heardSet = new Set(); heardWords = [];
-  if (manual) skipInterim = true;
-  updateClock();
-}
-function step(d) { const j = d > 0 ? nextCue(cur) : prevCue(cur); if (j >= 0) setCur(j, true); }
-
-// ---------- Tracking ----------
-let heardSet = new Set(), heardWords = [], skipInterim = false;
-function score(i) { let s = 0; cues[i].kw.forEach(function(k){ if (heardSet.has(k)) s++; }); return s; }
-function need(i, dist) { const n = cues[i].kw.length; return Math.max(1, Math.min(2, Math.ceil(n * 0.4))) + (dist - 1); }
-function track(interimTokens) {
-  const live = new Set(heardSet); interimTokens.forEach(function(t){ live.add(t); });
-  const saved = heardSet; heardSet = live;
-  let best = -1, bestScore = 0, j = cur, dist = 0;
-  while (dist < 3) { j = nextCue(j); if (j < 0) break; dist++; const s = score(j); if (s >= need(j, dist) && s > bestScore) { best = j; bestScore = s; } }
-  heardSet = saved;
-  if (best >= 0) setCur(best, false);
-}
-
-// ---------- Speech ----------
-let rec = null, listening = false, wakeLock = null;
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (SR) {
-  rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
-  rec.onresult = function(e) {
-    let interim = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const t = e.results[i][0].transcript;
-      if (e.results[i].isFinal) {
-        if (!skipInterim) { tokens(t).forEach(function(k){ heardSet.add(k); }); heardWords = heardWords.concat(t.split(/\s+/)).slice(-25); }
-        skipInterim = false;
-      } else interim += t;
-    }
-    document.getElementById('heard').innerText = '🎙 ' + (heardWords.join(' ') + ' ' + interim).trim().slice(-160);
-    track(skipInterim ? [] : tokens(interim));
-  };
-  rec.onerror = function(e) { if (['not-allowed','service-not-allowed','audio-capture'].indexOf(e.error) >= 0) { stopListen(); document.getElementById('heard').innerText = '⚠ Micro bloqué (' + e.error + ')'; } };
-  rec.onend = function() { if (listening) setTimeout(function(){ if (listening) try { rec.start(); } catch(x){} }, 150); };
-}
-async function keepAwake(on) { try { if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch(x){} }
-document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && listening) keepAwake(true); });
-let t0 = null, clockTimer = null, pausedAt = 0;
-function toggleListen() { listening ? stopListen() : startListen(); }
-function startListen() {
-  if (!rec) { alert('Reconnaissance vocale indisponible dans ce navigateur. Utilise Safari sur iPhone ou Chrome.'); return; }
-  listening = true; try { rec.start(); } catch(x){}
-  if (!t0) t0 = Date.now();
-  clearInterval(clockTimer); clockTimer = setInterval(updateClock, 1000);
-  keepAwake(true);
-  const b = document.getElementById('goBtn'); b.innerText = '■ Stop'; b.classList.add('on');
-  document.getElementById('heard').innerText = '🎙 Écoute…';
-}
-function stopListen() {
-  listening = false; try { rec && rec.stop(); } catch(x){}
+function pause() {
+  playing = false; if (raf) cancelAnimationFrame(raf); raf = null; clearInterval(chronoTimer);
   keepAwake(false);
-  const b = document.getElementById('goBtn'); b.innerText = '▶ Start'; b.classList.remove('on');
-  pausedAt = elapsed(); t0 = null; clearInterval(clockTimer);
-  document.getElementById('heard').innerText = 'Micro coupé (chrono en pause à ' + fmt(pausedAt) + ')';
+  const b = document.getElementById('playBtn'); if (b) { b.innerText = '▶ Lecture'; b.classList.remove('on'); }
+  const c = document.getElementById('chrono'); if (c) c.classList.remove('on');
 }
-function elapsed() { return t0 ? Math.floor((Date.now() - t0) / 1000) + pausedAt : pausedAt; }
-function fmt(s) { s = Math.abs(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
-function updateClock() {
-  if (!cues.length || !cues[cur]) return;
-  const e = elapsed(), plan = cues[cur].section.time;
-  let nextStart = null; for (let k = cur + 1; k < cues.length; k++) if (cues[k].head) { nextStart = cues[k].section.time; break; }
-  document.getElementById('elapsed').innerText = fmt(e);
-  const d = document.getElementById('delta');
-  let cls = 'ok', txt = 'on time · ' + cues[cur].section.label;
-  if (e < plan - 60) txt = 'ahead ' + fmt(plan - e);
-  else if (nextStart !== null && e > nextStart) { const late = e - nextStart; txt = 'late ' + fmt(late); cls = late > 120 ? 'bad' : 'late'; }
-  d.className = 'delta ' + cls; d.innerText = txt;
+function togglePlay() { playing ? pause() : play(); }
+function nudge(d) { const r = reader(); r.scrollBy({ top: d * r.clientHeight * 0.25, behavior:'smooth' }); }
+function toStart() { pause(); reader().scrollTop = 0; chronoS = 0; showChrono(); }
+function jumpTo(id) { const h = document.getElementById(id); if (!h) return; const r = reader(); r.scrollTop = h.offsetTop - r.offsetTop - r.clientHeight * 0.3 + 4; }
+function syncJump() {
+  const r = reader(), line = r.scrollTop + r.clientHeight * 0.3 + r.offsetTop; let cur = null;
+  r.querySelectorAll('h2.lh').forEach(function(h){ if (h.offsetTop <= line + 5) cur = h; });
+  if (cur) document.getElementById('jump').value = cur.id;
 }
-
-// ---------- Cue sheet storage ----------
-function defaultCues() { return document.getElementById(curTask.id + '-cues').textContent.replace(/^\n/, ''); }
-function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-function key() { return 'prompt_cues_' + curTask.id + '_' + hash(defaultCues()); }
-function loadCues() {
-  if (listening) stopListen(); t0 = null; pausedAt = 0; updateClock();
-  let t = null; try { t = localStorage.getItem(key()); } catch(x){}
-  cues = parse(t || defaultCues()); renderCues();
-  document.getElementById('pane-prompt').classList.remove('editing');
-}
-function toggleEdit() {
-  const p = document.getElementById('pane-prompt'); p.classList.toggle('editing');
-  if (p.classList.contains('editing')) { let t = null; try { t = localStorage.getItem(key()); } catch(x){} document.getElementById('src').value = t || defaultCues(); }
-}
-function saveEdit() { try { localStorage.setItem(key(), document.getElementById('src').value); } catch(x){} loadCues(); }
-function resetDefault() { if (!confirm('Revenir à la version d\'origine ?')) return; try { localStorage.removeItem(key()); } catch(x){} document.getElementById('src').value = defaultCues(); }
-let fs = 1.2; try { fs = parseFloat(localStorage.getItem('prompt_fs')) || 1.2; } catch(x){}
-function zoom(d) { fs = Math.min(2.2, Math.max(0.9, fs + d * 0.1)); document.documentElement.style.setProperty('--fs', fs + 'rem'); try { localStorage.setItem('prompt_fs', fs); } catch(x){} }
+function showChrono() { const c = document.getElementById('chrono'); if (c) c.innerText = Math.floor(chronoS/60) + ':' + String(chronoS%60).padStart(2,'0'); }
+function zoom(d) { fs = Math.round(Math.min(3, Math.max(0.9, fs + d * 0.1)) * 10) / 10; document.documentElement.style.setProperty('--fs', fs + 'rem'); document.getElementById('fsVal').innerText = Math.round(fs * 10); try { localStorage.setItem('lect_fs', fs); } catch(x){} }
+function speed(d) { sp = Math.min(200, Math.max(5, sp + d * 5)); document.getElementById('spVal').innerText = sp; try { localStorage.setItem('lect_sp', sp); } catch(x){} }
+async function keepAwake(on) { try { if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch(x){} }
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && playing) keepAwake(true); });
+document.addEventListener('keydown', function(e){ if (e.code === 'Space' && curTab === 'prompt' && document.getElementById('task').classList.contains('on')) { e.preventDefault(); togglePlay(); } });
 
 // ---------- Start ----------
-zoom(0); renderHome();
+zoom(0); speed(0); renderHome();
 (function(){ const m = location.hash.match(/^#([^/]+)\/(\w+)/); if (m && TASKS.find(function(t){ return t.id === m[1] && t.ready; })) openTask(m[1], m[2]); })();
 </script>
 </body>
