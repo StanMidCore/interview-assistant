@@ -160,7 +160,7 @@
 - **Four phases**
   ? Two in Excel, two in Word.
   ? Each uses the one before.
-    - **Two series**, then **calibrate**.
+    - **Two measures**, then **calibrate**.
     - **Numbering** and **bookmarks**, then **memorandum** and **cross-references**.
 - **Decisions and constraints**
   ? Five choices in this task.
@@ -173,15 +173,14 @@
     - Floor survives one **gated month**.
     - Every **cross-reference** still right.
 
-## 2:00 — Excel: two series
+## 2:00 — Excel: two measures
 - **Bank's definition**
   ? Total NAV, no flow adjustment.
   ? The guide says the same.
     - **Ten**, **twenty**, **thirty**: draft and **guide** match.
-- **Four columns**
+- **Two columns**
   ? Bank measure, then adjusted.
-  ? Then the gap, then a control.
-    - **Total NAV**, **flow-adjusted**, **flow effect**, **per share**.
+    - **Total NAV**, then **remove the net flows**.
 - **Flag minus ten**
   ? Conditional format on both.
   ? One month lights up.
@@ -195,12 +194,11 @@
     - **Total NAV**, **one class**, **adjusted for flows**.
 - **What decides it**
   ? The gate allows big redemptions.
-  ? Investors alone can trigger it.
     - **Fifteen percent** **gate** in the **memorandum**.
-- **Per share check**
-  ? Multi-class fund, so one class drifts.
-  ? My control shows no gap.
-    - **Zero months** differ.
+- **Same as per share**
+  ? Show C19 and C20.
+    - **103.50** to **101.53**: same **minus one point nine**.
+    - Multi-class: keep the **aggregate** in the contract.
 - **Going with adjusted**
   ? It measures the manager.
     - Not the **investors**.
@@ -208,16 +206,15 @@
   ? Signs because the guide matches.
     - Investors can **trigger** termination.
 
-## 6:00 — Rolling windows
-- **Chain the months**
-  ? Product of one plus each month.
-    - **Three** and **twelve months**.
+## 5:30 — Three and twelve months
+- **Per share over the period**
+  ? No need to chain months.
+    - **NAV per share** now against **three** and **twelve months** ago.
 - **Worst adjusted**
   ? Say the three numbers once.
     - **Minus six point eight**, **seven point six**, **four point eight**.
-    - Bank twelve-month: **minus eighteen point six**.
 
-## 7:30 — Decision 2: thresholds
+## 6:30 — Decision 2: thresholds
 - **Widen to twelve?**
   ? The easy fix fails.
     - February is **twelve point oh six**: still a **breach**.
@@ -226,16 +223,16 @@
     - **Keep ten twenty thirty**, **wider everywhere**, **data rule**.
 - **What decides it: margin**
   ? Only one month is thin.
-    - **Three points** of **headroom** at ten.
+    - **Twice the worst**: **thirteen point six**.
 - **Going with the rule**
-  ? Twice the worst, round up.
+  ? Round up, never below the bank.
     - **Fifteen**, **twenty**, **thirty**.
-    - **Zero breaches**.
+    - **None** would have been hit.
 - **Less experienced lawyer**
   ? Asks wider everywhere.
     - Bank **refuses** the package.
 
-## 9:00 — Decision 3: floor
+## 8:00 — Decision 3: floor
 - **Bank loses something**
   ? It no longer sees shrinkage.
     - So I give an **absolute floor**.
@@ -247,13 +244,14 @@
     - **One forty-one point eight** to **one nineteen point nine**.
     - One twenty **fails**; seventy-five gives **nothing**.
 - **Going with one hundred**
-  ? Two gated months away.
+  ? Two gated months still above.
+    - **One hundred and two** after **two gated months**.
     - **Nineteen percent** below the **lowest NAV**.
 - **Less experienced lawyer**
   ? Picks a number near the low.
     - Fails the first **gate**.
 
-## 10:00 — Word: reading the draft
+## 9:00 — Word: reading the draft
 - **Typed numbers**
   ? The navigation pane shows a gap.
     - **One point four** jumps to **one point six**.
@@ -371,7 +369,7 @@
 <h2>Mode d'emploi</h2>
 <p>Ce script n'est pas à lire. Il sert à savoir ce que tu dis, pourquoi et à quel moment. Chaque segment a trois parties : <strong>À l'écran</strong>, le texte parlé en anglais (en citation) et <strong>Intention</strong>.</p>
 <p><strong>Le ton.</strong> Un senior qui travaille devant un collègue. Phrases courtes, au présent, à la première personne. Tu peux hésiter ou dire « let me check that ». Ce qui est sanctionné, c'est le silence et la lecture.</p>
-<p><strong>Le rythme.</strong> Environ 45 minutes. Excel en un bloc de 8 minutes (2:00–10:00). Ne lis jamais une colonne ou une clause en entier : résume en une phrase pendant que tu surlignes.</p>
+<p><strong>Le rythme.</strong> Environ 45 minutes. Excel en un bloc de 7 minutes (2:00–9:00). Ne lis jamais une colonne ou une clause en entier : résume en une phrase pendant que tu surlignes.</p>
 <p><strong>Les quatre formules</strong>, pour chaque décision :</p>
 <ol>
 <li>« I have three options here: … »</li>
@@ -386,18 +384,18 @@
 <blockquote>
 <p>Hi. I'm acting as legal counsel to a Cayman multi-strategy fund managed by a French authorised AIFM. A European bank has sent its opening draft of the ISDA Schedule, and I have to send back the fund's position on the NAV-based termination events.</p>
 <p>I start from four files: the bank's draft, the fund's internal ISDA guide, an extract of the offering memorandum, and the administrator's monthly NAV data for the last three years, with subscriptions and redemptions. I work mainly in Word. I use Excel for one block of numbers at the start.</p>
-<p>Four phases. One: in Excel, I build two NAV series and test the bank's trigger against what actually happened. Two: I calibrate the thresholds and a NAV floor. Three: in Word, I rebuild the numbering and lock the values into the document. Four: I align suspension and key person with the offering memorandum and fix the cross-references.</p>
+<p>Four phases. One: in Excel, I build two NAV measures and test the bank's trigger against what actually happened. Two: I calibrate the thresholds and a NAV floor. Three: in Word, I rebuild the numbering and lock the values into the document. Four: I align suspension and key person with the offering memorandum and fix the cross-references.</p>
 <p>The decisions I expect: which NAV the trigger measures, where the thresholds sit, what floor I give the bank, how suspension is treated, and how long the key-person period is.</p>
 <p>My constraints: the offering memorandum, with its fifteen percent redemption gate; AIFMD II on liquidity tools; and the bank's legitimate credit concern.</p>
 <p>The result is accepted if no proposed trigger would have been hit in the last thirty-six months, the floor survives one full gated month, and every cross-reference still points to the right clause at the end.</p>
 </blockquote>
 <p><strong>Intention :</strong> le reviewer coche en deux minutes objectif, inputs, apps, phases, décisions, contraintes et critère d'acceptation.</p>
-<h2>2:00–4:30 — Deux séries et le faux déclenchement</h2>
-<p><strong>À l'écran :</strong> Fichier &gt; Ouvrir, l'historique de VL. Tu tapes les en-têtes I à L, puis les quatre formules, recopie par double-clic. Mise en forme conditionnelle sur I, puis sur J.</p>
+<h2>2:00–4:30 — Deux mesures et le faux déclenchement</h2>
+<p><strong>À l'écran :</strong> Fichier &gt; Ouvrir, l'historique de VL. En-têtes I5 à L5, formules I7 et J7, recopie par double-clic. Mise en forme conditionnelle sur I, puis sur J.</p>
 <blockquote>
 <p>The bank's draft says the trigger runs on aggregate NAV, without adjustment for subscriptions or redemptions. The fund's guide gives exactly the same percentages: ten, twenty, thirty. So on paper there's nothing to negotiate. I want to see what that definition does on this fund's own data.</p>
-<p>First column: the bank's measure, total NAV month on month. Second: the same month adjusted for flows. I take this month's NAV, remove the net flows, and compare with last month. Third: the difference between the two, which is purely the effect of investors coming in or out. And a fourth as a control: NAV per share.</p>
-<p>Now I flag anything at minus ten percent or worse. On the bank's measure, one month lights up: February 2025, minus twelve point one. On the adjusted measure, the same month is minus one point nine. So the fund lost under two percent, and the bank could have terminated everything. What happened is a seventeen and a half million dollar redemption.</p>
+<p>First column: the bank's measure, total NAV month on month. Second: the same month adjusted for flows. I take this month's NAV, remove the net flows, and compare with last month.</p>
+<p>Now I flag anything at minus ten percent or worse. On the bank's measure, one month lights up: February 2025, minus twelve point one. On the adjusted measure, nothing. February is minus one point nine. What happened is a seventeen and a half million dollar redemption.</p>
 </blockquote>
 <table class="clair">
 <thead>
@@ -412,50 +410,50 @@
 </tbody>
 </table>
 <p><strong>Intention :</strong> la contrainte mord ici. Le chiffre rouge apparaît avant toute décision.</p>
-<h2>4:30–6:00 — D1 : quelle VL mesure le trigger</h2>
-<p><strong>À l'écran :</strong> clic sur K20 (−10,2 points), puis S11 (0).</p>
+<h2>4:30–5:30 — D1 : quelle VL mesure le trigger</h2>
+<p><strong>À l'écran :</strong> clic sur E20, J20, puis C19 et C20 (103,50 → 101,53).</p>
 <blockquote>
 <p>I have three options here. Keep total NAV, as the bank wants. Use NAV per share of one class. Or use aggregate NAV adjusted for flows.</p>
-<p>What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month under its gate. With total NAV, a ten percent trigger can be hit by investors alone, in a month where the manager did nothing wrong.</p>
-<p>NAV per share would fix that, but this is a multi-class fund. One class can drift because of fees or currency. And my control column shows the adjusted aggregate gives the same answer as NAV per share: zero months where they differ.</p>
+<p>What decides it is the offering memorandum. The fund can lawfully take up to fifteen percent of redemptions in a single month under its gate. With total NAV, a ten percent trigger can be hit by investors alone.</p>
+<p>And look at NAV per share: 103.50 to 101.53, the same minus one point nine. Adjusting for flows gives exactly the per-share performance, because NAV per share doesn't move when investors come or go. But this is a multi-class fund, so in the contract I keep the aggregate measure across all classes.</p>
 <p>So I'm going with aggregate NAV adjusted for flows. It measures the manager, not the investors.</p>
 <p>A less experienced lawyer would sign the bank's definition because the percentages match the guide, and that would hand the bank a termination right that the fund's own investors can trigger.</p>
 </blockquote>
 <p><strong>Intention :</strong> judgment call 1, les quatre formules complètes.</p>
-<h2>6:00–7:30 — Séries glissantes</h2>
-<p><strong>À l'écran :</strong> colonnes M à P, <code>PRODUCT(1+…)-1</code> ; puis les six MIN en S5:S10.</p>
+<h2>5:30–6:30 — Trois et douze mois</h2>
+<p><strong>À l'écran :</strong> K9 <code>=C9/C6-1</code> et L18 <code>=C18/C6-1</code>, recopie ; puis les MIN en O5 à O8.</p>
 <blockquote>
-<p>Now the three- and twelve-month windows. For the adjusted series I chain the monthly figures, because flows happen every month and I can't just compare two NAVs.</p>
-<p>Worst cases on the adjusted measure: minus six point eight over one month, minus seven point six over three months, minus four point eight over twelve. On the bank's measure the twelve-month figure is minus eighteen point six, and almost all of that gap is redemptions.</p>
+<p>Because the adjusted measure is the per-share performance, for three and twelve months I can simply compare NAV per share over the period.</p>
+<p>Worst cases: minus six point eight over one month, minus seven point six over three months, minus four point eight over twelve.</p>
 </blockquote>
 <table class="clair">
 <thead>
 <tr>
-<th>En clair : chaîner les mois</th>
+<th>En clair : pourquoi la VL par part suffit</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Sur trois mois, on multiplie les (1 + performance) de chaque mois, puis on retire 1. C'est ce que fait PRODUCT(1+plage)-1.</td>
+<td>Quand un investisseur entre ou sort, il achète ou rend des parts au prix du jour : la VL par part ne bouge pas. Sa variation, c'est donc la performance sans les flux.</td>
 </tr>
 </tbody>
 </table>
-<h2>7:30–9:00 — D2 : les seuils</h2>
-<p><strong>À l'écran :</strong> S12 (1), S13 (0), S14 (1), puis S15 à S18.</p>
+<h2>6:30–8:00 — D2 : les seuils</h2>
+<p><strong>À l'écran :</strong> retour sur I20, puis O9 à O11.</p>
 <blockquote>
-<p>First the obvious fix: leave the bank's measure and widen one month to twelve percent. February 2025 is minus twelve point oh six. Still a breach. Widening doesn't fix a definition problem.</p>
+<p>First the obvious fix: keep the bank's measure and widen one month to twelve percent. February 2025 is minus twelve point oh six. Still a breach. Widening doesn't fix a definition problem.</p>
 <p>I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p>What decides it is the margin. On one month, the worst is minus six point eight. At ten percent I'd have three points of headroom, less than two normal months of volatility. On three and twelve months, the margins are wide.</p>
-<p>So I'm going with a rule: at least twice the worst decline, rounded up to five percent, never below the bank's number. That gives fifteen on one month, and the bank's twenty and thirty on the others. Zero breaches in thirty-six months. I spend my negotiating capital on one number only.</p>
+<p>What decides it is the margin. On one month, the worst is minus six point eight. At ten percent I'd have barely three points of headroom. Twice the worst is thirteen point six. On three and twelve months, twice the worst is still well inside the bank's twenty and thirty.</p>
+<p>So I'm going with a rule: at least twice the worst decline, rounded up to five percent, never below the bank's number. Fifteen on one month, the bank's twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
 <p>A less experienced lawyer would ask for wider levels everywhere without a reason, and that would make the bank refuse the whole package.</p>
 </blockquote>
-<h2>9:00–10:00 — D3 : le plancher</h2>
-<p><strong>À l'écran :</strong> S19 (123,72), S20 (119,94), S21 à S23. Fichier &gt; Enregistrer sous.</p>
+<h2>8:00–9:00 — D3 : le plancher</h2>
+<p><strong>À l'écran :</strong> O12 (123,72), O13 (119,94), O14 (102,46). Fichier &gt; Enregistrer sous.</p>
 <blockquote>
 <p>The bank loses something with the flow adjustment: it no longer sees a fund that shrinks. That's a real credit concern, so I'll give it an absolute floor.</p>
 <p>I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
-<p>What decides it is the gate. From today's one hundred and forty-one point eight, one month at the full fifteen percent gate with a small loss gives one hundred and nineteen point nine. A floor at one hundred and twenty would fire after one month of normal, lawful redemptions. I'd be rebuilding the problem I just fixed. Seventy-five would take four gated months: the bank would see no protection at all.</p>
-<p>So I'm going with one hundred million. That's two full gated months away, and nineteen percent below the lowest NAV in three years.</p>
+<p>What decides it is the gate. From today's one hundred and forty-one point eight, one month at the full fifteen percent gate with a small loss gives one hundred and nineteen point nine. A floor at one hundred and twenty would fire after one month of lawful redemptions. Seventy-five would take about four gated months: the bank would see no protection at all.</p>
+<p>So I'm going with one hundred million. Even after two full gated months the fund is still at one hundred and two. And it's nineteen percent below the lowest NAV in three years.</p>
 <p>A less experienced lawyer would pick a round number close to the historical low, and that would fail the first time the gate is used.</p>
 </blockquote>
 <table class="clair">
@@ -470,7 +468,7 @@
 </tr>
 </tbody>
 </table>
-<h2>10:00–12:00 — Lecture du draft</h2>
+<h2>9:00–12:00 — Lecture du draft</h2>
 <p><strong>À l'écran :</strong> Word, Fichier &gt; Ouvrir le draft et l'OM. Affichage &gt; Volet de navigation.</p>
 <blockquote>
 <p>The bank's draft. In the navigation pane I can see the numbers are typed by hand: 1.4 jumps straight to 1.6. And clause 5.2 lists the cross-references as plain text. If I insert anything, those will be wrong. So before I touch the substance, I rebuild the structure.</p>
@@ -581,7 +579,7 @@
 <p><strong>La stratégie pour être validé.</strong></p>
 <ul>
 <li>Rester sur la seule négociation des Additional Termination Events liés à la VL (le Cross Default, le set-off et le CSA passent à la task suivante). Une seule tâche, cinq décisions.</li>
-<li>La main app est Word (environ 31 min sur 45). Excel occupe un seul bloc de 8 min.</li>
+<li>La main app est Word (environ 32 min sur 45). Excel occupe un seul bloc de 7 min, avec quatre colonnes de formules courtes.</li>
 <li>Aucun input ne contient la réponse : les colonnes de variation, l'onglet « Summary &amp; Triggers » et les notes de génération sont retirés avant l'enregistrement (section 4).</li>
 <li>Chaque décision est narrée avec les quatre formules et s'appuie sur un chiffre calculé à l'écran.</li>
 <li>Le livrable est vérifiable : zéro déclenchement historique avec les nouveaux seuils, un plancher qui résiste à un mois de gate maximal, des renvois qui se mettent à jour seuls après la renumérotation.</li>
@@ -592,8 +590,8 @@
 <p>Negotiate, on behalf of a Cayman AIF managed by a French AIFM, the NAV-based Additional Termination Events in a European bank's first draft of a 2002 ISDA Schedule: test the bank's unadjusted total-NAV measure against 36 months of NAV and investor-flow data in Excel (two series, with the false trigger it would have caused shown on screen), calibrate flow-adjusted 1-, 3- and 12-month thresholds and a USD NAV floor so that none would have been hit historically and the floor survives one month of the Offering Memorandum's maximum 15% redemption gate, then deliver in Word a fund mark-up in which those values sit in bookmarks and REF fields, the suspension and key-person events are aligned with the Offering Memorandum (gates and side pockets carved out, a 30-day grace period for suspensions, 90 days for a key-person replacement), the numbering is rebuilt on heading styles and every internal cross-reference is a live field.</p>
 <h3>Apps</h3>
 <ul>
-<li><strong>Main app:</strong> Microsoft Word (about 31 of 45 minutes).</li>
-<li><strong>Supporting app:</strong> Microsoft Excel (one block of about 8 minutes, for the NAV series and the calibration).</li>
+<li><strong>Main app:</strong> Microsoft Word (about 32 of 45 minutes).</li>
+<li><strong>Supporting app:</strong> Microsoft Excel (one block of about 7 minutes, for the NAV measures and the calibration).</li>
 </ul>
 <h3>Chain</h3>
 <ul>
@@ -602,7 +600,7 @@
 <li><strong>Chain vision:</strong> As head of legal of a French asset manager, I negotiate and repaper all the trading documentation of a Cayman AIF. This task fixes the NAV triggers. Following tasks continue on the same Schedule: Cross Default, set-off and the VM CSA (Threshold and Minimum Transfer Amount under EMIR), then an Independent Amount on a total return swap, clearing, listed derivatives and prime brokerage. Each legal step feeds the compliance side (risk map, control plan, counterparty limits).</li>
 </ul>
 <h3>Expertise 1 of 3: What</h3>
-<p>Excel: build two NAV series from raw administrator data (unadjusted change in total NAV, and flow-adjusted change chained over 3 and 12 months with PRODUCT), isolate the effect of flows, cross-check the adjusted series against NAV per share, flag breaches with conditional formatting and COUNTIF, and derive thresholds and a floor from the data. Word: rebuild the numbering on a multilevel list linked to heading styles, store the negotiated values in bookmarks and reuse them through REF fields, insert new sub-clauses, and replace hard-typed cross-references with live cross-references updated with F9.</p>
+<p>Excel: build two NAV measures from raw administrator data (unadjusted change in total NAV, and the change adjusted for subscriptions and redemptions), show that the adjusted measure equals the change in NAV per share and use it for the 3- and 12-month windows, flag the false trigger with conditional formatting, and derive thresholds and a floor from the worst declines and a redemption-gate stress test. Word: rebuild the numbering on a multilevel list linked to heading styles, store the negotiated values in bookmarks and reuse them through REF fields, insert new sub-clauses, and replace hard-typed cross-references with live cross-references updated with F9.</p>
 <p>Legal: decide which NAV measure the trigger should use; calibrate thresholds from the fund's own track record rather than from the playbook; offer the bank an absolute NAV floor as the price of the flow adjustment; carve the Offering Memorandum's liquidity management tools out of the suspension event, in line with AIFMD II; and align the key-person period with the fund's governance.</p>
 <h3>Expertise 2 of 3: Why</h3>
 <p>The bank's numbers and the playbook's numbers are identical, so nothing on paper signals a problem. Seeing it requires knowing that an unadjusted NAV trigger treats an investor leaving as a trading loss, testing that on the fund's own data, and then finding a compromise that still answers the bank's real credit concern (a shrinking fund). Calibrating a floor against the fund's redemption gate, and knowing that AIFMD II now expects the manager to use liquidity tools rather than penalising it for doing so, comes from years of negotiating these clauses and seeing them triggered.</p>
@@ -635,7 +633,7 @@
 <li>Acceptance test: zero historical breaches with the new set, a floor that survives one maximum gate month, no broken cross-reference after renumbering.</li>
 </ul>
 <h3>Workflow 4 of 4: Changes to your files</h3>
-<p>The NAV workbook gains eight calculated columns (two measures, the flow effect, a per-share control, rolling 3- and 12-month series) and a calibration block. The bank's Schedule becomes a fund mark-up: numbering rebuilt on styles, a trigger parameter table with bookmarks, a rewritten NAV trigger with a flow-adjusted definition, a new NAV floor event, a suspension event with carve-out and grace period, a 90-day key-person event, and live cross-references.</p>
+<p>The NAV workbook gains four calculated columns (the bank's measure, the flow-adjusted month, rolling 3- and 12-month NAV per share) and a short calibration block. The bank's Schedule becomes a fund mark-up: numbering rebuilt on styles, a trigger parameter table with bookmarks, a rewritten NAV trigger with a flow-adjusted definition, a new NAV floor event, a suspension event with carve-out and grace period, a 90-day key-person event, and live cross-references.</p>
 <h3>Input files</h3>
 <table>
 <thead>
@@ -694,7 +692,7 @@
 <td>final output 2</td>
 <td>NAV trigger analysis</td>
 <td>.xlsx</td>
-<td>Two series, flow effect, control, calibration and floor test</td>
+<td>Two measures, rolling declines, calibration and floor test</td>
 </tr>
 </tbody>
 </table>
@@ -703,7 +701,7 @@
 <ul>
 <li><strong>Additional Termination Event (ATE).</strong> L'ISDA 2002 prévoit en Section 5(b) des Termination Events « sans faute » ; la Section 5(b)(vi) renvoie aux ATE que les parties ajoutent dans le Schedule. La partie désignée comme seule « Affected Party » subit la résiliation : la banque peut désigner une Early Termination Date pour toutes les transactions concernées (Section 6(b)(iv)). Le trigger de VL est donc un droit de sortie de la banque, sans défaut du fonds. <em>Source : texte ISDA 2002 (sous licence ISDA, non consultable en libre accès) ; à relire sur ton exemplaire, voir section 10.</em></li>
 <li><strong>Pourquoi la définition de la VL compte plus que le pourcentage.</strong> Une baisse d'actif net total mélange deux choses : la performance (risque de gestion) et les flux d'investisseurs (risque de taille). Un ATE ne devrait viser que ce que la banque veut réellement couvrir.</li>
-<li><strong>Mesure ajustée des flux.</strong> Performance d'un mois = (actif fin de mois − souscriptions + rachats) / actif début de mois − 1. On suppose les flux exécutés à la date de valorisation de fin de mois (dealing day). Chaînée sur 3 et 12 mois par produit des (1 + r). Dans un fonds sans frais de souscription, elle doit égaler la variation de la VL par part : c'est le contrôle.</li>
+<li><strong>Mesure ajustée des flux.</strong> Performance d'un mois = (actif fin de mois − souscriptions + rachats) / actif début de mois − 1. On suppose les flux exécutés à la date de valorisation de fin de mois (dealing day). Dans un fonds sans frais de souscription, elle égale exactement la variation de la VL par part : sur 3 et 12 mois, il suffit donc de comparer la VL par part en début et en fin de période.</li>
 </ul>
 <h3>3.2 L'offering memorandum (input 3)</h3>
 <ul>
@@ -773,10 +771,12 @@
 <li>Renomme-les dans Deliverables.zip en input 1 à input 4, dans l'ordre du tableau de la section 2.</li>
 </ul>
 <h2>5. Chiffrage</h2>
-<p>Tous les résultats ci-dessous ont été recalculés deux fois : en Python sur les valeurs brutes de l'Excel v3, puis en recalculant les formules exactes dans un tableur. Les deux concordent au centième.</p>
-<h3>5.1 Disposition de la feuille après nettoyage</h3>
-<p>Données en lignes 6 (déc. 2023) à 41 (nov. 2026) : B date, C VL par part, D souscriptions, E rachats (négatifs), F flux nets, G actif net total (M USD), H parts. Les colonnes I à P sont créées à l'écran, le bloc de synthèse en R:S.</p>
-<h3>5.2 Les colonnes à créer</h3>
+<p>Version simplifiée : quatre colonnes de formules courtes et dix cellules de synthèse, sans fonction avancée. Seule fonction utilisée : MIN (identique en français et en anglais). Tous les résultats ont été recalculés deux fois, en Python et dans un tableur, et concordent au centième.</p>
+<h3>5.1 L'idée qui rend le calcul simple</h3>
+<p>Ajuster l'actif des souscriptions et des rachats revient exactement à suivre la VL par part : la VL par part ne bouge pas quand un investisseur entre ou sort. Je le montre une fois sur le mois clé (février 2025 : −1,90 % dans les deux cas), puis j'utilise directement la VL par part pour les périodes de 3 et 12 mois. Plus besoin de chaîner des mois.</p>
+<h3>5.2 Disposition de la feuille</h3>
+<p>Données en lignes 6 (déc. 2023) à 41 (nov. 2026) : B date, C VL par part, D souscriptions, E rachats (négatifs), F flux nets, G actif net total (M USD), H parts. Tu crées les colonnes I à L et le bloc de synthèse en N:O.</p>
+<h3>5.3 Les quatre colonnes (formule de la première ligne, puis recopie)</h3>
 <table>
 <thead>
 <tr>
@@ -784,61 +784,42 @@
 <th>En-tête</th>
 <th>Première cellule</th>
 <th>Formule</th>
+<th>Ce qu'elle mesure</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>I</td>
-<td>1M Total NAV % (mesure de la banque)</td>
+<td>1M Total NAV</td>
 <td>I7</td>
 <td><code>=G7/G6-1</code></td>
+<td>La mesure de la banque</td>
 </tr>
 <tr>
 <td>J</td>
-<td>1M Flow-Adjusted %</td>
+<td>1M Flow-Adjusted</td>
 <td>J7</td>
 <td><code>=(G7-F7)/G6-1</code></td>
+<td>L'actif sans les flux du mois</td>
 </tr>
 <tr>
 <td>K</td>
-<td>Flow effect</td>
-<td>K7</td>
-<td><code>=I7-J7</code></td>
+<td>3M per share</td>
+<td>K9</td>
+<td><code>=C9/C6-1</code></td>
+<td>VL par part sur 3 mois</td>
 </tr>
 <tr>
 <td>L</td>
-<td>1M NAV per Share % (contrôle)</td>
-<td>L7</td>
-<td><code>=C7/C6-1</code></td>
-</tr>
-<tr>
-<td>M</td>
-<td>3M Total NAV %</td>
-<td>M9</td>
-<td><code>=G9/G6-1</code></td>
-</tr>
-<tr>
-<td>N</td>
-<td>3M Flow-Adjusted %</td>
-<td>N9</td>
-<td><code>=PRODUCT(1+J7:J9)-1</code></td>
-</tr>
-<tr>
-<td>O</td>
-<td>12M Total NAV %</td>
-<td>O18</td>
-<td><code>=G18/G6-1</code></td>
-</tr>
-<tr>
-<td>P</td>
-<td>12M Flow-Adjusted %</td>
-<td>P18</td>
-<td><code>=PRODUCT(1+J7:J18)-1</code></td>
+<td>12M per share</td>
+<td>L18</td>
+<td><code>=C18/C6-1</code></td>
+<td>VL par part sur 12 mois</td>
 </tr>
 </tbody>
 </table>
-<p><code>PRODUCT(1+plage)</code> fonctionne nativement dans Excel 365 (tableaux dynamiques). Sur une version plus ancienne, ou si le résultat semble faux, utilise <code>=EXP(SUMPRODUCT(LN(1+J7:J9)))-1</code>, qui donne le même résultat sans validation matricielle (testé).</p>
-<h3>5.3 Bloc de synthèse (colonne S)</h3>
+<h3>5.4 Le bloc de synthèse (N = libellé, O = formule)</h3>
+<p>En français, remplace le point décimal par une virgule (<code>0,85</code>, <code>0,995</code>).</p>
 <table>
 <thead>
 <tr>
@@ -846,152 +827,103 @@
 <th>Libellé</th>
 <th>Formule</th>
 <th>Résultat</th>
+<th>À quoi il sert</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>S5</td>
+<td>O5</td>
 <td>Worst 1M total</td>
 <td><code>=MIN(I7:I41)</code></td>
-<td>−12,06 % (févr. 2025)</td>
+<td>−12,1 % (févr. 2025)</td>
+<td>Mesure de la banque</td>
 </tr>
 <tr>
-<td>S6</td>
-<td>Worst 1M flow-adjusted</td>
+<td>O6</td>
+<td>Worst 1M adjusted</td>
 <td><code>=MIN(J7:J41)</code></td>
-<td>−6,80 % (avr. 2024)</td>
+<td>−6,8 % (avr. 2024)</td>
+<td>D1, D2</td>
 </tr>
 <tr>
-<td>S7</td>
-<td>Worst 3M total</td>
-<td><code>=MIN(M9:M41)</code></td>
-<td>−14,00 % (sept. 2025)</td>
+<td>O7</td>
+<td>Worst 3M per share</td>
+<td><code>=MIN(K9:K41)</code></td>
+<td>−7,6 % (sept. 2025)</td>
+<td>D2</td>
 </tr>
 <tr>
-<td>S8</td>
-<td>Worst 3M flow-adjusted</td>
-<td><code>=MIN(N9:N41)</code></td>
-<td>−7,61 % (sept. 2025)</td>
+<td>O8</td>
+<td>Worst 12M per share</td>
+<td><code>=MIN(L18:L41)</code></td>
+<td>−4,8 % (mai 2026)</td>
+<td>D2</td>
 </tr>
 <tr>
-<td>S9</td>
-<td>Worst 12M total</td>
-<td><code>=MIN(O18:O41)</code></td>
-<td>−18,58 % (oct. 2025)</td>
+<td>O9</td>
+<td>Twice worst 1M</td>
+<td><code>=2*O6</code></td>
+<td>−13,6 % → arrondi à 15 %</td>
+<td>D2 : seul seuil à relever</td>
 </tr>
 <tr>
-<td>S10</td>
-<td>Worst 12M flow-adjusted</td>
-<td><code>=MIN(P18:P41)</code></td>
-<td>−4,85 % (mai 2026)</td>
+<td>O10</td>
+<td>Twice worst 3M</td>
+<td><code>=2*O7</code></td>
+<td>−15,2 % → les 20 % de la banque suffisent</td>
+<td>D2</td>
 </tr>
 <tr>
-<td>S11</td>
-<td>Months where J and L differ</td>
-<td><code>=SUMPRODUCT(--(ABS(J7:J41-L7:L41)&gt;0.0005))</code></td>
-<td>0 (écart max 0,008 point)</td>
+<td>O11</td>
+<td>Twice worst 12M</td>
+<td><code>=2*O8</code></td>
+<td>−9,7 % → les 30 % de la banque suffisent</td>
+<td>D2</td>
 </tr>
 <tr>
-<td>S12</td>
-<td>Bank breaches, total NAV</td>
-<td><code>=COUNTIF(I7:I41,"&lt;=-10%")+COUNTIF(M9:M41,"&lt;=-20%")+COUNTIF(O18:O41,"&lt;=-30%")</code></td>
-<td>1</td>
-</tr>
-<tr>
-<td>S13</td>
-<td>Bank levels, flow-adjusted</td>
-<td>même formule sur J, N, P</td>
-<td>0</td>
-</tr>
-<tr>
-<td>S14</td>
-<td>Widen to 12% on total NAV</td>
-<td><code>=COUNTIF(I7:I41,"&lt;=-12%")</code></td>
-<td>1</td>
-</tr>
-<tr>
-<td>S15</td>
-<td>Proposed 1M</td>
-<td><code>=MAX(10%,CEILING(2*ABS(S6),5%))</code></td>
-<td>15 %</td>
-</tr>
-<tr>
-<td>S16</td>
-<td>Proposed 3M</td>
-<td><code>=MAX(20%,CEILING(2*ABS(S8),5%))</code></td>
-<td>20 %</td>
-</tr>
-<tr>
-<td>S17</td>
-<td>Proposed 12M</td>
-<td><code>=MAX(30%,CEILING(2*ABS(S10),5%))</code></td>
-<td>30 %</td>
-</tr>
-<tr>
-<td>S18</td>
-<td>Breaches, proposed set</td>
-<td><code>=COUNTIF(J7:J41,"&lt;=-"&amp;S15)+COUNTIF(N9:N41,"&lt;=-"&amp;S16)+COUNTIF(P18:P41,"&lt;=-"&amp;S17)</code></td>
-<td>0</td>
-</tr>
-<tr>
-<td>S19</td>
+<td>O12</td>
 <td>Lowest total NAV</td>
 <td><code>=MIN(G6:G41)</code></td>
-<td>123,72 M USD (mai 2026)</td>
+<td>123,72 (mai 2026)</td>
+<td>D3</td>
 </tr>
 <tr>
-<td>S20</td>
-<td>One full gate month, −0,5 %</td>
-<td><code>=G41*(1-15%)*(1-0.5%)</code></td>
-<td>119,94 M USD</td>
+<td>O13</td>
+<td>One gate month</td>
+<td><code>=G41*0.85*0.995</code></td>
+<td>119,94 → 120 échoue</td>
+<td>D3</td>
 </tr>
 <tr>
-<td>S21</td>
-<td>Gate months to hit 120</td>
-<td><code>=LN(120/G41)/LN(1-15%)</code></td>
-<td>1,03</td>
-</tr>
-<tr>
-<td>S22</td>
-<td>Gate months to hit 100</td>
-<td><code>=LN(100/G41)/LN(1-15%)</code></td>
-<td>2,15</td>
-</tr>
-<tr>
-<td>S23</td>
-<td>Gate months to hit 75</td>
-<td><code>=LN(75/G41)/LN(1-15%)</code></td>
-<td>3,92</td>
-</tr>
-<tr>
-<td>S24</td>
-<td>100 vs lowest NAV</td>
-<td><code>=100/S19-1</code></td>
-<td>−19,2 %</td>
+<td>O14</td>
+<td>Two gate months</td>
+<td><code>=G41*0.85*0.85</code></td>
+<td>102,46 → 100 tient</td>
+<td>D3</td>
 </tr>
 </tbody>
 </table>
-<h3>5.4 Le mois qui fait tout : février 2025 (ligne 20)</h3>
-<ul>
-<li>Actif : 162,40 → 142,81 M USD, soit −12,06 %.</li>
-<li>Rachats 17,5 M USD, souscriptions 1,0 M USD, flux nets −16,5 M USD ; les rachats pèsent 10,8 % de l'actif de janvier, sous la gate de 15 %.</li>
-<li>Performance ajustée (142,81 + 16,5) / 162,40 − 1 = −1,90 % ; VL par part 103,50 → 101,53 = −1,90 %.</li>
-<li>Effet des flux : −10,16 points.</li>
-</ul>
 <h3>5.5 Mise en forme conditionnelle</h3>
-<p>Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… : <code>-10%</code> sur I7:I41, « Remplissage rouge clair avec texte rouge foncé ». Puis la même règle sur J7:J41 : rien ne s'allume. Optionnel : <code>-20%</code> sur M et N, <code>-30%</code> sur O et P.</p>
-<h3>5.6 Écarts avec les chiffres annoncés ailleurs</h3>
+<p>Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… : <code>-10%</code> sur I7:I41. Seule I20 (février 2025) devient rouge. Même règle sur J7:J41 : rien ne s'allume.</p>
+<h3>5.6 Les chiffres à dire sans formule</h3>
 <ul>
-<li>La note de cadrage citait des pires baisses par part de −7,8 / −8,8 / −6,1 % : c'était l'ancienne version de l'Excel. Sur la v3 : −6,80 / −7,61 / −4,85 %.</li>
-<li>L'ancien Excel avait deux déclenchements à tort (févr. et août 2025) ; la v3 n'en a plus qu'un (févr. 2025). Août 2025 fait −9,9 %, juste au-dessus du seuil : utile à montrer, c'est « presque » un deuxième.</li>
-<li>L'onglet de synthèse de l'input proposait un plancher à 120 M USD (« Option C ») : il échoue au test de la gate. C'est une raison de plus pour retirer cet onglet.</li>
+<li>Février 2025 (ligne 20) : actif 162,40 → 142,81 M USD, soit −12,1 % ; rachats 17,5 M USD (E20) ; ajusté −1,9 % (J20) ; VL par part 103,50 → 101,53, aussi −1,9 %.</li>
+<li>Le repli « élargir à 12 % » échoue : I20 vaut −12,06 %, encore sous −12 %.</li>
+<li>Seuils proposés 15 / 20 / 30 contre les pires baisses −6,8 / −7,6 / −4,8 : aucun ne serait déclenché.</li>
+<li>Plancher : 120 tombe en un mois de gate (119,94) ; 100 tient deux mois de gate pleine (102,46) ; 100 est 19 % sous le plus bas historique (123,72).</li>
+</ul>
+<h3>5.7 Écarts avec les chiffres annoncés ailleurs</h3>
+<ul>
+<li>La note de cadrage citait des pires baisses par part de −7,8 / −8,8 / −6,1 % : c'était l'ancienne version de l'Excel. Sur la v3 : −6,8 / −7,6 / −4,8 %.</li>
+<li>La v3 n'a plus qu'un déclenchement à tort (févr. 2025). Août 2025 fait −9,9 %, juste au-dessus du seuil.</li>
+<li>L'onglet de synthèse de l'input proposait un plancher à 120 M USD : il échoue au test de la gate. Raison de plus pour retirer cet onglet.</li>
 </ul>
 <h2>6. Décisions d'expert, une par une</h2>
 <h3>D1. Quelle VL mesure le trigger</h3>
 <ul>
 <li><strong>Options</strong> : (a) actif net total non ajusté (draft de la banque) ; (b) VL par part d'une catégorie de parts ; (c) actif net total ajusté des souscriptions et rachats.</li>
 <li><strong>Critère</strong> : le trigger doit mesurer la perte de gestion, pas le départ d'investisseurs. Test : février 2025, −12,06 % sur (a), −1,90 % sur (c). Et l'OM autorise jusqu'à 15 % de rachats par mois : (a) peut être déclenché par un rachat légal.</li>
-<li><strong>Choix</strong> : (c). La colonne L prouve qu'elle égale la VL par part (0 mois d'écart), mais elle couvre toutes les catégories et se calcule avec le relevé mensuel de l'administrateur (5.1).</li>
+<li><strong>Choix</strong> : (c). Sur ces données, elle donne exactement la variation de la VL par part (février 2025 : −1,9 % dans les deux cas), mais la clause vise l'actif de toutes les catégories, calculé avec le relevé mensuel de l'administrateur (5.1).</li>
 <li><strong>Ce qu'un junior ferait</strong> : signer (a) parce que le playbook a les mêmes pourcentages ; ou passer à (b) sans voir qu'une seule catégorie peut dériver (frais, devise) dans un fonds multi-catégories.</li>
 </ul>
 <h3>D2. Le niveau des seuils</h3>
@@ -1007,7 +939,7 @@
 <li><strong>Critère</strong> : le plancher répond au vrai souci de la banque (un fonds qui fond) sans pouvoir être déclenché par un mois de rachats normal. Test : un mois de gate maximale (15 %) depuis 141,82 M USD.<ul>
 <li>120 : 141,82 × 0,85 × 0,995 = 119,94, déclenché en un mois. Écarté.</li>
 <li>75 : il faut près de 4 mois de gate maximale ; la banque n'y verra aucune protection.</li>
-<li>100 : 2,15 mois de gate maximale, 19,2 % sous le plus bas historique (123,72).</li>
+<li>100 : tient deux mois de gate maximale (102,46), 19,2 % sous le plus bas historique (123,72).</li>
 </ul>
 </li>
 <li><strong>Choix</strong> : 100 M USD, en montant absolu, testé à chaque date de valorisation.</li>
@@ -1097,7 +1029,7 @@
 </blockquote>
 <p><strong>5.2</strong> : les renvois tapés deviennent des renvois Word : 1.3, 1.4(a), 1.4(b), 1.4(c), 1.4(d), 1.5.</p>
 <h2>7. Déroulé de l'enregistrement</h2>
-<p>Durée visée : 45 min. Word environ 31 min, Excel 8 min en un bloc, ouverture et épilogue 6 min.</p>
+<p>Durée visée : 45 min. Word environ 32 min, Excel 7 min en un bloc, ouverture et épilogue 6 min.</p>
 <table>
 <thead>
 <tr>
@@ -1116,36 +1048,36 @@
 </tr>
 <tr>
 <td>2:00–4:30</td>
-<td>Deux séries, faux déclenchement</td>
+<td>Deux mesures, faux déclenchement</td>
 <td>Excel</td>
-<td>Colonnes I à L, février 2025 en rouge sur I, pas sur J</td>
+<td>Colonnes I et J, février 2025 en rouge sur I, pas sur J</td>
 </tr>
 <tr>
-<td>4:30–6:00</td>
+<td>4:30–5:30</td>
 <td>D1 : la mesure</td>
 <td>Excel</td>
-<td>Effet des flux −10,2 points, contrôle S11 = 0</td>
+<td>E20 (17,5 de rachats), J20 = −1,9 % = VL par part</td>
 </tr>
 <tr>
-<td>6:00–7:30</td>
-<td>Séries glissantes</td>
+<td>5:30–6:30</td>
+<td>3 et 12 mois</td>
 <td>Excel</td>
-<td>Colonnes M à P, MIN en S5:S10</td>
+<td>Colonnes K et L (VL par part), MIN en O5:O8</td>
 </tr>
 <tr>
-<td>7:30–9:00</td>
+<td>6:30–8:00</td>
 <td>D2 : seuils</td>
 <td>Excel</td>
-<td>S12 = 1, S14 = 1 (12 % échoue), S15:S17, S18 = 0</td>
+<td>I20 = −12,06 % (12 % échoue), O9:O11 (2 × pire)</td>
 </tr>
 <tr>
-<td>9:00–10:00</td>
+<td>8:00–9:00</td>
 <td>D3 : plancher</td>
 <td>Excel</td>
-<td>S20 = 119,94 (120 échoue), S22 = 2,15</td>
+<td>O13 = 119,94 (120 échoue), O14 = 102,46 (100 tient)</td>
 </tr>
 <tr>
-<td>10:00–12:00</td>
+<td>9:00–12:00</td>
 <td>Lecture du draft</td>
 <td>Word</td>
 <td>Volet de navigation : saut de 1.4 à 1.6, renvois tapés en 5.2</td>
@@ -1202,276 +1134,46 @@
 </table>
 <h3>7.1 Avant de commencer (une seule fois, hors enregistrement)</h3>
 <ul>
-<li><strong>Langue d'Excel.</strong> Si ton Excel est en français, les fonctions s'écrivent en français et le séparateur est le point-virgule (<code>;</code>), avec la virgule comme décimale. Les deux versions sont données ci-dessous ; tape celle de ta langue.</li>
+<li><strong>Langue d'Excel.</strong> La seule fonction utilisée est MIN, identique en français et en anglais. En français, tape les décimales avec une virgule (<code>0,85</code>).</li>
 <li><strong>Word, affichage des signets et des champs</strong> : menu Word &gt; Préférences &gt; Affichage. Coche « Signets » (les signets apparaissent entre crochets gris) et règle « Trame de fond des champs » sur « Toujours » (les champs apparaissent en gris). Ces réglages restent enregistrés : fais-le avant l'enregistrement.</li>
 <li><strong>Répétition</strong> : fais tout le pas-à-pas une fois sur des copies des fichiers. Les gestes les plus risqués sont le 7.3-B (liste à plusieurs niveaux) et le 7.3-C (remplacement générique).</li>
 </ul>
-<h3>7.2 Excel, geste par geste (2:00–10:00)</h3>
-<p><strong>A. Ouvrir le fichier (2:00)</strong></p>
+<h3>7.2 Excel, geste par geste (2:00–9:00)</h3>
+<p><strong>A. Ouvrir (2:00)</strong></p>
 <ol>
-<li>Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir…, choisis le fichier de VL, Ouvrir.</li>
-<li>Repère la structure en le disant : B = date, C = VL par part, D = souscriptions, E = rachats (en négatif), F = flux nets, G = actif net total, H = nombre de parts. Ligne 6 = décembre 2023, ligne 41 = novembre 2026.</li>
+<li>Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir…, le fichier de VL, Ouvrir.</li>
+<li>Dis la structure : C = VL par part, E = rachats, F = flux nets, G = actif total ; ligne 6 = décembre 2023, ligne 41 = novembre 2026.</li>
 </ol>
-<p><strong>B. Les quatre colonnes mensuelles (2:15)</strong></p>
+<p><strong>B. Les deux mesures sur un mois (2:15)</strong></p>
 <ol start="3">
-<li>Clique en I5 et tape les en-têtes, en validant chaque fois par Tab : <code>1M Total NAV</code>, <code>1M Flow-Adj</code>, <code>Flow effect</code>, <code>1M per share</code>. Puis en M5 : <code>3M Total NAV</code>, <code>3M Flow-Adj</code>, <code>12M Total NAV</code>, <code>12M Flow-Adj</code> (M5 à P5).</li>
-<li>Tape les quatre formules de la ligne 7 (la ligne 6 n'a pas de mois précédent) :</li>
+<li>En I5 tape <code>1M Total NAV</code>, Tab, <code>1M Flow-Adjusted</code>, Tab, <code>3M per share</code>, Tab, <code>12M per share</code>, Entrée.</li>
+<li>En I7 tape <code>=G7/G6-1</code>, Entrée. En J7 tape <code>=(G7-F7)/G6-1</code>, Entrée.</li>
+<li>Sélectionne I7:J7 (clic sur I7, Maj+clic sur J7). Double-clique sur le petit carré en bas à droite de la sélection : les deux formules descendent jusqu'à la ligne 41.</li>
+<li>Sélectionne I7:L41. Accueil &gt; bouton « % » puis une fois « Ajouter une décimale ».</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th>Cellule</th>
-<th>Version française</th>
-<th>Version anglaise</th>
-<th>Ce que tu dis</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I7</td>
-<td><code>=G7/G6-1</code></td>
-<td><code>=G7/G6-1</code></td>
-<td>« the bank's measure »</td>
-</tr>
-<tr>
-<td>J7</td>
-<td><code>=(G7-F7)/G6-1</code></td>
-<td><code>=(G7-F7)/G6-1</code></td>
-<td>« I remove this month's net flows »</td>
-</tr>
-<tr>
-<td>K7</td>
-<td><code>=I7-J7</code></td>
-<td><code>=I7-J7</code></td>
-<td>« the pure effect of flows »</td>
-</tr>
-<tr>
-<td>L7</td>
-<td><code>=C7/C6-1</code></td>
-<td><code>=C7/C6-1</code></td>
-<td>« the per-share control »</td>
-</tr>
-</tbody>
-</table>
-<ol start="5">
-<li>Sélectionne I7:L7 (clic sur I7, Maj+clic sur L7). Place la souris sur le petit carré en bas à droite de la sélection (la poignée de recopie) : le pointeur devient une croix noire fine. Double-clique : les quatre formules descendent jusqu'à la ligne 41.</li>
-<li>Sélectionne I7:P41 (clic sur I7, Maj+clic sur P41). Onglet Accueil &gt; groupe Nombre &gt; bouton « % » (Style de pourcentage), puis une fois le bouton « Ajouter une décimale » (.0 avec la flèche vers la gauche).</li>
-</ol>
-<p><strong>C. La mise en forme conditionnelle : la contrainte mord (3:30)</strong></p>
+<p><strong>C. Le faux déclenchement (3:30)</strong></p>
 <ol start="7">
-<li>Sélectionne I7:I41. Onglet Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à…</li>
-<li>Dans la boîte : tape <code>-10%</code> ; à droite, laisse « Remplissage rouge clair avec texte rouge foncé » ; OK. Une seule cellule devient rouge : I20 (février 2025, −12,1 %). Si tu vois aussi I26 (août 2025, −9,9 %), c'est que tu as tapé une autre valeur : elle ne doit pas s'allumer.</li>
-<li>Sélectionne J7:J41 et refais les étapes 7 et 8. Rien ne s'allume.</li>
-<li>Clique successivement sur I20, J20 et K20 pour que la barre de formule les montre : −12,1 %, −1,9 %, −10,2 points. Survole E20 (−17,5) en le disant.</li>
+<li>Sélectionne I7:I41. Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… &gt; tape <code>-10%</code> &gt; OK. Seule I20 devient rouge.</li>
+<li>Sélectionne J7:J41 et refais l'étape 7. Rien ne s'allume.</li>
+<li>Clique sur I20 (−12,1 %), E20 (17,5 de rachats), J20 (−1,9 %). Puis montre C19 et C20 : la VL par part passe de 103,50 à 101,53, soit le même −1,9 %. Dis-le : « adjusting for flows is the same as following NAV per share ».</li>
 </ol>
-<p><strong>D. Les séries glissantes (6:00)</strong></p>
-<ol start="11">
-<li>Tape en M9 et N9, puis en O18 et P18 :</li>
+<p><strong>D. Trois et douze mois, par la VL par part (5:00)</strong></p>
+<ol start="10">
+<li>En K9 tape <code>=C9/C6-1</code>, Entrée ; clic sur K9, double-clic sur la poignée : la formule descend jusqu'à la ligne 41.</li>
+<li>En L18 tape <code>=C18/C6-1</code>, Entrée ; même recopie.</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th>Cellule</th>
-<th>Version française</th>
-<th>Version anglaise</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>M9</td>
-<td><code>=G9/G6-1</code></td>
-<td><code>=G9/G6-1</code></td>
-</tr>
-<tr>
-<td>N9</td>
-<td><code>=PRODUIT(1+J7:J9)-1</code></td>
-<td><code>=PRODUCT(1+J7:J9)-1</code></td>
-</tr>
-<tr>
-<td>O18</td>
-<td><code>=G18/G6-1</code></td>
-<td><code>=G18/G6-1</code></td>
-</tr>
-<tr>
-<td>P18</td>
-<td><code>=PRODUIT(1+J7:J18)-1</code></td>
-<td><code>=PRODUCT(1+J7:J18)-1</code></td>
-</tr>
-</tbody>
-</table>
+<p><strong>E. Le bloc de synthèse (6:00)</strong></p>
 <ol start="12">
-<li>Sélectionne M9:N9 et double-clique sur la poignée de recopie ; même chose pour O18:P18.</li>
-<li>Contrôle visuel : N9 doit afficher +0,3 % et P41 +4,6 %. Si N9 affiche −1,4 % (seul le dernier mois est pris), une autre valeur ou #VALEUR!, ton Excel n'est pas en mode tableaux dynamiques : remplace N9 par <code>=EXP(SOMMEPROD(LN(1+J7:J9)))-1</code> (anglais : <code>=EXP(SUMPRODUCT(LN(1+J7:J9)))-1</code>), et P18 de la même façon, puis recopie.</li>
+<li>Tape les libellés en N5 à N14 et les formules en O5 à O14 (tableau 5.4). En français, <code>0,85</code> et <code>0,995</code>.</li>
+<li>Mets O5:O11 en % avec une décimale (comme à l'étape 6) et O12:O14 avec deux décimales.</li>
+<li>Narration dans l'ordre : O5 et O6 (D1) ; O9 à O11 (D2 : seul le 1 mois passe à 15 %) ; O12 à O14 (D3 : 120 échoue, 100 tient).</li>
 </ol>
-<p><strong>E. Le bloc de synthèse (6:45)</strong></p>
-<ol start="14">
-<li>En R4, tape <code>Summary</code>. De R5 à R24, tape des libellés courts (colonne « Libellé » du tableau ci-dessous). Élargis la colonne R : double-clic sur la séparation entre les en-têtes R et S.</li>
-<li>Tape les formules en S. Les MIN et les NB.SI se tapent en direct, en les commentant ; les autres peuvent être tapées plus vite.</li>
+<p><strong>F. Enregistrer (8:45)</strong></p>
+<ol start="15">
+<li>Menu Fichier &gt; Enregistrer sous… &gt; « NAV trigger analysis » (.xlsx). C'est le final output 2. Tu ne reviens plus dans Excel.</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th>Cellule</th>
-<th>Libellé</th>
-<th>Version française</th>
-<th>Version anglaise</th>
-<th>Résultat</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>S5</td>
-<td>Worst 1M total</td>
-<td><code>=MIN(I7:I41)</code></td>
-<td><code>=MIN(I7:I41)</code></td>
-<td>−12,1 %</td>
-</tr>
-<tr>
-<td>S6</td>
-<td>Worst 1M adj</td>
-<td><code>=MIN(J7:J41)</code></td>
-<td><code>=MIN(J7:J41)</code></td>
-<td>−6,8 %</td>
-</tr>
-<tr>
-<td>S7</td>
-<td>Worst 3M total</td>
-<td><code>=MIN(M9:M41)</code></td>
-<td><code>=MIN(M9:M41)</code></td>
-<td>−14,0 %</td>
-</tr>
-<tr>
-<td>S8</td>
-<td>Worst 3M adj</td>
-<td><code>=MIN(N9:N41)</code></td>
-<td><code>=MIN(N9:N41)</code></td>
-<td>−7,6 %</td>
-</tr>
-<tr>
-<td>S9</td>
-<td>Worst 12M total</td>
-<td><code>=MIN(O18:O41)</code></td>
-<td><code>=MIN(O18:O41)</code></td>
-<td>−18,6 %</td>
-</tr>
-<tr>
-<td>S10</td>
-<td>Worst 12M adj</td>
-<td><code>=MIN(P18:P41)</code></td>
-<td><code>=MIN(P18:P41)</code></td>
-<td>−4,8 %</td>
-</tr>
-<tr>
-<td>S11</td>
-<td>Adj vs per share</td>
-<td><code>=SOMMEPROD(--(ABS(J7:J41-L7:L41)&gt;0,0005))</code></td>
-<td><code>=SUMPRODUCT(--(ABS(J7:J41-L7:L41)&gt;0.0005))</code></td>
-<td>0</td>
-</tr>
-<tr>
-<td>S12</td>
-<td>Bank 10/20/30 on total</td>
-<td><code>=NB.SI(I7:I41;"&lt;=-10%")+NB.SI(M9:M41;"&lt;=-20%")+NB.SI(O18:O41;"&lt;=-30%")</code></td>
-<td><code>=COUNTIF(I7:I41,"&lt;=-10%")+COUNTIF(M9:M41,"&lt;=-20%")+COUNTIF(O18:O41,"&lt;=-30%")</code></td>
-<td>1</td>
-</tr>
-<tr>
-<td>S13</td>
-<td>Bank 10/20/30 on adj</td>
-<td>même formule avec J, N et P</td>
-<td>même formule avec J, N et P</td>
-<td>0</td>
-</tr>
-<tr>
-<td>S14</td>
-<td>Widen 1M to 12%</td>
-<td><code>=NB.SI(I7:I41;"&lt;=-12%")</code></td>
-<td><code>=COUNTIF(I7:I41,"&lt;=-12%")</code></td>
-<td>1</td>
-</tr>
-<tr>
-<td>S15</td>
-<td>Proposed 1M</td>
-<td><code>=MAX(10%;PLAFOND(2*ABS(S6);5%))</code></td>
-<td><code>=MAX(10%,CEILING(2*ABS(S6),5%))</code></td>
-<td>15 %</td>
-</tr>
-<tr>
-<td>S16</td>
-<td>Proposed 3M</td>
-<td><code>=MAX(20%;PLAFOND(2*ABS(S8);5%))</code></td>
-<td><code>=MAX(20%,CEILING(2*ABS(S8),5%))</code></td>
-<td>20 %</td>
-</tr>
-<tr>
-<td>S17</td>
-<td>Proposed 12M</td>
-<td><code>=MAX(30%;PLAFOND(2*ABS(S10);5%))</code></td>
-<td><code>=MAX(30%,CEILING(2*ABS(S10),5%))</code></td>
-<td>30 %</td>
-</tr>
-<tr>
-<td>S18</td>
-<td>Breaches, proposed</td>
-<td><code>=NB.SI(J7:J41;"&lt;=-"&amp;S15)+NB.SI(N9:N41;"&lt;=-"&amp;S16)+NB.SI(P18:P41;"&lt;=-"&amp;S17)</code></td>
-<td><code>=COUNTIF(J7:J41,"&lt;=-"&amp;S15)+COUNTIF(N9:N41,"&lt;=-"&amp;S16)+COUNTIF(P18:P41,"&lt;=-"&amp;S17)</code></td>
-<td>0</td>
-</tr>
-<tr>
-<td>S19</td>
-<td>Lowest total NAV</td>
-<td><code>=MIN(G6:G41)</code></td>
-<td><code>=MIN(G6:G41)</code></td>
-<td>123,72</td>
-</tr>
-<tr>
-<td>S20</td>
-<td>One gate month</td>
-<td><code>=G41*(1-15%)*(1-0,5%)</code></td>
-<td><code>=G41*(1-15%)*(1-0.5%)</code></td>
-<td>119,94</td>
-</tr>
-<tr>
-<td>S21</td>
-<td>Gate months to 120</td>
-<td><code>=LN(120/G41)/LN(1-15%)</code></td>
-<td><code>=LN(120/G41)/LN(1-15%)</code></td>
-<td>1,03</td>
-</tr>
-<tr>
-<td>S22</td>
-<td>Gate months to 100</td>
-<td><code>=LN(100/G41)/LN(1-15%)</code></td>
-<td><code>=LN(100/G41)/LN(1-15%)</code></td>
-<td>2,15</td>
-</tr>
-<tr>
-<td>S23</td>
-<td>Gate months to 75</td>
-<td><code>=LN(75/G41)/LN(1-15%)</code></td>
-<td><code>=LN(75/G41)/LN(1-15%)</code></td>
-<td>3,92</td>
-</tr>
-<tr>
-<td>S24</td>
-<td>100 vs lowest</td>
-<td><code>=100/S19-1</code></td>
-<td><code>=100/S19-1</code></td>
-<td>−19,2 %</td>
-</tr>
-</tbody>
-</table>
-<ol start="16">
-<li>Formats : S5:S10, S15:S17 et S24 en % avec une décimale (comme à l'étape 6) ; S19:S23 avec deux décimales (Accueil &gt; Ajouter une décimale jusqu'à deux chiffres).</li>
-<li>Pour S13 : copie S12 (Cmd+C), colle en S13 (Cmd+V), puis dans la barre de formule remplace I par J, M par N et O par P.</li>
-<li>Ordre de narration : S12 = 1 puis S13 = 0 (D1) ; S14 = 1 (le repli à 12 % échoue) ; S15 à S17 puis S18 = 0 (D2) ; S19, S20 (120 échoue), S21 à S23 (D3).</li>
-</ol>
-<p><strong>F. Enregistrer (9:45)</strong></p>
-<ol start="19">
-<li>Menu Fichier &gt; Enregistrer sous…, nom « NAV trigger analysis », format Classeur Excel (.xlsx), Enregistrer. C'est le final output 2. Tu quittes Excel ici et tu n'y reviens plus.</li>
-</ol>
-<h3>7.3 Word, geste par geste (10:00–41:00)</h3>
-<p><strong>A. Ouvrir et lire le draft (10:00)</strong></p>
+<h3>7.3 Word, geste par geste (9:00–41:00)</h3>
+<p><strong>A. Ouvrir et lire le draft (9:00)</strong></p>
 <ol>
 <li>Word est ouvert, sans document. Menu Fichier &gt; Ouvrir… &gt; le draft de la banque. Puis Fichier &gt; Ouvrir… &gt; l'extrait d'OM. Menu Fenêtre &gt; Réorganiser tout : les deux documents côte à côte, le draft à gauche.</li>
 <li>Dans le draft : onglet Affichage &gt; coche « Volet de navigation » (ou bouton Volet de navigation). Onglet « Titres » du volet : on lit 1.1, 1.2, 1.3, 1.4, puis 1.6. Le saut se voit.</li>
@@ -1614,7 +1316,7 @@
 <h2>8. Test final, épilogue et champ « Expertise and judgment »</h2>
 <h3>8.1 Test final (39:00–41:00)</h3>
 <ul>
-<li>Excel : S18 = 0 (aucun déclenchement avec 15/20/30 ajustés), S20 &lt; 120 et S22 &gt; 2 (le plancher à 100 tient deux mois de gate maximale).</li>
+<li>Excel : O6 à O8 restent loin de 15 / 20 / 30 (aucun déclenchement), O13 &lt; 120 et O14 &gt; 100 (le plancher à 100 tient deux mois de gate maximale).</li>
 <li>Word : Option+F9 montre des champs REF partout où un chiffre négocié apparaît ; aucun chiffre tapé en double.</li>
 <li>Word : le volet de navigation montre 1.1 à 1.5, puis (a) à (d) en 1.4, sans saut.</li>
 <li>Word : 5.2 cite 1.3, 1.4(a), 1.4(b), 1.4(c), 1.4(d) et 1.5, en champs.</li>
@@ -1643,7 +1345,7 @@
 <ul>
 <li><input type="checkbox"> Les quatre inputs régénérés et contrôlés (section 4) ; métadonnées propres.</li>
 <li><input type="checkbox"> Le draft est un .docx avec titres en styles et numéros tapés.</li>
-<li><input type="checkbox"> Excel 365 : tester <code>=PRODUCT(1+J7:J9)-1</code> sur une copie ; sinon prévoir la formule EXP/SUMPRODUCT.</li>
+<li><input type="checkbox"> Excel : taper une fois les 14 formules sur une copie (5 minutes).</li>
 <li><input type="checkbox"> Word : répéter une fois sur une copie la liste à plusieurs niveaux, le remplacement générique et un renvoi « contexte complet ».</li>
 <li><input type="checkbox"> Préférences Word : signets visibles, trame des champs « Toujours ».</li>
 <li><input type="checkbox"> Variante macOS de cette task : Dock à gauche, mode clair, horloge avec secondes (L2 garde une autre variante).</li>
@@ -1653,8 +1355,8 @@
 <h3>Pendant</h3>
 <ul>
 <li><input type="checkbox"> Les quatre formules pour chaque décision (D1 à D5).</li>
-<li><input type="checkbox"> Montrer le calcul qui fait échouer l'option avant de l'écarter (I20 rouge, S14 = 1, S20 = 119,94, 5.2 qui pointe faux).</li>
-<li><input type="checkbox"> Excel en un seul bloc, environ 8 minutes.</li>
+<li><input type="checkbox"> Montrer le calcul qui fait échouer l'option avant de l'écarter (I20 rouge, I20 = −12,06 % sous 12 %, O13 = 119,94, 5.2 qui pointe faux).</li>
+<li><input type="checkbox"> Excel en un seul bloc, environ 7 minutes (2:00–9:00).</li>
 <li><input type="checkbox"> Ne jamais lire une colonne valeur par valeur.</li>
 <li><input type="checkbox"> Compter les raccourcis (5 prévus).</li>
 <li><input type="checkbox"> Aucun mot interdit.</li>
@@ -1690,7 +1392,7 @@
 </tr>
 <tr>
 <td>Excel trop long, devient la main app</td>
-<td>Formules préparées dans la tête, recopie par double-clic, chronomètre à 10:00</td>
+<td>14 formules courtes, recopie par double-clic, chronomètre à 9:00</td>
 </tr>
 <tr>
 <td>Trop simple (formatage Word)</td>
@@ -1723,7 +1425,7 @@
 <li><strong>Annexe V, liste des outils</strong> : je n'ai pas pu lire la liste exacte des points 1 à 9. Les gates et side pockets en font partie selon les commentateurs ; vérifie la numérotation avant de la citer.</li>
 <li><strong>Champ d'application à un FIA non-UE</strong> : art. 34(1)(a) vérifié (<a href="https://legislation.gov.uk/eudr/2011/61/article/34/adopted?view=plain">texte</a>). Si le fonds est commercialisé dans l'UE, c'est l'art. 36 qui joue, avec le même résultat pour l'art. 16.</li>
 <li><strong>Word pour Mac</strong> : les chemins de menus ont été rédigés pour Word 365 en français, non testés sur ta version. Points sensibles : le bouton « Liste à plusieurs niveaux », Insertion &gt; Champ, et F9 (fn+F9 selon le clavier).</li>
-<li><strong>Excel pour Mac</strong> : <code>PRODUCT(1+plage)</code> exige Excel 365 ; la variante EXP/SUMPRODUCT est testée.</li>
+<li><strong>Excel pour Mac</strong> : la version simplifiée n'utilise que MIN et des opérations simples ; elle marche dans toutes les versions.</li>
 <li><strong>Le chiffre de 30 jours</strong> n'est pas dans l'OM : c'est un compromis de négociation (décision du 5 décembre). Dis-le tel quel à l'écran.</li>
 <li><strong>Valeur du rachat de février 2025</strong> : 17,5 M USD de rachats, 1,0 M USD de souscriptions. Le résumé de l'ancien input parlait de « −17,5M redemption wave » : cohérent.</li>
 </ol>
