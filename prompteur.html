@@ -191,37 +191,31 @@
 <p class="note">Clique en L18. Tape =C18/C6-1 puis Entrée. Reclique sur L18, double-clic sur le petit carré.</p>
 <p class="say">Twelve months. In L18: equals C18 divided by C6, minus one. Enter. And I fill it down the same way.</p>
 <p class="note">Les colonnes K et L sont déjà en % (étape de 2:30).</p>
-<p class="note">Clique en N5 et tape les libellés, Entrée après chacun : Worst 1M total / Worst 1M adjusted / Worst 3M per share / Worst 12M per share / Twice worst 1M / Twice worst 3M / Twice worst 12M / Lowest total NAV / One gate month / Two gate months (N5 à N14).</p>
-<p class="say">Now a small summary block on the right. In column N, the labels. In column O, the numbers.</p>
-<p class="note">O5 : =MIN(I7:I41)</p>
-<p class="say">In O5: equals MIN, open bracket, I7 colon I41, close bracket. The worst month on the bank&#x27;s measure: minus twelve point one.</p>
-<p class="note">O6 : =MIN(J7:J41) — O7 : =MIN(K9:K41) — O8 : =MIN(L18:L41)</p>
-<p class="say">In O6, the same on column J. In O7, on column K. In O8, on column L.</p>
-<p class="say">Worst cases on the adjusted measure: minus six point eight over one month. Minus seven point six over three months. Minus four point eight over twelve.</p>
+<p class="note">Aucune formule après la colonne L. Pour lire le minimum : sélectionne la colonne, la barre d&#x27;état en bas d&#x27;Excel affiche « Min ». (Réglage à faire AVANT l&#x27;enregistrement : clic droit sur la barre d&#x27;état &gt; coche « Minimum ».)</p>
+<p class="note">Sélectionne J7 à J41 (clic sur J7, Maj+clic sur J41). Lis le Min en bas : −6,8 %.</p>
+<p class="say">Now the worst case on each period. I select column J, and Excel shows the minimum at the bottom of the screen: minus six point eight percent, in April 2024.</p>
+<p class="note">Sélectionne K9 à K41. Min : −7,6 %.</p>
+<p class="say">Column K, three months: minus seven point six.</p>
+<p class="note">Sélectionne L18 à L41. Min : −4,8 %.</p>
+<p class="say">And column L, twelve months: minus four point eight.</p>
 <h2 class="lh" data-time="6:30" id="sec6"><span class="tm">6:30</span>D2 : les seuils</h2>
-<p class="note">Reclique sur I20.</p>
+<p class="note">Reclique sur I20. Les doubles se font de tête.</p>
 <p class="say">First, the obvious fix. Keep the bank&#x27;s measure, and widen one month to twelve percent. I go back to I20: minus twelve point oh six. Still a breach. Widening doesn&#x27;t fix a definition problem.</p>
-<p class="note">O9 : =2*O6 — O10 : =2*O7 — O11 : =2*O8</p>
-<p class="say">In O9, I type: equals two times O6. Then two times O7 in O10, and two times O8 in O11.</p>
-<p class="note">Sélectionne O5 à O11 &gt; Accueil &gt; % &gt; une fois « Ajouter une décimale ».</p>
-<p class="say">I put these in percent as well.</p>
 <p class="say">I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p class="say">What decides it is the margin. On one month, the worst is minus six point eight. At ten percent, I&#x27;d have barely three points of headroom. Twice the worst is thirteen point six. On three and twelve months, twice the worst is still well inside the bank&#x27;s twenty and thirty.</p>
+<p class="say">What decides it is the margin. On one month, the worst is minus six point eight. At ten percent, I&#x27;d have barely three points of headroom. Twice the worst is about fourteen. On three months, twice seven point six is about fifteen: the bank&#x27;s twenty covers it. On twelve months, twice four point eight is under ten: the bank&#x27;s thirty is more than enough.</p>
 <p class="say">So I&#x27;m going with a rule. At least twice the worst decline, rounded up to five percent, and never below the bank&#x27;s number. That gives fifteen on one month, and the bank&#x27;s twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
 <p class="say">A less experienced lawyer would ask for wider levels everywhere, without a reason. And that would make the bank refuse the whole package.</p>
 <h2 class="lh" data-time="8:00" id="sec7"><span class="tm">8:00</span>D3 : le plancher</h2>
-<p class="note">O12 : =MIN(G6:G41)</p>
+<p class="note">Clique sur G41 (141,82) et laisse-le sélectionné pendant tout le calcul dit à voix haute.</p>
 <p class="say">The bank loses something with the flow adjustment. It no longer sees a fund that shrinks. That&#x27;s a real credit concern, so I&#x27;ll give it an absolute floor.</p>
-<p class="say">In O12: equals MIN of G6 to G41. The lowest total NAV in three years: one hundred and twenty-three point seven million.</p>
-<p class="note">O13 : =G41*0,85*0,995 (virgule en Excel français)</p>
 <p class="say">I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
-<p class="say">What decides it is the gate. In O13, I type: equals G41, times zero point eight five, times zero point nine nine five. That&#x27;s today&#x27;s NAV, after one month at the full fifteen percent gate, with a small loss. One hundred and nineteen point nine.</p>
-<p class="say">So a floor at one hundred and twenty would fire after one month of perfectly lawful redemptions.</p>
-<p class="note">O14 : =G41*0,85*0,85</p>
-<p class="say">In O14: G41 times zero point eight five, times zero point eight five. Two full gated months: one hundred and two point five. Still above one hundred.</p>
+<p class="say">What decides it is the gate. Today&#x27;s NAV, in G41: one hundred and forty-one point eight million. One month at the full fifteen percent gate takes off about twenty-one million. That leaves one hundred and twenty point five. Add a small loss of half a percent, and the fund is just under one hundred and twenty.</p>
+<p class="note">Pause. C&#x27;est ici que la contrainte mord.</p>
+<p class="say">So a floor at one hundred and twenty would fire after one single month of perfectly lawful redemptions.</p>
+<p class="say">If the gate runs a second month, fifteen percent off one hundred and twenty is about one hundred and two. Still above one hundred.</p>
 <p class="say">And seventy-five would take about four gated months. The bank would see no protection at all.</p>
-<p class="say">So I&#x27;m going with one hundred million. It survives two full gated months, and it&#x27;s nineteen percent below the lowest NAV in three years.</p>
-<p class="say">A less experienced lawyer would pick a round number close to the historical low. And that would fail the first time the gate is used.</p>
+<p class="say">So I&#x27;m going with one hundred million. It survives two full gated months.</p>
+<p class="say">A less experienced lawyer would pick a round number close to today&#x27;s level. And that would fail the first time the gate is used.</p>
 <p class="note">Menu Fichier &gt; Enregistrer sous… &gt; nom « NAV trigger analysis » &gt; Enregistrer. Tu ne reviens plus dans Excel.</p>
 <p class="say">I save this. File, Save As, &quot;NAV trigger analysis&quot;. Done with Excel.</p>
 <h2 class="lh" data-time="9:00" id="sec8"><span class="tm">9:00</span>Word : lire le draft</h2>
@@ -432,7 +426,7 @@
 </blockquote>
 <p><strong>Intention :</strong> judgment call 1, les quatre formules complètes.</p>
 <h2>5:30–6:30 — Trois et douze mois</h2>
-<p><strong>À l'écran :</strong> K9 <code>=C9/C6-1</code> et L18 <code>=C18/C6-1</code>, recopie ; puis les MIN en O5 à O8.</p>
+<p><strong>À l'écran :</strong> K9 <code>=C9/C6-1</code> et L18 <code>=C18/C6-1</code>, recopie ; puis sélection de J, K et L : le « Min » s'affiche dans la barre d'état (aucune formule).</p>
 <blockquote>
 <p>Because the adjusted measure is the per-share performance, for three and twelve months I can simply compare NAV per share over the period.</p>
 <p>Worst cases: minus six point eight over one month, minus seven point six over three months, minus four point eight over twelve.</p>
@@ -450,21 +444,21 @@
 </tbody>
 </table>
 <h2>6:30–8:00 — D2 : les seuils</h2>
-<p><strong>À l'écran :</strong> retour sur I20, puis O9 à O11.</p>
+<p><strong>À l'écran :</strong> retour sur I20 ; les doubles se disent de tête.</p>
 <blockquote>
 <p>First the obvious fix: keep the bank's measure and widen one month to twelve percent. February 2025 is minus twelve point oh six. Still a breach. Widening doesn't fix a definition problem.</p>
 <p>I have three options for the levels. Keep ten, twenty, thirty on the new measure. Ask for wider levels across the board. Or set a rule from the data.</p>
-<p>What decides it is the margin. On one month, the worst is minus six point eight. At ten percent I'd have barely three points of headroom. Twice the worst is thirteen point six. On three and twelve months, twice the worst is still well inside the bank's twenty and thirty.</p>
+<p>What decides it is the margin. On one month, the worst is minus six point eight. At ten percent I'd have barely three points of headroom. Twice the worst is about fourteen. On three months, twice seven point six is about fifteen: the bank's twenty covers it. On twelve months, twice four point eight is under ten: the bank's thirty is more than enough.</p>
 <p>So I'm going with a rule: at least twice the worst decline, rounded up to five percent, never below the bank's number. Fifteen on one month, the bank's twenty and thirty on the others. None of them would have been hit. I spend my negotiating capital on one number only.</p>
 <p>A less experienced lawyer would ask for wider levels everywhere without a reason, and that would make the bank refuse the whole package.</p>
 </blockquote>
 <h2>8:00–9:00 — D3 : le plancher</h2>
-<p><strong>À l'écran :</strong> O12 (123,72), O13 (119,94), O14 (102,46). Fichier &gt; Enregistrer sous.</p>
+<p><strong>À l'écran :</strong> G41 sélectionné (141,82) ; le calcul se dit à voix haute : ≈ 120,5 après un mois de gate, 119,9 avec une petite perte ; ≈ 102 après deux mois. Fichier &gt; Enregistrer sous.</p>
 <blockquote>
 <p>The bank loses something with the flow adjustment: it no longer sees a fund that shrinks. That's a real credit concern, so I'll give it an absolute floor.</p>
 <p>I have three options: one hundred and twenty million, one hundred, or seventy-five.</p>
 <p>What decides it is the gate. From today's one hundred and forty-one point eight, one month at the full fifteen percent gate with a small loss gives one hundred and nineteen point nine. A floor at one hundred and twenty would fire after one month of lawful redemptions. Seventy-five would take about four gated months: the bank would see no protection at all.</p>
-<p>So I'm going with one hundred million. Even after two full gated months the fund is still at one hundred and two. And it's nineteen percent below the lowest NAV in three years.</p>
+<p>So I'm going with one hundred million. Even after two full gated months the fund is still at one hundred and two. And it's still well below today's level.</p>
 <p>A less experienced lawyer would pick a round number close to the historical low, and that would fail the first time the gate is used.</p>
 </blockquote>
 <table class="clair">
@@ -782,11 +776,11 @@
 <li>Renomme-les dans Deliverables.zip en input 1 à input 4, dans l'ordre du tableau de la section 2.</li>
 </ul>
 <h2>5. Chiffrage</h2>
-<p>Version simplifiée : quatre colonnes de formules courtes et dix cellules de synthèse, sans fonction avancée. Seule fonction utilisée : MIN (identique en français et en anglais). Tous les résultats ont été recalculés deux fois, en Python et dans un tableur, et concordent au centième.</p>
+<p>Version simplifiée : quatre colonnes de formules courtes, sans aucune fonction. Les minimums se lisent dans la barre d'état d'Excel et les deux tests (les doubles, le plancher) se disent de tête. Tous les résultats ont été recalculés deux fois, en Python et dans un tableur, et concordent au centième.</p>
 <h3>5.1 L'idée qui rend le calcul simple</h3>
 <p>Ajuster l'actif des souscriptions et des rachats revient exactement à suivre la VL par part : la VL par part ne bouge pas quand un investisseur entre ou sort. Je le montre une fois sur le mois clé (février 2025 : −1,90 % dans les deux cas), puis j'utilise directement la VL par part pour les périodes de 3 et 12 mois. Plus besoin de chaîner des mois.</p>
 <h3>5.2 Disposition de la feuille</h3>
-<p>Données en lignes 6 (déc. 2023) à 41 (nov. 2026) : B date, C VL par part, D souscriptions, E rachats (négatifs), F flux nets, G actif net total (M USD), H parts. Tu crées les colonnes I à L et le bloc de synthèse en N:O.</p>
+<p>Données en lignes 6 (déc. 2023) à 41 (nov. 2026) : B date, C VL par part, D souscriptions, E rachats (négatifs), F flux nets, G actif net total (M USD), H parts. Tu crées les colonnes I à L, et rien d'autre.</p>
 <h3>5.3 Les quatre colonnes (formule de la première ligne, puis recopie)</h3>
 <table>
 <thead>
@@ -829,91 +823,13 @@
 </tr>
 </tbody>
 </table>
-<h3>5.4 Le bloc de synthèse (N = libellé, O = formule)</h3>
-<p>En français, remplace le point décimal par une virgule (<code>0,85</code>, <code>0,995</code>).</p>
-<table>
-<thead>
-<tr>
-<th>Cellule</th>
-<th>Libellé</th>
-<th>Formule</th>
-<th>Résultat</th>
-<th>À quoi il sert</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>O5</td>
-<td>Worst 1M total</td>
-<td><code>=MIN(I7:I41)</code></td>
-<td>−12,1 % (févr. 2025)</td>
-<td>Mesure de la banque</td>
-</tr>
-<tr>
-<td>O6</td>
-<td>Worst 1M adjusted</td>
-<td><code>=MIN(J7:J41)</code></td>
-<td>−6,8 % (avr. 2024)</td>
-<td>D1, D2</td>
-</tr>
-<tr>
-<td>O7</td>
-<td>Worst 3M per share</td>
-<td><code>=MIN(K9:K41)</code></td>
-<td>−7,6 % (sept. 2025)</td>
-<td>D2</td>
-</tr>
-<tr>
-<td>O8</td>
-<td>Worst 12M per share</td>
-<td><code>=MIN(L18:L41)</code></td>
-<td>−4,8 % (mai 2026)</td>
-<td>D2</td>
-</tr>
-<tr>
-<td>O9</td>
-<td>Twice worst 1M</td>
-<td><code>=2*O6</code></td>
-<td>−13,6 % → arrondi à 15 %</td>
-<td>D2 : seul seuil à relever</td>
-</tr>
-<tr>
-<td>O10</td>
-<td>Twice worst 3M</td>
-<td><code>=2*O7</code></td>
-<td>−15,2 % → les 20 % de la banque suffisent</td>
-<td>D2</td>
-</tr>
-<tr>
-<td>O11</td>
-<td>Twice worst 12M</td>
-<td><code>=2*O8</code></td>
-<td>−9,7 % → les 30 % de la banque suffisent</td>
-<td>D2</td>
-</tr>
-<tr>
-<td>O12</td>
-<td>Lowest total NAV</td>
-<td><code>=MIN(G6:G41)</code></td>
-<td>123,72 (mai 2026)</td>
-<td>D3</td>
-</tr>
-<tr>
-<td>O13</td>
-<td>One gate month</td>
-<td><code>=G41*0.85*0.995</code></td>
-<td>119,94 → 120 échoue</td>
-<td>D3</td>
-</tr>
-<tr>
-<td>O14</td>
-<td>Two gate months</td>
-<td><code>=G41*0.85*0.85</code></td>
-<td>102,46 → 100 tient</td>
-<td>D3</td>
-</tr>
-</tbody>
-</table>
+<h3>5.4 Après la colonne L : aucune formule</h3>
+<p>Excel s'arrête à la colonne L. Le reste se lit ou se dit de tête.</p>
+<ul>
+<li><strong>Les pires baisses</strong> se lisent dans la barre d'état. Tu sélectionnes la colonne et Excel affiche « Min » en bas de l'écran. Réglage à faire avant l'enregistrement : clic droit sur la barre d'état, puis coche « Minimum ». Les résultats : J7:J41 → −6,8 % (avr. 2024) ; K9:K41 → −7,6 % (sept. 2025) ; L18:L41 → −4,8 % (mai 2026).</li>
+<li><strong>Les doubles</strong> se disent de tête : 2 × 6,8 ≈ 14, donc 15 % ; 2 × 7,6 ≈ 15, donc les 20 % de la banque suffisent ; 2 × 4,8 &lt; 10, donc les 30 % suffisent.</li>
+<li><strong>Le test du plancher</strong> se dit en pointant G41 (141,82) : moins 15 % de gate, il reste environ 120,5 ; avec une petite perte de 0,5 %, on tombe à 119,94, sous 120. Un deuxième mois de gate depuis 120 donne environ 102 : 100 tient.</li>
+</ul>
 <h3>5.5 Mise en forme conditionnelle</h3>
 <p>Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… : <code>-10%</code> sur I7:I41. Seule I20 (février 2025) devient rouge. Même règle sur J7:J41 : rien ne s'allume.</p>
 <h3>5.6 Les chiffres à dire sans formule</h3>
@@ -1073,19 +989,19 @@
 <td>5:30–6:30</td>
 <td>3 et 12 mois</td>
 <td>Excel</td>
-<td>Colonnes K et L (VL par part), MIN en O5:O8</td>
+<td>Colonnes K et L (VL par part), « Min » lu dans la barre d'état</td>
 </tr>
 <tr>
 <td>6:30–8:00</td>
 <td>D2 : seuils</td>
 <td>Excel</td>
-<td>I20 = −12,06 % (12 % échoue), O9:O11 (2 × pire)</td>
+<td>I20 = −12,06 % (12 % échoue), doubles dits de tête</td>
 </tr>
 <tr>
 <td>8:00–9:00</td>
 <td>D3 : plancher</td>
 <td>Excel</td>
-<td>O13 = 119,94 (120 échoue), O14 = 102,46 (100 tient)</td>
+<td>G41 pointé, calcul dit : 119,9 (120 échoue), ≈ 102 (100 tient)</td>
 </tr>
 <tr>
 <td>9:00–12:00</td>
@@ -1173,11 +1089,11 @@
 <li>En K9 tape <code>=C9/C6-1</code>, Entrée ; clic sur K9, double-clic sur la poignée : la formule descend jusqu'à la ligne 41.</li>
 <li>En L18 tape <code>=C18/C6-1</code>, Entrée ; même recopie.</li>
 </ol>
-<p><strong>E. Le bloc de synthèse (6:00)</strong></p>
+<p><strong>E. Lire les minimums, sans formule (6:00)</strong></p>
 <ol start="12">
-<li>Tape les libellés en N5 à N14 et les formules en O5 à O14 (tableau 5.4). En français, <code>0,85</code> et <code>0,995</code>.</li>
-<li>Mets O5:O11 en % avec une décimale (comme à l'étape 6) et O12:O14 avec deux décimales.</li>
-<li>Narration dans l'ordre : O5 et O6 (D1) ; O9 à O11 (D2 : seul le 1 mois passe à 15 %) ; O12 à O14 (D3 : 120 échoue, 100 tient).</li>
+<li>Sélectionne J7:J41 (clic sur J7, Maj+clic sur J41) et lis le « Min » dans la barre d'état : −6,8 %. Fais de même pour K9:K41 (−7,6 %) et L18:L41 (−4,8 %).</li>
+<li>D2 : reclique sur I20 (−12,06 %, donc élargir à 12 % ne suffit pas), puis dis les doubles de tête.</li>
+<li>D3 : clique sur G41 (141,82) et dis le calcul du plancher à voix haute (120 échoue, 100 tient).</li>
 </ol>
 <p><strong>F. Enregistrer (8:45)</strong></p>
 <ol start="15">
@@ -1327,7 +1243,7 @@
 <h2>8. Test final, épilogue et champ « Expertise and judgment »</h2>
 <h3>8.1 Test final (39:00–41:00)</h3>
 <ul>
-<li>Excel : O6 à O8 restent loin de 15 / 20 / 30 (aucun déclenchement), O13 &lt; 120 et O14 &gt; 100 (le plancher à 100 tient deux mois de gate maximale).</li>
+<li>Excel : les minimums de J, K et L restent loin de 15 / 20 / 30 (aucun déclenchement) ; un mois de gate donne 119,9 &lt; 120 et deux mois ≈ 102 &gt; 100 (le plancher à 100 tient deux mois de gate maximale).</li>
 <li>Word : Option+F9 montre des champs REF partout où un chiffre négocié apparaît ; aucun chiffre tapé en double.</li>
 <li>Word : le volet de navigation montre 1.1 à 1.5, puis (a) à (d) en 1.4, sans saut.</li>
 <li>Word : 5.2 cite 1.3, 1.4(a), 1.4(b), 1.4(c), 1.4(d) et 1.5, en champs.</li>
@@ -1356,7 +1272,7 @@
 <ul>
 <li><input type="checkbox"> Les quatre inputs régénérés et contrôlés (section 4) ; métadonnées propres.</li>
 <li><input type="checkbox"> Le draft est un .docx avec titres en styles et numéros tapés.</li>
-<li><input type="checkbox"> Excel : taper une fois les 14 formules sur une copie (5 minutes).</li>
+<li><input type="checkbox"> Excel : taper une fois les 4 formules sur une copie, et activer « Minimum » dans la barre d'état.</li>
 <li><input type="checkbox"> Word : répéter une fois sur une copie la liste à plusieurs niveaux, le remplacement générique et un renvoi « contexte complet ».</li>
 <li><input type="checkbox"> Préférences Word : signets visibles, trame des champs « Toujours ».</li>
 <li><input type="checkbox"> Variante macOS de cette task : Dock à gauche, mode clair, horloge avec secondes (L2 garde une autre variante).</li>
@@ -1366,7 +1282,7 @@
 <h3>Pendant</h3>
 <ul>
 <li><input type="checkbox"> Les quatre formules pour chaque décision (D1 à D5).</li>
-<li><input type="checkbox"> Montrer le calcul qui fait échouer l'option avant de l'écarter (I20 rouge, I20 = −12,06 % sous 12 %, O13 = 119,94, 5.2 qui pointe faux).</li>
+<li><input type="checkbox"> Montrer le calcul qui fait échouer l'option avant de l'écarter (I20 rouge, I20 = −12,06 % sous 12 %, plancher dit = 119,94, 5.2 qui pointe faux).</li>
 <li><input type="checkbox"> Excel en un seul bloc, environ 7 minutes (2:00–9:00).</li>
 <li><input type="checkbox"> Ne jamais lire une colonne valeur par valeur.</li>
 <li><input type="checkbox"> Compter les raccourcis (5 prévus).</li>
@@ -1403,7 +1319,7 @@
 </tr>
 <tr>
 <td>Excel trop long, devient la main app</td>
-<td>14 formules courtes, recopie par double-clic, chronomètre à 9:00</td>
+<td>4 formules courtes, recopie par double-clic, Min dans la barre d'état, chronomètre à 9:00</td>
 </tr>
 <tr>
 <td>Trop simple (formatage Word)</td>
