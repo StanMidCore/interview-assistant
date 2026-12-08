@@ -154,7 +154,7 @@
 <p class="note">Pause : 1 seconde. Passe à Excel.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="2:00" id="sec1"><span class="tm">2:00</span><span class="ttl">Excel : ouvrir le fichier</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir… &gt; choisis le fichier de VL &gt; Ouvrir.</p>
+<p class="note">Excel est ouvert, sans classeur. File &gt; Open… &gt; choisis le fichier de VL &gt; Open.</p>
 <p class="say">I&#x27;m switching to Excel. It&#x27;s empty. I go to the File menu, Open, and I pick the administrator&#x27;s NAV file.</p>
 <p class="say">Let me describe what&#x27;s on screen. 1 row per month. Row 6 is December 2023, row 41 is November 2026.</p>
 <p class="say">Column C is the NAV per share. Column D, subscriptions. Column E, redemptions, as negative numbers. Column F, net flows. Column G, total net assets, in millions of dollars. Column H, the number of shares.</p>
@@ -169,14 +169,14 @@
 <p class="say">3 months.</p>
 <p class="note">M18 : =G18/G6-1   —   N18 : =C18/C6-1   →  sélectionne M18:N18, double-clic sur le petit carré</p>
 <p class="say">12 months.</p>
-<p class="note">Sélectionne I7:N41 &gt; Accueil &gt; % &gt; une fois « Ajouter une décimale ».</p>
+<p class="note">Sélectionne I7:N41 &gt; onglet Home &gt; bouton % (Percent Style) &gt; une fois « Increase Decimal ».</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="3:30" id="sec3"><span class="tm">3:30</span><span class="ttl">Excel : le faux déclenchement</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">I7:I41 &gt; Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance &gt; Inférieur à… &gt; -10% &gt; OK. Résultat : I20 rouge.</p>
+<p class="note">I7:I41 &gt; Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Less Than… &gt; tape -10% &gt; OK. Résultat : I20 rouge.</p>
 <p class="say">The bank&#x27;s 10% on total NAV: 1 month lights up. February 2025, minus 12.1.</p>
-<p class="note">J7:J41 &gt; même règle, -10%. Résultat : rien.</p>
+<p class="note">J7:J41 &gt; même règle (Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Less Than…), -10%. Résultat : rien.</p>
 <p class="say">Per share: nothing. February is minus 1.9.</p>
-<p class="note">Clique sur E20 (−17,5).</p>
+<p class="note">Clique sur E20 (−17.5).</p>
 <p class="say">What happened is a 17.5 million dollar redemption.</p>
 <p class="note">Ici la contrainte mord. Silence : 1 seconde.</p>
 </div></section>
@@ -190,10 +190,10 @@
 <p class="say">A less experienced lawyer would sign the bank&#x27;s definition, because the percentages match the guide. And that would hand the bank a termination right that the fund&#x27;s own investors can trigger.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="5:30" id="sec5"><span class="tm">5:30</span><span class="ttl">Excel : les pires baisses</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Lis le « Min » dans la barre d&#x27;état (réglage AVANT l&#x27;enregistrement : clic droit sur la barre d&#x27;état &gt; coche « Minimum »).</p>
-<p class="note">J7:J41 → −6,8 %   |   L9:L41 → −7,6 %   |   N18:N41 → −4,8 %</p>
+<p class="note">Lis « Min » dans la barre d&#x27;état en bas à droite (réglage AVANT l&#x27;enregistrement : clic droit sur la barre d&#x27;état &gt; coche « Minimum »).</p>
+<p class="note">J7:J41 → −6.8%   |   L9:L41 → −7.6%   |   N18:N41 → −4.8%</p>
 <p class="say">Worst per share: minus 6.8 on 1 month, minus 7.6 on 3, minus 4.8 on 12.</p>
-<p class="note">K9:K41 → −14,0 %   |   M18:M41 → −18,6 %</p>
+<p class="note">K9:K41 → −14.0%   |   M18:M41 → −18.6%</p>
 <p class="say">On total NAV, 3 and 12 months stay inside the bank&#x27;s 20 and 30. Only the 1-month trigger is the problem.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="6:30" id="sec6"><span class="tm">6:30</span><span class="ttl">D2 : les seuils</span><span class="chev">▸</span></h2><div class="body">
@@ -205,7 +205,7 @@
 <p class="say">A less experienced lawyer would ask for wider levels everywhere, without a reason. And that would make the bank refuse the whole package.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="8:00" id="sec7"><span class="tm">8:00</span><span class="ttl">D3 : le plancher</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Clique sur G41 (141,82) et laisse-le sélectionné pendant tout le calcul dit à voix haute.</p>
+<p class="note">Clique sur G41 (141.82) et laisse-le sélectionné pendant tout le calcul dit à voix haute.</p>
 <p class="say">The bank loses something with the flow adjustment. It no longer sees a fund that shrinks. That&#x27;s a real credit concern, so I&#x27;ll give it an absolute floor.</p>
 <p class="say">I have 3 options: 120 million, 100, or 75.</p>
 <p class="say">What decides it is the gate. Today&#x27;s NAV, in G41: 141.8 million. 1 month at the full 15% gate takes off about 21 million. That leaves 120.5. Add a small loss of 0.5%, and the fund is just under 120.</p>
@@ -215,78 +215,78 @@
 <p class="say">And 75 would take about 4 gated months. The bank would see no protection at all.</p>
 <p class="say">So I&#x27;m going with 100 million. It survives 2 full gated months.</p>
 <p class="say">A less experienced lawyer would pick a round number close to today&#x27;s level. And that would fail the first time the gate is used.</p>
-<p class="note">Menu Fichier &gt; Enregistrer sous… &gt; nom « NAV trigger analysis » &gt; Enregistrer. Tu ne reviens plus dans Excel.</p>
+<p class="note">File &gt; Save As… &gt; nom « NAV trigger analysis » &gt; Save. Tu ne reviens plus dans Excel.</p>
 <p class="say">I save this. File, Save As, &quot;NAV trigger analysis&quot;. Done with Excel.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="9:00" id="sec8"><span class="tm">9:00</span><span class="ttl">Word : lire le draft</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Word est ouvert, vide. Fichier &gt; Ouvrir… &gt; le draft de la banque. Puis Fichier &gt; Ouvrir… &gt; l&#x27;extrait d&#x27;OM. Menu Fenêtre &gt; Réorganiser tout.</p>
+<p class="note">Word est ouvert, vide. File &gt; Open… &gt; le draft de la banque. Puis File &gt; Open… &gt; l&#x27;extrait d&#x27;OM. Menu Window &gt; Arrange All.</p>
 <p class="say">Now Word. It&#x27;s empty. File, Open, the bank&#x27;s draft. File, Open again, the offering memorandum extract. Window menu, Arrange All: the draft on the left, the offering memorandum on the right.</p>
 <p class="note">Ne t&#x27;arrête pas sur le tableau du haut (ligne « Drafting Status ») : ne le lis pas, ne le surligne pas, ne le commente pas. Fais défiler directement jusqu&#x27;à « PART 1 ».</p>
-<p class="note">Dans le draft : onglet Affichage &gt; coche « Volet de navigation ». Onglet « Titres » du volet.</p>
+<p class="note">Dans le draft : onglet View &gt; coche « Navigation Pane ». Dans le volet, onglet « Headings ».</p>
 <p class="say">In the draft, View tab, I tick Navigation Pane. On the left I can see every heading.</p>
 <p class="say">Look at the numbers: 1.1, 1.2, 1.3, 1.4, and then 1.6. 1.5 is missing. The numbers are typed by hand.</p>
 <p class="note">Ne t&#x27;attarde pas sur 1.3 Cross Default (ni sur la parenthèse du Threshold Amount) : c&#x27;est pour la task suivante. Va directement à la fin de 1.4(a), phrase « For the avoidance of doubt… ». Montre « this Section 1.4(a) » avec la souris.</p>
 <p class="say">And look at the end of 1.4(a): &quot;this Section 1.4(a)&quot;. Even the references are typed by hand. If I insert anything, typed references go wrong.</p>
-<p class="note">Clique sur le titre « 1.4 Additional Termination Events ». Montre la zone Styles de l&#x27;onglet Accueil.</p>
+<p class="note">Clique sur le titre « 1.4 Additional Termination Events ». Montre la galerie Styles de l&#x27;onglet Home.</p>
 <p class="say">I click on the heading 1.4. In the Styles gallery, it&#x27;s Heading 2. And sub-clause (a) is Heading 3. So the headings have styles, but the numbers are typed.</p>
 <p class="say">So before I touch the substance, I rebuild the structure.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="12:00" id="sec9"><span class="tm">12:00</span><span class="ttl">Word : la liste à plusieurs niveaux</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Clique dans le titre « PART 1. TERMINATION PROVISIONS ».</p>
 <p class="say">I click in the first heading, Part 1.</p>
-<p class="note">Word en plein écran. Onglet Accueil, ligne d&#x27;icônes de paragraphe en haut au milieu : 3e icône après Puces et Numérotation (3 lignes en escalier 1. / a. / i.). Clique sur sa petite flèche &gt; Définir une nouvelle liste à plusieurs niveaux… Si l&#x27;icône n&#x27;apparaît pas, élargis la fenêtre. Si la boîte est réduite, clique sur la flèche en bas à gauche.</p>
+<p class="note">Word en plein écran. Onglet Home, ligne d&#x27;icônes de paragraphe en haut au milieu : 3e icône après Bullets et Numbering (3 lignes en escalier 1. / a. / i.), « Multilevel List ». Clique sur sa petite flèche &gt; Define New Multilevel List… Si l&#x27;icône n&#x27;apparaît pas, élargis la fenêtre. Si la boîte est réduite, clique sur la flèche en bas à gauche pour tout afficher.</p>
 <p class="say">Home tab, Multilevel List, Define New Multilevel List. I&#x27;m linking each level of numbering to a heading style.</p>
-<p class="note">Niveau 1 : Style de numérotation 1, 2, 3. Mise en forme : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Associer au style : Titre 1. Suivi du numéro par : Espace.</p>
+<p class="note">Level 1 (« Click level to modify »). Number style for this level : 1, 2, 3. Enter formatting for number : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Link level to style : Heading 1. Follow number with : Space.</p>
 <p class="say">Level 1. Number style 1, 2, 3. In the format box, I type &quot;PART&quot;, a space, the number, and a full stop. I link this level to Heading 1. Followed by a space.</p>
-<p class="note">Niveau 2 : efface la mise en forme. « Inclure le numéro du niveau » : Niveau 1. Tape un point. Style de numérotation 1, 2, 3. Associer : Titre 2. Recommencer après : Niveau 1. Suivi par : Espace.</p>
+<p class="note">Level 2 : efface « Enter formatting for number ». Include level number from : Level 1. Tape un point. Number style for this level : 1, 2, 3. Link level to style : Heading 2. Restart list after : Level 1. Follow number with : Space.</p>
 <p class="say">Level 2. I clear the format box, I include the level-1 number, I type a full stop, and then the level-2 number. That gives 1.1. Linked to Heading 2. Restart after level 1.</p>
-<p class="note">Niveau 3 : Style a, b, c. Mise en forme : parenthèse ouvrante, lettre grise, parenthèse fermante. Associer : Titre 3. Recommencer après : Niveau 2. Suivi par : Espace.</p>
+<p class="note">Level 3 : Number style a, b, c. Enter formatting for number : parenthèse ouvrante, lettre grise, parenthèse fermante. Link level to style : Heading 3. Restart list after : Level 2. Follow number with : Space.</p>
 <p class="say">Level 3. Letters: a, b, c, in brackets. Linked to Heading 3. Restart after level 2.</p>
 <p class="note">Clique OK.</p>
 <p class="say">OK. Every heading now has an automatic number. You can see each one twice for now: the automatic number, and the typed one. I&#x27;ll remove the typed ones.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="13:30" id="sec10"><span class="tm">13:30</span><span class="ttl">Word : retirer les numéros tapés</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Menu Édition &gt; Rechercher &gt; Rechercher et remplacer avancé… &gt; onglet Remplacer. Flèche en bas pour les options. Coche « Utiliser les caractères génériques ».</p>
+<p class="note">Menu Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Flèche en bas à gauche pour les options. Coche « Use wildcards ».</p>
 <p class="say">I&#x27;ll remove the typed numbers with a wildcard search, limited to each heading style, so I don&#x27;t touch the body text. Edit menu, Find, Advanced Find and Replace. Replace tab. I tick &quot;Use wildcards&quot;.</p>
-<p class="note">Rechercher : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Format &gt; Style… &gt; Titre 2 &gt; OK. Remplacer par : vide. Remplacer tout. Word annonce 6.</p>
+<p class="note">Find what : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Bouton Format &gt; Style… &gt; Heading 2 &gt; OK. Replace with : vide. Replace All. Word annonce 6.</p>
 <p class="say">For Heading 2: find 1 or 2 digits, a dot, 1 or 2 digits, and a space. Format, Style, Heading 2. Replace with nothing. Replace All. 6 replacements.</p>
-<p class="note">Bouton « Sans attributs ». Rechercher : PART [0-9]. (espace final). Format &gt; Style &gt; Titre 1. Remplacer tout : 2.</p>
+<p class="note">Bouton « No Formatting ». Find what : PART [0-9]. (espace final). Format &gt; Style… &gt; Heading 1. Replace All : 2.</p>
 <p class="say">For Heading 1: &quot;PART&quot;, a digit, a dot, a space. Style Heading 1. Replace All. 2.</p>
-<p class="note">« Sans attributs ». Rechercher : \([a-z]\) (espace final). Format &gt; Style &gt; Titre 3. Remplacer tout : 3. Ferme la boîte.</p>
+<p class="note">« No Formatting ». Find what : \([a-z]\) (espace final). Format &gt; Style… &gt; Heading 3. Replace All : 3. Ferme la boîte.</p>
 <p class="say">For Heading 3: a letter in brackets. Style Heading 3. Replace All. 3. I close the box.</p>
 <p class="note">SI ÇA RATE : efface les numéros à la main, titre par titre, et dis « I&#x27;ll do this by hand, it&#x27;s safer ».</p>
-<p class="note">Clic droit sur « PART 2. » &gt; Définir la valeur de numérotation… &gt; Définir la valeur à : 5 &gt; OK.</p>
+<p class="note">Clic droit sur « PART 2. » &gt; Set Numbering Value… &gt; Set value to : 5 &gt; OK.</p>
 <p class="say">One thing: Word has called the last part &quot;Part 2&quot;, because there are no Parts 2 to 4 in this draft. I right-click on the number, Set Numbering Value, and I set it to 5. Now it&#x27;s Part 5, with 5.1.</p>
-<p class="note">Montre le volet de navigation.</p>
+<p class="note">Montre le Navigation Pane.</p>
 <p class="say">In the navigation pane: 1.1 to 1.5. Set-Off is now 1.5, not 1.6.</p>
-<p class="note">Pointe « 1.5 Set-Off » dans le volet de navigation.</p>
+<p class="note">Pointe « 1.5 Set-Off » dans le Navigation Pane.</p>
 <p class="say">So any typed reference to 1.6 would now point to nothing. That&#x27;s why every reference I add from now on is a real cross-reference.</p>
-<p class="note">Clique dans le titre « PART 1. ». Onglet Révision &gt; Nouveau commentaire. Tape le commentaire.</p>
+<p class="note">Clique dans le titre « PART 1. ». Onglet Review &gt; New Comment. Tape le commentaire.</p>
 <p class="say">I&#x27;m doing this before I switch on track changes, so the bank sees my substantive changes, not 40 lines of formatting. Review tab, New Comment. I type: &quot;Numbering rebuilt on heading styles; no change of substance.&quot;</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="17:00" id="sec11"><span class="tm">17:00</span><span class="ttl">Word : suivi des modifications et tableau</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Onglet Révision &gt; Suivi des modifications : le bouton reste enfoncé.</p>
+<p class="note">Onglet Review &gt; Track Changes : le bouton reste enfoncé (ou sur « On »).</p>
 <p class="say">Now, Review tab, Track Changes on. Everything from here is visible to the bank.</p>
-<p class="note">Curseur à la fin de la phrase d&#x27;introduction de 1.4 (« …sole Affected Party: »). Entrée.</p>
+<p class="note">Curseur à la fin de la phrase d&#x27;introduction de 1.4 (« …sole Affected Party: »). Return.</p>
 <p class="say">I go to clause 1.4, at the end of the opening sentence, and I press enter.</p>
-<p class="note">Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter | Value | Bookmark ; One-Month Decline Percentage | 15% | NAV_1M ; Three-Month Decline Percentage | 20% | NAV_3M ; Twelve-Month Decline Percentage | 30% | NAV_12M ; NAV Floor | USD 100,000,000 | NAV_Floor ; Suspension Grace Period | thirty (30) calendar days | Susp_Grace ; Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
+<p class="note">Insert &gt; Table &gt; grille 3 colonnes × 7 lignes. Remplis : Parameter | Value | Bookmark ; One-Month Decline Percentage | 15% | NAV_1M ; Three-Month Decline Percentage | 20% | NAV_3M ; Twelve-Month Decline Percentage | 30% | NAV_12M ; NAV Floor | USD 100,000,000 | NAV_Floor ; Suspension Grace Period | thirty (30) calendar days | Susp_Grace ; Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
 <p class="say">Insert tab, Table, 3 columns, 7 rows. At the top of 1.4, I put a small table with every negotiated value.</p>
 <p class="say">Headers: Parameter, Value, Bookmark. 1-Month Decline Percentage, 15%. 3-Month, 20%. 12-Month, 30%. NAV Floor, USD 100 million. Suspension Grace Period, 30 calendar days. Key Person Replacement Period, 90 calendar days.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="18:30" id="sec12"><span class="tm">18:30</span><span class="ttl">Word : les signets</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Double-clic sur « 15 » puis Maj+flèche droite pour prendre le %. Pas la fin de cellule.</p>
+<p class="note">Double-clic sur « 15 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule.</p>
 <p class="say">Each value becomes a bookmark. I select &quot;15%&quot;, only the text.</p>
-<p class="note">Insertion &gt; Signet… &gt; Nom du signet : NAV_1M &gt; Ajouter. Des crochets gris apparaissent.</p>
+<p class="note">Insert &gt; Bookmark… &gt; Bookmark name : NAV_1M &gt; Add. Des crochets gris apparaissent (sinon : Word &gt; Preferences &gt; View &gt; coche « Bookmarks »).</p>
 <p class="say">Insert, Bookmark. I name it NAV underscore 1 M, and Add. You can see grey brackets around the value.</p>
 <p class="note">Même geste : 20% → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
 <p class="say">Same thing for the others. 20%, NAV 3M. 30%, NAV 12M. The floor, NAV Floor. 30 days, Susp Grace. 90 days, KP Period.</p>
-<p class="note">Rouvre Insertion &gt; Signet pour montrer les 6 noms, puis Annuler.</p>
+<p class="note">Rouvre Insert &gt; Bookmark… pour montrer les 6 noms, puis Cancel.</p>
 <p class="say">Here are the 6 bookmarks. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves 1 number in the next round, I change it once.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="20:00" id="sec13"><span class="tm">20:00</span><span class="ttl">Word : 1.4(a) avec des champs REF</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Dans le premier tiret de (a), sélectionne « 10.0% » et supprime-le.</p>
 <p class="say">Now I rewrite the trigger itself. In sub-clause (a), I select the bank&#x27;s 10% and delete it.</p>
-<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Signet. Insérer un renvoi à : Texte du signet. Choisis NAV_1M. Insérer. Fermer.</p>
+<p class="note">Insert &gt; Cross-reference… &gt; Reference type : Bookmark. Insert reference to : Bookmark text. For which bookmark : NAV_1M. Insert. Close.</p>
 <p class="say">Insert, Cross-reference. Reference type: Bookmark. Insert reference to: Bookmark text. I pick NAV 1M, Insert. 15% appears, on a grey background. That&#x27;s a REF field: it shows whatever is in the bookmark.</p>
 <p class="note">Même geste : 20.0% → NAV_3M ; 30.0% → NAV_12M. Supprime aussi « (hardcoded threshold) » s&#x27;il est là.</p>
 <p class="say">Same for 20, NAV 3M. And 30, NAV 12M.</p>
@@ -297,21 +297,21 @@
 <p class="say">And I replace the bank&#x27;s definition with mine. I&#x27;m typing:</p>
 <p class="type">&quot;Flow-Adjusted NAV Decline&quot; means, for any period, the decline in the Net Asset Value of Party B over that period after adding back all redemptions and deducting all subscriptions with a dealing date within that period, calculated for each calendar month and compounded, on the basis of the statements delivered under Section</p>
 <p class="say">Add back redemptions, take out subscriptions, by dealing date. Dealing date matters: a redemption dealt in January and paid in February has to stay in January.</p>
-<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre. Insérer un renvoi à : Numéro de titre (contexte complet). Choisis « NAV Reporting and Delivery ». Insérer. Fermer. Tape un point.</p>
+<p class="note">Insert &gt; Cross-reference… &gt; Reference type : Heading. Insert reference to : Heading number (full context). For which heading : « NAV Reporting and Delivery ». Insert. Close. Tape un point.</p>
 <p class="say">And the reference to the reporting clause is a real cross-reference. Insert, Cross-reference, Heading, heading number, full context. NAV Reporting and Delivery. 5.1 appears in grey.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="23:00" id="sec14"><span class="tm">23:00</span><span class="ttl">Word : le nouveau (b) NAV Floor Event</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Curseur à la fin du dernier paragraphe de (a). Entrée. Accueil &gt; galerie Styles &gt; Titre 3. Tape le titre.</p>
+<p class="note">Curseur à la fin du dernier paragraphe de (a). Return. Home &gt; galerie Styles &gt; Heading 3. Tape le titre.</p>
 <p class="say">Then a new sub-clause for the floor. At the end of (a), enter, and I apply Heading 3. Word letters it (b) on its own. I type &quot;NAV Floor Event&quot;.</p>
-<p class="note">Montre le volet de navigation.</p>
+<p class="note">Montre le Navigation Pane.</p>
 <p class="say">Look at the navigation pane. The old suspension clause is now (c), key person is now (d). A typed reference to (b) or (c) would now be off by 1 letter.</p>
-<p class="note">Entrée. Accueil &gt; Styles &gt; Normal. Tape le texte, puis Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; NAV_Floor &gt; Insérer. Tape un point.</p>
+<p class="note">Return. Home &gt; Styles &gt; Normal. Tape le texte, puis Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; NAV_Floor &gt; Insert. Tape un point.</p>
 <p class="say">Enter, Normal style, and I type:</p>
 <p class="type">It shall constitute an Additional Termination Event if the Net Asset Value of Party B as of any Valuation Date is less than</p>
 <p class="say">And a cross-reference to the NAV Floor bookmark. 100 million.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="25:00" id="sec15"><span class="tm">25:00</span><span class="ttl">D4 : la suspension</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Clique dans la fenêtre de l&#x27;OM. Sélectionne 8.1 &gt; Accueil &gt; Surlignage jaune. Pareil pour 9.1 puis 9.2.</p>
+<p class="note">Clique dans la fenêtre de l&#x27;OM. Sélectionne 8.1 &gt; Home &gt; Text Highlight Color (surligneur) jaune. Pareil pour 9.1 puis 9.2.</p>
 <p class="say">Suspension. First the offering memorandum. I highlight section 8.1: the board can suspend NAV and redemptions. 9.1: the 15% gate. 9.2: side pockets.</p>
 <p class="note">Retour au draft, (c). Montre la phrase de la banque avec la souris.</p>
 <p class="say">The bank&#x27;s clause: an immediate termination event for any suspension, gate or side pocket, for any reason. So exactly the tools the offering memorandum gives the board.</p>
@@ -324,7 +324,7 @@
 <p class="type">(i) No Additional Termination Event shall occur by reason only of the application of a redemption gate or the designation of a side pocket in accordance with the Offering Memorandum of Party B.</p>
 <p class="say">A gate or a side pocket is never a termination event. Paragraph (ii):</p>
 <p class="type">(ii) It shall constitute an Additional Termination Event if Party B suspends the determination of its Net Asset Value or the payment of redemption proceeds and such suspension continues for more than</p>
-<p class="note">Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; Susp_Grace &gt; Insérer. Tape un point.</p>
+<p class="note">Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; Susp_Grace &gt; Insert. Tape un point.</p>
 <p class="say">And a cross-reference to the grace period bookmark: 30 days. The offering memorandum doesn&#x27;t give a number. 30 days covers a market closure, and stays within 1 dealing cycle. Paragraph (iii):</p>
 <p class="type">(iii) Party B shall notify Party A of any such suspension within two (2) Business Days of its declaration.</p>
 <p class="say">A less experienced lawyer would delete the clause, and the bank would refuse. Or accept it, and the fund would lose its hedges in the middle of a crisis.</p>
@@ -340,7 +340,7 @@
 <p class="note">Sélectionne « acceptable to Party A in its sole discretion », supprime, tape à la place :</p>
 <p class="say">I take out the bank&#x27;s sole discretion, and I type instead:</p>
 <p class="type">approved by the board of directors of Party B and notified to investors in accordance with the Offering Memorandum</p>
-<p class="note">Sélectionne « thirty (30) calendar days », supprime. Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet &gt; KP_Period &gt; Insérer.</p>
+<p class="note">Sélectionne « thirty (30) calendar days », supprime. Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; KP_Period &gt; Insert.</p>
 <p class="say">I delete &quot;30 calendar days&quot; and I insert a cross-reference to the KP Period bookmark. 90 days.</p>
 <p class="note">Clique à la fin du paragraphe et tape :</p>
 <p class="say">And the bank gets notice:</p>
@@ -351,11 +351,11 @@
 <p class="note">Va à la fin du texte de (b) NAV Floor Event, juste avant le point final. Supprime le point.</p>
 <p class="say">The draft has no cross-reference clause, so I put the references where they&#x27;re needed. The floor is tested on the monthly statement. I type:</p>
 <p class="type">, as shown in the most recent statement delivered under Section</p>
-<p class="note">Insertion &gt; Renvoi… &gt; Catégorie : Titre &gt; Numéro de titre (contexte complet) &gt; « NAV Reporting and Delivery » &gt; Insérer &gt; Fermer. Tape un point.</p>
+<p class="note">Insert &gt; Cross-reference… &gt; Reference type : Heading &gt; Heading number (full context) &gt; « NAV Reporting and Delivery » &gt; Insert &gt; Close. Tape un point.</p>
 <p class="say">Insert, Cross-reference, Heading, heading number in full context. NAV Reporting and Delivery. 5.1, in grey.</p>
 <p class="note">Va à la fin de (c)(ii), après le renvoi Susp_Grace et avant le point. Supprime le point. Tape :</p>
 <p class="type">, and no NAV Trigger Event under Section</p>
-<p class="note">Insertion &gt; Renvoi… &gt; Titre &gt; Numéro de titre (contexte complet) &gt; « Net Asset Value (NAV) Trigger Event » &gt; Insérer &gt; Fermer. Tape la suite :</p>
+<p class="note">Insert &gt; Cross-reference… &gt; Heading &gt; Heading number (full context) &gt; « Net Asset Value (NAV) Trigger Event » &gt; Insert &gt; Close. Tape la suite :</p>
 <p class="type">shall be determined by reference to a Net Asset Value calculated during such suspension.</p>
 <p class="say">During a suspension, the NAV is not reliable. So I say it can&#x27;t be used to trigger 1.4 (a). And 1.4 (a) is a live reference too.</p>
 <p class="note">Cmd+A, puis F9 (ou fn+F9). Clique ailleurs.</p>
@@ -364,16 +364,16 @@
 <p class="say">Field codes on. Every negotiated number and every reference is now a field. Field codes off.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="39:00" id="sec18"><span class="tm">39:00</span><span class="ttl">Test final</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Dans le tableau : clique juste après « USD 1 », supprime le 0 suivant (Suppr ou fn+Retour arrière), tape 2. Ne retape pas toute la valeur : ça effacerait le signet.</p>
+<p class="note">Dans le tableau : clique juste après « USD 1 », supprime le 0 suivant (fn+Delete), tape 2. Ne retape pas toute la valeur : ça effacerait le signet.</p>
 <p class="say">Final check. If the bank moves the floor, does the clause follow? In the table, I change 100 to 120.</p>
 <p class="note">Cmd+A, F9. Va voir la clause (b).</p>
 <p class="say">Select all, update. Clause (b) now says 120 million. It follows.</p>
-<p class="note">Remets 0 à la place du 2. Cmd+A, F9.</p>
+<p class="note">Remets 0 à la place du 2. Cmd+A, F9 (update fields).</p>
 <p class="say">And back to 100. Update again.</p>
-<p class="note">Volet de navigation : fais-le défiler du haut en bas.</p>
+<p class="note">Navigation Pane : fais-le défiler du haut en bas.</p>
 <p class="say">The numbering runs from 1.1 to 1.5, (a) to (d), with no gap. And 5.1.</p>
 <p class="say">And in Excel, 0 breaches on the new set of thresholds.</p>
-<p class="note">Fichier &gt; Enregistrer sous… &gt; « Schedule – Fund mark-up » &gt; format .docx &gt; Enregistrer. Laisse le document ouvert, plein écran.</p>
+<p class="note">File &gt; Save As… &gt; « Schedule – Fund mark-up » &gt; File Format : Word Document (.docx) &gt; Save. Laisse le document ouvert, plein écran.</p>
 <p class="say">I save the mark-up. File, Save As, &quot;Schedule, Fund mark-up&quot;. That&#x27;s my deliverable.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="41:00" id="sec19"><span class="tm">41:00</span><span class="ttl">Épilogue</span><span class="chev">▸</span></h2><div class="body">
@@ -413,7 +413,7 @@
 </blockquote>
 <p><strong>Intention :</strong> le reviewer coche en deux minutes objectif, inputs, apps, phases, décisions, contraintes et critère d'acceptation.</p>
 <h2>2:00–4:30 — Six colonnes et le faux déclenchement</h2>
-<p><strong>À l'écran :</strong> Fichier &gt; Ouvrir, l'historique de VL. En-têtes I5 à N5 ; I7 <code>=G7/G6-1</code>, J7 <code>=C7/C6-1</code>, K9 <code>=G9/G6-1</code>, L9 <code>=C9/C6-1</code>, M18 <code>=G18/G6-1</code>, N18 <code>=C18/C6-1</code>, recopie par double-clic. Mise en forme conditionnelle sur I, puis sur J.</p>
+<p><strong>À l'écran :</strong> File &gt; Open, l'historique de VL. En-têtes I5 à N5 ; I7 <code>=G7/G6-1</code>, J7 <code>=C7/C6-1</code>, K9 <code>=G9/G6-1</code>, L9 <code>=C9/C6-1</code>, M18 <code>=G18/G6-1</code>, N18 <code>=C18/C6-1</code>, recopie par double-clic. Conditional Formatting sur I, puis sur J.</p>
 <blockquote>
 <p>The bank's draft says the trigger runs on aggregate NAV, without adjustment for subscriptions or redemptions. The fund's guide gives exactly the same percentages: 10, 20, 30. So on paper there's nothing to negotiate. I want to see what that definition does on this fund's own data.</p>
 <p>Six columns: 1, 3 and 12 months, each on total NAV and on NAV per share.</p>
@@ -459,7 +459,7 @@
 <p>A less experienced lawyer would ask for wider levels everywhere without a reason, and that would make the bank refuse the whole package.</p>
 </blockquote>
 <h2>8:00–9:00 — D3 : le plancher</h2>
-<p><strong>À l'écran :</strong> G41 sélectionné (141,82) ; le calcul se dit à voix haute : ≈ 120,5 après un mois de gate, 119,9 avec une petite perte ; ≈ 102 après deux mois. Fichier &gt; Enregistrer sous.</p>
+<p><strong>À l'écran :</strong> G41 sélectionné (141,82) ; le calcul se dit à voix haute : ≈ 120,5 après un mois de gate, 119,9 avec une petite perte ; ≈ 102 après deux mois. File &gt; Save As.</p>
 <blockquote>
 <p>The bank loses something with the flow adjustment: it no longer sees a fund that shrinks. That's a real credit concern, so I'll give it an absolute floor.</p>
 <p>I have 3 options: 120 million, 100, or 75.</p>
@@ -480,12 +480,12 @@
 </tbody>
 </table>
 <h2>9:00–12:00 — Lecture du draft</h2>
-<p><strong>À l'écran :</strong> Word, Fichier &gt; Ouvrir le draft et l'OM. Affichage &gt; Volet de navigation.</p>
+<p><strong>À l'écran :</strong> Word, File &gt; Open le draft et l'OM. View &gt; Navigation Pane.</p>
 <blockquote>
 <p>The bank's draft. In the navigation pane I can see the numbers are typed by hand: 1.4 jumps straight to 1.6. Even the reference inside 1.4(a), "this Section 1.4(a)", is typed. If I insert anything, typed references go wrong. So before I touch the substance, I rebuild the structure.</p>
 </blockquote>
 <h2>12:00–17:00 — Numérotation par styles</h2>
-<p><strong>À l'écran :</strong> Accueil &gt; Liste à plusieurs niveaux (3e icône de paragraphe, après Puces et Numérotation) &gt; Définir une nouvelle liste ; niveaux liés à Titre 1, 2, 3 ; remplacement générique des numéros tapés ; commentaire.</p>
+<p><strong>À l'écran :</strong> Home &gt; Multilevel List (3e icône de paragraphe, après Bullets et Numbering) &gt; Define New Multilevel List ; niveaux liés à Heading 1, 2, 3 ; remplacement générique des numéros tapés ; commentaire.</p>
 <blockquote>
 <p>I link each numbering level to a heading style: Part, clause, sub-clause. Then I remove the typed numbers with a wildcard search, limited to the heading style, so I don't touch the body text.</p>
 <p>Now Set-Off is 1.5, not 1.6. Any typed reference to 1.6 would now point to nothing. That's why every reference I add from now on is a real cross-reference.</p>
@@ -504,12 +504,12 @@
 </tbody>
 </table>
 <h2>17:00–20:00 — Tableau des paramètres et signets</h2>
-<p><strong>À l'écran :</strong> Révision &gt; Suivi des modifications. Tableau en tête de 1.4. Insertion &gt; Signet, six fois.</p>
+<p><strong>À l'écran :</strong> Review &gt; Track Changes. Tableau en tête de 1.4. Insert &gt; Bookmark, six fois.</p>
 <blockquote>
 <p>Track changes on. At the top of 1.4, I put a small table with every negotiated value: 15, 20, 30, the hundred million floor, and the 2 grace periods. Each value becomes a bookmark. The clauses will refer to the bookmarks, never to typed numbers. If the bank moves 1 number in the next round, I change it once.</p>
 </blockquote>
 <h2>20:00–25:00 — 1.4(a) et le nouveau (b)</h2>
-<p><strong>À l'écran :</strong> réécriture de (a), Insertion &gt; Champ &gt; Ref. Nouveau titre 3 « NAV Floor Event ».</p>
+<p><strong>À l'écran :</strong> réécriture de (a), Insert &gt; Field &gt; Ref. Nouveau titre 3 « NAV Floor Event ».</p>
 <blockquote>
 <p>I rewrite the trigger. The decline is now the flow-adjusted decline, and I define it: add back redemptions, take out subscriptions, by dealing date, month by month and compounded. Dealing date matters: a redemption dealt in January and paid in February must stay in January.</p>
 <p>In place of the numbers, REF fields to the bookmarks.</p>
@@ -563,7 +563,7 @@
 <p>The draft has no cross-reference clause, so I put the references where they're needed. The floor is tested on the monthly statement delivered under 5.1. And during a suspension, no NAV Trigger Event under 1.4(a) can be based on a NAV calculated while it lasts. Both are live references. Select all, update fields. Field codes on: every number is a field. Off again.</p>
 </blockquote>
 <h2>39:00–41:00 — Test final</h2>
-<p><strong>À l'écran :</strong> NAV_Floor à 120, F9, puis retour à 100. Volet de navigation. Enregistrer sous. Le livrable reste ouvert.</p>
+<p><strong>À l'écran :</strong> NAV_Floor à 120, F9, puis retour à 100. Navigation Pane. Save As. Le livrable reste ouvert.</p>
 <blockquote>
 <p>Final check. If I change the floor in the table, the clause follows. Back to 100. Numbering runs 1.1 to 1.5, (a) to (d), with no gap. In Excel, 0 breaches on the new set.</p>
 </blockquote>
@@ -738,11 +738,11 @@
 </ul>
 <h3>3.4 Word : les mécanismes utilisés</h3>
 <ul>
-<li><strong>Liste à plusieurs niveaux liée aux styles</strong> : chaque niveau est rattaché à un style de titre (Titre 1, 2, 3) ; un titre inséré ou supprimé renumérote tout.</li>
-<li><strong>Signets</strong> (Insertion &gt; Signet) : nom sans espace, 40 caractères maximum, commençant par une lettre.</li>
-<li><strong>Champs REF</strong> (Insertion &gt; Champ &gt; Liens et renvois &gt; Ref) : reprennent le texte d'un signet ; mise à jour par F9.</li>
-<li><strong>Renvois</strong> (Insertion &gt; Renvoi, type « Élément numéroté » ou « Titre », contenu « Numéro de paragraphe (contexte complet) ») : produisent « 1.4(c) » et suivent la renumérotation.</li>
-<li><strong>Suivi des modifications</strong> (Révision &gt; Suivi des modifications) : activé seulement après la reconstruction de la numérotation, pour que la banque voie les changements de fond et non 40 lignes de mise en forme.</li>
+<li><strong>Multilevel List liée aux styles</strong> : chaque niveau est rattaché à un style de titre (Heading 1, 2, 3) ; un titre inséré ou supprimé renumérote tout.</li>
+<li><strong>Signets</strong> (Insert &gt; Bookmark) : nom sans espace, 40 caractères maximum, commençant par une lettre.</li>
+<li><strong>Champs REF</strong> (Insert &gt; Field &gt; Liens et renvois &gt; Ref) : reprennent le texte d'un signet ; mise à jour par F9.</li>
+<li><strong>Renvois</strong> (Insert &gt; Cross-reference, Reference type « Numbered item » ou « Heading », Insert reference to « Paragraph number (full context) » / « Heading number (full context) ») : produisent « 1.4(c) » et suivent la renumérotation.</li>
+<li><strong>Track Changes</strong> (Review &gt; Track Changes) : activé seulement après la reconstruction de la numérotation, pour que la banque voie les changements de fond et non 40 lignes de mise en forme.</li>
 </ul>
 <h2>4. Fichiers d'entrée</h2>
 <p>Les quatre fichiers de la v3 sont presque prêts, mais trois contiennent encore une partie de la réponse ou des notes de génération. Je ne les modifie pas : voici les prompts exacts à coller dans l'outil de génération, un par fichier. Après chaque régénération, fais le contrôle indiqué sous le prompt.</p>
@@ -767,7 +767,7 @@
 4. Keep the clause numbering exactly as in the PDF, including the jump from 1.4 to 1.6, and keep clause 5.2 with its typed references &quot;Section 1.3, Section 1.4(a), Section 1.4(b), Section 1.4(c), and Section 1.6&quot;. No bookmarks, no fields, no tracked changes, no comments.
 5. Document properties: Author &quot;Banque Européenne – Legal&quot;, Title &quot;Schedule – Bank opening draft&quot;. File name &quot;Bank_Draft_ISDA_Schedule_Solis_Cayman_FIA.docx&quot;.
 </code></pre>
-<p>Contrôle : Navigation (Affichage &gt; Volet de navigation) montre les titres ; aucun numéro automatique ; Insertion &gt; Signet est vide ; Option+F9 n'affiche aucun champ.</p>
+<p>Contrôle : Navigation (View &gt; Navigation Pane) montre les titres ; aucun numéro automatique ; Insert &gt; Bookmark est vide ; Option+F9 n'affiche aucun champ.</p>
 <h3>Input 2 — Guide ISDA du fonds (.docx) : priorité 2</h3>
 <p>Problème : la phrase du cadre « …without referencing absolute NAV figures, NAV per share, or a NAV Floor » oriente vers la réponse.</p>
 <pre><code>Take the attached Word document and return it unchanged except for the boxed &quot;Scope &amp; Purpose of this Guide&quot; text, which must now read exactly: &quot;This internal reference document sets out the Fund's baseline negotiating parameters, clause by clause, for ISDA and CSA documentation entered into by Solis Multi-Strategy Cayman FIA (managed by Lutetia Capital Partners SAS).&quot; Do not add or remove anything else. Author &quot;Lutetia Capital Partners – Legal&quot;. File name &quot;Fund_ISDA_Users_Guide_Lutetia.docx&quot;.
@@ -779,7 +779,7 @@
 </code></pre>
 <h3>Pour tous les fichiers</h3>
 <ul>
-<li>Vérifie les métadonnées (Fichier &gt; Propriétés) : aucun « python-docx », « openpyxl », « generated_inputs ».</li>
+<li>Vérifie les métadonnées (File &gt; Propriétés) : aucun « python-docx », « openpyxl », « generated_inputs ».</li>
 <li>Renomme-les dans Deliverables.zip en input 1 à input 4, dans l'ordre du tableau de la section 2.</li>
 </ul>
 <h2>5. Chiffrage</h2>
@@ -858,8 +858,8 @@
 <li><strong>Les doubles</strong> se disent de tête : 2 × 6,8 ≈ 14, donc 15 % ; 2 × 7,6 ≈ 15, donc les 20 % de la banque suffisent ; 2 × 4,8 &lt; 10, donc les 30 % suffisent.</li>
 <li><strong>Le test du plancher</strong> se dit en pointant G41 (141,82) : moins 15 % de gate, il reste environ 120,5 ; avec une petite perte de 0,5 %, on tombe à 119,94, sous 120. Un deuxième mois de gate depuis 120 donne environ 102 : 100 tient.</li>
 </ul>
-<h3>5.5 Mise en forme conditionnelle</h3>
-<p>Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… : <code>-10%</code> sur I7:I41. Seule I20 (février 2025) devient rouge. Même règle sur J7:J41 : rien ne s'allume.</p>
+<h3>5.5 Conditional Formatting</h3>
+<p>Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Less Than… : <code>-10%</code> sur I7:I41. Seule I20 (février 2025) devient rouge. Même règle sur J7:J41 : rien ne s'allume.</p>
 <h3>5.6 Les chiffres à dire sans formule</h3>
 <ul>
 <li>Février 2025 (ligne 20) : actif 162,40 → 142,81 M USD, soit −12,1 % ; rachats 17,5 M USD (E20) ; VL par part 103,50 → 101,53, soit −1,9 % (J20).</li>
@@ -1035,19 +1035,19 @@
 <td>9:00–12:00</td>
 <td>Lecture du draft</td>
 <td>Word</td>
-<td>Volet de navigation : saut de 1.4 à 1.6, renvoi tapé « this Section 1.4(a) »</td>
+<td>Navigation Pane : saut de 1.4 à 1.6, renvoi tapé « this Section 1.4(a) »</td>
 </tr>
 <tr>
 <td>12:00–17:00</td>
 <td>Numérotation par styles</td>
 <td>Word</td>
-<td>Liste à plusieurs niveaux liée aux titres ; Set-Off devient 1.5 ; un renvoi tapé à 1.6 pointerait dans le vide</td>
+<td>Multilevel List liée aux titres ; Set-Off devient 1.5 ; un renvoi tapé à 1.6 pointerait dans le vide</td>
 </tr>
 <tr>
 <td>17:00–20:00</td>
 <td>Tableau et signets</td>
 <td>Word</td>
-<td>Suivi des modifications activé, 6 signets créés</td>
+<td>Track Changes activé, 6 signets créés</td>
 </tr>
 <tr>
 <td>20:00–25:00</td>
@@ -1090,31 +1090,31 @@
 <h3>7.1 Avant de commencer (une seule fois, hors enregistrement)</h3>
 <ul>
 <li><strong>Langue d'Excel.</strong> La seule fonction utilisée est MIN, identique en français et en anglais. En français, tape les décimales avec une virgule (<code>0,85</code>).</li>
-<li><strong>Word, affichage des signets et des champs</strong> : menu Word &gt; Préférences &gt; Affichage. Coche « Signets » (les signets apparaissent entre crochets gris) et règle « Trame de fond des champs » sur « Toujours » (les champs apparaissent en gris). Ces réglages restent enregistrés : fais-le avant l'enregistrement.</li>
-<li><strong>Répétition</strong> : fais tout le pas-à-pas une fois sur des copies des fichiers. Les gestes les plus risqués sont le 7.3-B (liste à plusieurs niveaux) et le 7.3-C (remplacement générique).</li>
+<li><strong>Word, affichage des signets et des champs</strong> : menu Word &gt; Preferences &gt; View. Coche « Bookmarks » (les signets apparaissent entre crochets gris) et règle « Trame de fond des champs » sur « Toujours » (les champs apparaissent en gris). Ces réglages restent enregistrés : fais-le avant l'enregistrement.</li>
+<li><strong>Répétition</strong> : fais tout le pas-à-pas une fois sur des copies des fichiers. Les gestes les plus risqués sont le 7.3-B (Multilevel List) et le 7.3-C (remplacement générique).</li>
 </ul>
 <h3>7.2 Excel, geste par geste (2:00–9:00)</h3>
 <p><strong>A. Ouvrir (2:00)</strong></p>
 <ol>
-<li>Excel est ouvert, sans classeur. Menu Fichier &gt; Ouvrir…, le fichier de VL, Ouvrir.</li>
+<li>Excel est ouvert, sans classeur. Menu File &gt; Open…, le fichier de VL, Open.</li>
 <li>Dis la structure : C = VL par part, E = rachats, G = actif total ; ligne 6 = décembre 2023, ligne 41 = novembre 2026.</li>
 </ol>
 <p><strong>B. Les six colonnes (2:30)</strong></p>
 <ol start="3">
-<li>En I5, tape les en-têtes avec Tab entre chaque : <code>1M Total</code>, <code>1M Per share</code>, <code>3M Total</code>, <code>3M Per share</code>, <code>12M Total</code>, <code>12M Per share</code>, Entrée.</li>
+<li>En I5, tape les en-têtes avec Tab entre chaque : <code>1M Total</code>, <code>1M Per share</code>, <code>3M Total</code>, <code>3M Per share</code>, <code>12M Total</code>, <code>12M Per share</code>, Return.</li>
 <li>I7 <code>=G7/G6-1</code>, J7 <code>=C7/C6-1</code>. Sélectionne I7:J7, double-clic sur le petit carré.</li>
 <li>K9 <code>=G9/G6-1</code>, L9 <code>=C9/C6-1</code>. Sélectionne K9:L9, double-clic.</li>
 <li>M18 <code>=G18/G6-1</code>, N18 <code>=C18/C6-1</code>. Sélectionne M18:N18, double-clic.</li>
-<li>Sélectionne I7:N41 &gt; Accueil &gt; « % » &gt; une fois « Ajouter une décimale ».</li>
+<li>Sélectionne I7:N41 &gt; Home &gt; « % » &gt; une fois « Increase Decimal ».</li>
 </ol>
 <p><strong>C. Le faux déclenchement (3:30)</strong></p>
 <ol start="8">
-<li>I7:I41 &gt; Accueil &gt; Mise en forme conditionnelle &gt; Règles de mise en surbrillance des cellules &gt; Inférieur à… &gt; <code>-10%</code> &gt; OK. Seule I20 devient rouge.</li>
+<li>I7:I41 &gt; Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Less Than… &gt; <code>-10%</code> &gt; OK. Seule I20 devient rouge.</li>
 <li>J7:J41, même règle : rien. Clique sur E20 (17,5 de rachats).</li>
 </ol>
 <p><strong>D. Les pires baisses, sans formule (5:30)</strong></p>
 <ol start="10">
-<li>Sélectionne J7:J41, lis le « Min » dans la barre d'état : −6,8 %. Puis L9:L41 (−7,6 %) et N18:N41 (−4,8 %). Puis K9:K41 (−14,0 %) et M18:M41 (−18,6 %).</li>
+<li>Sélectionne J7:J41, lis le « Min » dans la barre d'état : −6.8%. Puis L9:L41 (−7.6%) et N18:N41 (−4.8%). Puis K9:K41 (−14.0%) et M18:M41 (−18.6%).</li>
 </ol>
 <p><strong>E. Les décisions, de tête (6:30)</strong></p>
 <ol start="11">
@@ -1123,60 +1123,60 @@
 </ol>
 <p><strong>F. Enregistrer (8:45)</strong></p>
 <ol start="13">
-<li>Menu Fichier &gt; Enregistrer sous… &gt; « NAV trigger analysis » (.xlsx). C'est le final output 2. Tu ne reviens plus dans Excel.</li>
+<li>Menu File &gt; Save As… &gt; « NAV trigger analysis » (.xlsx). C'est le final output 2. Tu ne reviens plus dans Excel.</li>
 </ol>
 <h3>7.3 Word, geste par geste (9:00–41:00)</h3>
 <p><strong>A. Ouvrir et lire le draft (9:00)</strong></p>
 <ol>
-<li>Word est ouvert, sans document. Menu Fichier &gt; Ouvrir… &gt; le draft de la banque. Puis Fichier &gt; Ouvrir… &gt; l'extrait d'OM. Menu Fenêtre &gt; Réorganiser tout : les deux documents côte à côte, le draft à gauche.</li>
-<li>Dans le draft : onglet Affichage &gt; coche « Volet de navigation » (ou bouton Volet de navigation). Onglet « Titres » du volet : on lit 1.1, 1.2, 1.3, 1.4, puis 1.6. Le saut se voit.</li>
+<li>Word est ouvert, sans document. Menu File &gt; Open… &gt; le draft de la banque. Puis File &gt; Open… &gt; l'extrait d'OM. Menu Window &gt; Arrange All : les deux documents côte à côte, le draft à gauche.</li>
+<li>Dans le draft : onglet View &gt; coche « Navigation Pane » (ou bouton Navigation Pane). Onglet « Titres » du volet : on lit 1.1, 1.2, 1.3, 1.4, puis 1.6. Le saut se voit.</li>
 <li>Ne t'arrête pas sur le tableau du haut (ligne « Drafting Status ») ni sur 1.3 Cross Default. Montre « this Section 1.4(a) » à la fin de 1.4(a) : même les renvois sont tapés.</li>
-<li>Clique sur le titre « 1.4 Additional Termination Events » : le volet Styles ou la zone Styles de l'onglet Accueil montre « Titre 2 ». Fais de même sur « (a) Net Asset Value… » : « Titre 3 ». Les titres ont des styles, mais leurs numéros sont tapés.</li>
+<li>Clique sur le titre « 1.4 Additional Termination Events » : le volet Styles ou la zone Styles de l'onglet Home montre « Heading 2 ». Fais de même sur « (a) Net Asset Value… » : « Heading 3 ». Les titres ont des styles, mais leurs numéros sont tapés.</li>
 </ol>
 <p><strong>B. Lier la numérotation aux styles (12:00)</strong></p>
 <ol start="5">
 <li>Clique dans le titre « PART 1. TERMINATION PROVISIONS ».</li>
-<li>Word en plein écran. Onglet Accueil &gt; bouton « Liste à plusieurs niveaux » (3e icône de paragraphe, après Puces et Numérotation : 3 lignes en escalier 1. / a. / i. ; si elle n'apparaît pas, élargis la fenêtre), petite flèche &gt; « Définir une nouvelle liste à plusieurs niveaux… ». Si la boîte est réduite, clique sur la flèche en bas à gauche pour afficher toutes les options.</li>
-<li><strong>Niveau 1</strong> (sélectionné dans la liste « Cliquez sur le niveau à modifier ») :<ul>
-<li>« Style de numérotation » : 1, 2, 3… ;</li>
-<li>zone « Mise en forme du numéro » : efface tout, tape <code>PART</code>, laisse le numéro gris, tape <code>.</code> après lui : on lit « PART 1. » ;</li>
-<li>« Associer le niveau au style » : Titre 1 ;</li>
-<li>« Suivi du numéro par » : Espace.</li>
+<li>Word en plein écran. Onglet Home &gt; bouton « Multilevel List » (3e icône de paragraphe, après Bullets et Numbering : 3 lignes en escalier 1. / a. / i. ; si elle n'apparaît pas, élargis la fenêtre), petite flèche &gt; « Define New Multilevel List… ». Si la boîte est réduite, clique sur la flèche en bas à gauche pour afficher toutes les options.</li>
+<li><strong>Level 1</strong> (sélectionné dans la liste « Click level to modify ») :<ul>
+<li>« Number style for this level » : 1, 2, 3… ;</li>
+<li>zone « Enter formatting for number » : efface tout, tape <code>PART</code>, laisse le numéro gris, tape <code>.</code> après lui : on lit « PART 1. » ;</li>
+<li>« Link level to style » : Heading 1 ;</li>
+<li>« Follow number with » : Space.</li>
 </ul>
 </li>
-<li><strong>Niveau 2</strong> :<ul>
-<li>zone « Mise en forme du numéro » : efface tout ; dans « Inclure le numéro du niveau », choisis Niveau 1 (un « 1 » gris apparaît) ; tape <code>.</code> ; puis « Style de numérotation » : 1, 2, 3… On lit « 1.1 » ;</li>
-<li>« Associer le niveau au style » : Titre 2 ;</li>
-<li>« Recommencer la liste après » : Niveau 1 ;</li>
-<li>« Suivi du numéro par » : Espace.</li>
+<li><strong>Level 2</strong> :<ul>
+<li>zone « Enter formatting for number » : efface tout ; dans « Include level number from », choisis Level 1 (un « 1 » gris apparaît) ; tape <code>.</code> ; puis « Number style for this level » : 1, 2, 3… On lit « 1.1 » ;</li>
+<li>« Link level to style » : Heading 2 ;</li>
+<li>« Restart list after » : Level 1 ;</li>
+<li>« Follow number with » : Space.</li>
 </ul>
 </li>
-<li><strong>Niveau 3</strong> :<ul>
-<li>« Style de numérotation » : a, b, c… ; « Mise en forme du numéro » : tape <code>(</code> avant la lettre grise et <code>)</code> après : « (a) » ;</li>
-<li>« Associer le niveau au style » : Titre 3 ;</li>
-<li>« Recommencer la liste après » : Niveau 2 ;</li>
-<li>« Suivi du numéro par » : Espace.</li>
+<li><strong>Level 3</strong> :<ul>
+<li>« Number style for this level » : a, b, c… ; « Enter formatting for number » : tape <code>(</code> avant la lettre grise et <code>)</code> après : « (a) » ;</li>
+<li>« Link level to style » : Heading 3 ;</li>
+<li>« Restart list after » : Level 2 ;</li>
+<li>« Follow number with » : Space.</li>
 </ul>
 </li>
 <li>OK. Tous les titres reçoivent un numéro automatique, en plus du numéro tapé (on lit « PART 1. PART 1. … », « 1.1 1.1 … »). C'est normal : on retire les numéros tapés à l'étape C.</li>
 </ol>
 <p><strong>C. Retirer les numéros tapés (13:30)</strong></p>
 <ol start="11">
-<li>Menu Édition &gt; Rechercher &gt; Rechercher et remplacer avancé… &gt; onglet Remplacer. Clique sur la flèche en bas de la boîte pour afficher les options, puis coche « Utiliser les caractères génériques ».</li>
-<li><strong>Titres 2</strong> : dans « Rechercher », tape <code>[0-9]{1,2}.[0-9]{1,2}</code> (avec l'espace final). Bouton Format &gt; Style… &gt; Titre 2 &gt; OK. Laisse « Remplacer par » vide (et sans format). « Remplacer tout ». Word annonce 6 remplacements (1.1, 1.2, 1.3, 1.4, 1.6, 5.1).</li>
-<li><strong>Titres 1</strong> : « Rechercher » = <code>PART [0-9].</code> ; Format &gt; Style &gt; Titre 1 (le bouton « Sans attributs » retire d'abord le style précédent). « Remplacer tout » : 2 remplacements.</li>
-<li><strong>Titres 3</strong> : « Rechercher » = <code>\([a-z]\)</code> ; Format &gt; Style &gt; Titre 3. « Remplacer tout » : 3 remplacements. Ferme la boîte.</li>
+<li>Menu Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Clique sur la flèche en bas de la boîte pour afficher les options, puis coche « Use wildcards ».</li>
+<li><strong>Heading 2</strong> : dans « Find what », tape <code>[0-9]{1,2}.[0-9]{1,2}</code> (avec l'espace final). Bouton Format &gt; Style… &gt; Heading 2 &gt; OK. Laisse « Replace with » vide (et sans format). « Replace All ». Word annonce 6 remplacements (1.1, 1.2, 1.3, 1.4, 1.6, 5.1).</li>
+<li><strong>Heading 1</strong> : « Find what » = <code>PART [0-9].</code> ; Format &gt; Style &gt; Heading 1 (le bouton « No Formatting » retire d'abord le style précédent). « Replace All » : 2 remplacements.</li>
+<li><strong>Heading 3</strong> : « Find what » = <code>\([a-z]\)</code> ; Format &gt; Style &gt; Heading 3. « Replace All » : 3 remplacements. Ferme la boîte.</li>
 <li><strong>Repli si un remplacement échoue</strong> : efface les numéros tapés à la main, titre par titre (12 titres). C'est plus lent mais sans risque.</li>
-<li><strong>La Part 5</strong> : Word l'a numérotée « PART 2 » et sa clause « 2.1 », car il n'y a pas de Parts 2 à 4 dans le draft. Clic droit sur le numéro « PART 2. » &gt; « Définir la valeur de numérotation… » &gt; « Définir la valeur à » : 5 &gt; OK. On lit « PART 5. », puis 5.1 et 5.2.</li>
-<li>Regarde le volet de navigation : 1.1 à 1.5, (a), (b), (c) sous 1.4, puis 5.1. Set-Off est devenu 1.5.</li>
+<li><strong>La Part 5</strong> : Word l'a numérotée « PART 2 » et sa clause « 2.1 », car il n'y a pas de Parts 2 à 4 dans le draft. Clic droit sur le numéro « PART 2. » &gt; « Set Numbering Value… » &gt; « Set value to » : 5 &gt; OK. On lit « PART 5. », puis 5.1 et 5.2.</li>
+<li>Regarde le Navigation Pane : 1.1 à 1.5, (a), (b), (c) sous 1.4, puis 5.1. Set-Off est devenu 1.5.</li>
 <li><strong>La contrainte mord</strong> : montre « 1.5 Set-Off » dans le volet : un renvoi tapé à 1.6 pointerait maintenant vers rien.</li>
-<li>Clique dans le titre « PART 1. » &gt; onglet Révision &gt; Nouveau commentaire : <code>Numbering rebuilt on heading styles; no change of substance.</code></li>
+<li>Clique dans le titre « PART 1. » &gt; onglet Review &gt; New Comment : <code>Numbering rebuilt on heading styles; no change of substance.</code></li>
 </ol>
-<p><strong>D. Suivi des modifications, tableau et signets (17:00)</strong></p>
+<p><strong>D. Track Changes, tableau et signets (17:00)</strong></p>
 <ol start="20">
-<li>Onglet Révision &gt; « Suivi des modifications » : activé (le bouton reste enfoncé). Tout ce qui suit sera visible pour la banque.</li>
-<li>Place le curseur à la fin de la phrase d'introduction de 1.4 (« …Party B shall be the sole Affected Party: »), Entrée.</li>
-<li>Onglet Insertion &gt; Tableau &gt; grille 3 colonnes × 7 lignes. Remplis : en-têtes <code>Parameter</code>, <code>Value</code>, <code>Bookmark</code> ; puis les six lignes :</li>
+<li>Onglet Review &gt; « Track Changes » : activé (le bouton reste enfoncé). Tout ce qui suit sera visible pour la banque.</li>
+<li>Place le curseur à la fin de la phrase d'introduction de 1.4 (« …Party B shall be the sole Affected Party: »), Return.</li>
+<li>Onglet Insert &gt; Table &gt; grille 3 colonnes × 7 lignes. Remplis : en-têtes <code>Parameter</code>, <code>Value</code>, <code>Bookmark</code> ; puis les six lignes :</li>
 </ol>
 <table>
 <thead>
@@ -1220,27 +1220,27 @@
 </tbody>
 </table>
 <ol start="23">
-<li><strong>Créer un signet</strong> : sélectionne exactement le texte « 15% » dans sa cellule (double-clic sur 15 puis Maj+flèche droite pour prendre le %, sans prendre la fin de cellule). Onglet Insertion &gt; Signet (ou menu Insertion &gt; Signet…). « Nom du signet » : <code>NAV_1M</code> &gt; Ajouter. Des crochets gris entourent « 15% ».</li>
-<li>Répète l'étape 23 pour les cinq autres valeurs : 20% → <code>NAV_3M</code>, 30% → <code>NAV_12M</code>, USD 100,000,000 → <code>NAV_Floor</code>, thirty (30) calendar days → <code>Susp_Grace</code>, ninety (90) calendar days → <code>KP_Period</code>. Rouvre une fois Insertion &gt; Signet pour montrer la liste des six signets, puis Annuler.</li>
+<li><strong>Créer un signet</strong> : sélectionne exactement le texte « 15% » dans sa cellule (double-clic sur 15 puis Shift+flèche droite pour prendre le %, sans prendre la fin de cellule). Onglet Insert &gt; Bookmark (ou menu Insert &gt; Bookmark…). « Bookmark name » : <code>NAV_1M</code> &gt; Add. Des crochets gris entourent « 15% ».</li>
+<li>Répète l'étape 23 pour les cinq autres valeurs : 20% → <code>NAV_3M</code>, 30% → <code>NAV_12M</code>, USD 100,000,000 → <code>NAV_Floor</code>, thirty (30) calendar days → <code>Susp_Grace</code>, ninety (90) calendar days → <code>KP_Period</code>. Rouvre une fois Insert &gt; Bookmark pour montrer la liste des six signets, puis Annuler.</li>
 </ol>
 <p><strong>E. Réécrire 1.4(a) avec des champs REF (20:00)</strong></p>
 <ol start="25">
 <li>Dans le premier tiret de (a), sélectionne « 10.0% » et supprime-le. Le curseur reste à cet endroit.</li>
-<li><strong>Insérer le champ REF</strong> : menu Insertion &gt; Renvoi… (ou onglet Insertion &gt; Renvoi). « Catégorie » (ou « Type de référence ») : Signet. « Insérer un renvoi à » : Texte du signet. Choisis <code>NAV_1M</code> dans la liste. Décoche « Insérer en tant que lien hypertexte » si tu préfères. Insérer, puis Fermer. « 15% » apparaît sur fond gris : c'est un champ REF.</li>
+<li><strong>Insérer le champ REF</strong> : menu Insert &gt; Cross-reference… (ou onglet Insert &gt; Cross-reference). « Reference type » : Bookmark. « Insert reference to » : Bookmark text. Choisis <code>NAV_1M</code> dans la liste. Décoche « Insert as hyperlink » si tu préfères. Insert, puis Close. « 15% » apparaît sur fond gris : c'est un champ REF.</li>
 <li>Fais de même pour « 20.0% » → <code>NAV_3M</code> et « 30.0% » → <code>NAV_12M</code>. Supprime aussi les mots « (hardcoded threshold) » s'ils sont encore là.</li>
 <li>Remplace la phrase de 1.4(a) qui commence par « For the avoidance of doubt, "Net Asset Value"… » par la définition du 6.7 : « "Flow-Adjusted NAV Decline" means… on the basis of the statements delivered under Section ». Puis, dans l'introduction de (a), remplace « the Net Asset Value of Party B declines by » par « the Flow-Adjusted NAV Decline of Party B over the relevant period equals or exceeds ».</li>
-<li>Après « delivered under Section », insère le renvoi vers 5.1 : Insertion &gt; Renvoi… &gt; Catégorie : Titre &gt; « Insérer un renvoi à » : Numéro de titre (contexte complet) &gt; choisis « NAV Reporting and Delivery » &gt; Insérer. « 5.1 » apparaît en gris.</li>
-<li><strong>Variante pour montrer le code</strong> : la boîte Insertion &gt; Champ… &gt; Catégories : Liens et renvois &gt; Noms de champs : Ref permet de taper directement <code>REF NAV_1M \h</code>. Le résultat est le même ; ne l'utilise que si le menu Renvoi pose problème.</li>
+<li>Après « delivered under Section », insère le renvoi vers 5.1 : Insert &gt; Cross-reference… &gt; Reference type : Heading &gt; « Insert reference to » : Heading number (full context) &gt; choisis « NAV Reporting and Delivery » &gt; Insert. « 5.1 » apparaît en gris.</li>
+<li><strong>Variante pour montrer le code</strong> : la boîte Insert &gt; Field… &gt; Categories : Links and References &gt; Field names : Ref permet de taper directement <code>REF NAV_1M \h</code>. Le résultat est le même ; ne l'utilise que si le menu Cross-reference pose problème.</li>
 </ol>
 <p><strong>F. Le nouveau (b) NAV Floor Event (23:00)</strong></p>
 <ol start="31">
-<li>Place le curseur à la fin du dernier paragraphe de (a), Entrée. Applique le style Titre 3 : onglet Accueil &gt; galerie Styles &gt; Titre 3. La lettre « (b) » apparaît seule. Tape <code>NAV Floor Event</code>.</li>
+<li>Place le curseur à la fin du dernier paragraphe de (a), Return. Applique le style Heading 3 : onglet Home &gt; galerie Styles &gt; Heading 3. La lettre « (b) » apparaît seule. Tape <code>NAV Floor Event</code>.</li>
 <li>Regarde le volet : l'ancien (b) Suspension est devenu (c), l'ancien (c) Key Person est devenu (d). Dis-le.</li>
-<li>Entrée, puis applique le style Normal (Accueil &gt; Styles &gt; Normal). Tape <code>It shall constitute an Additional Termination Event if the Net Asset Value of Party B as of any Valuation Date is less than</code>, insère le renvoi au signet <code>NAV_Floor</code> (Insertion &gt; Renvoi &gt; Signet &gt; Texte du signet), tape <code>.</code>.</li>
+<li>Return, puis applique le style Normal (Home &gt; Styles &gt; Normal). Tape <code>It shall constitute an Additional Termination Event if the Net Asset Value of Party B as of any Valuation Date is less than</code>, insère le renvoi au signet <code>NAV_Floor</code> (Insert &gt; Cross-reference &gt; Bookmark &gt; Bookmark text), tape <code>.</code>.</li>
 </ol>
 <p><strong>G. (c) Suspension, aligné sur l'OM (25:00)</strong></p>
 <ol start="34">
-<li>Passe dans la fenêtre de l'OM. Sélectionne le titre et le texte de 8.1, puis onglet Accueil &gt; Surlignage (jaune). Même chose pour 9.1 (gate de 15 %) et 9.2 (side pockets).</li>
+<li>Passe dans la fenêtre de l'OM. Sélectionne le titre et le texte de 8.1, puis onglet Home &gt; Text Highlight Color (jaune). Même chose pour 9.1 (gate de 15 %) et 9.2 (side pockets).</li>
 <li>Retour au draft, (c). Supprime « immediate », « for any reason whatsoever (including pursuant to any liquidity management tool, gate, side pocket or suspension provision in Party B's Offering Memorandum) » et, s'il existe, « regardless of duration ».</li>
 <li>Remplace le paragraphe par les trois sous-paragraphes du 6.7 : (i) le carve-out des gates et side pockets ; (ii) la suspension qui « continues for more than » suivie du renvoi au signet <code>Susp_Grace</code> ; (iii) la notification sous deux Business Days. Les numéros (i), (ii), (iii) sont tapés : ce sont des alinéas, pas des titres.</li>
 </ol>
@@ -1252,8 +1252,8 @@
 </ol>
 <p><strong>I. Renvois et champs (35:00)</strong></p>
 <ol start="40">
-<li>Fin de (b) NAV Floor Event : supprime le point final, tape « , as shown in the most recent statement delivered under Section » puis Insertion &gt; Renvoi… &gt; Catégorie : Titre &gt; Numéro de titre (contexte complet) &gt; « NAV Reporting and Delivery » &gt; Insérer &gt; Fermer. Tape un point.</li>
-<li>Fin de (c)(ii), après le renvoi <code>Susp_Grace</code> : supprime le point, tape « , and no NAV Trigger Event under Section », Insertion &gt; Renvoi… &gt; Titre &gt; Numéro de titre (contexte complet) &gt; « Net Asset Value (NAV) Trigger Event » &gt; Insérer &gt; Fermer, puis « shall be determined by reference to a Net Asset Value calculated during such suspension. »</li>
+<li>Fin de (b) NAV Floor Event : supprime le point final, tape « , as shown in the most recent statement delivered under Section » puis Insert &gt; Cross-reference… &gt; Reference type : Heading &gt; Heading number (full context) &gt; « NAV Reporting and Delivery » &gt; Insert &gt; Close. Tape un point.</li>
+<li>Fin de (c)(ii), après le renvoi <code>Susp_Grace</code> : supprime le point, tape « , and no NAV Trigger Event under Section », Insert &gt; Cross-reference… &gt; Heading &gt; Heading number (full context) &gt; « Net Asset Value (NAV) Trigger Event » &gt; Insert &gt; Close, puis « shall be determined by reference to a Net Asset Value calculated during such suspension. »</li>
 <li><strong>Mettre à jour</strong> : Cmd+A (tout sélectionner), puis F9 (sur certains claviers fn+F9). Clique ailleurs pour désélectionner.</li>
 <li><strong>Montrer les codes</strong> : Option+F9 : chaque chiffre négocié et chaque renvoi s'affiche en code, par exemple { REF NAV_1M \h } ou { REF _Ref… \w \h }. Option+F9 à nouveau pour revenir.</li>
 </ol>
@@ -1261,17 +1261,17 @@
 <ol start="44">
 <li>Dans le tableau, clique juste après « USD 1 » dans « USD 100,000,000 ». Supprime le « 0 » qui suit (touche Suppr. ou fn+Retour arrière) et tape <code>2</code> : « USD 120,000,000 ». Ne sélectionne pas toute la valeur pour la retaper : cela effacerait le signet.</li>
 <li>Cmd+A, F9 : la clause (b) affiche USD 120,000,000. Reviens à 100 de la même façon (remplace le « 2 » par « 0 »), Cmd+A, F9.</li>
-<li>Volet de navigation : 1.1 à 1.5, (a) à (d), sans saut ; 5.1.</li>
-<li>Menu Fichier &gt; Enregistrer sous… &gt; nom « Schedule – Fund mark-up », format Document Word (.docx) &gt; Enregistrer. C'est le final output 1. Laisse-le ouvert, en plein écran, pour l'épilogue.</li>
+<li>Navigation Pane : 1.1 à 1.5, (a) à (d), sans saut ; 5.1.</li>
+<li>Menu File &gt; Save As… &gt; nom « Schedule – Fund mark-up », format Word Document (.docx) &gt; Save. C'est le final output 1. Laisse-le ouvert, en plein écran, pour l'épilogue.</li>
 </ol>
 <h3>7.4 Raccourcis utilisés (5 sur 10 autorisés)</h3>
-<p>Cmd+A, F9, Option+F9, Cmd+S et Cmd+Z (en cas d'erreur). Maj+clic, Maj+flèche, Tab et Entrée ne sont pas des raccourcis. Tout le reste passe par les menus. Cmd+C et Cmd+V ne comptent pas. Au-delà de 10, l'enregistrement est renvoyé.</p>
+<p>Cmd+A, F9, Option+F9, Cmd+S et Cmd+Z (en cas d'erreur). Shift+clic, Shift+flèche, Tab et Return ne sont pas des raccourcis. Tout le reste passe par les menus. Cmd+C et Cmd+V ne comptent pas. Au-delà de 10, l'enregistrement est renvoyé.</p>
 <h2>8. Test final, épilogue et champ « Expertise and judgment »</h2>
 <h3>8.1 Test final (39:00–41:00)</h3>
 <ul>
 <li>Excel : les minimums de J, K et L restent loin de 15 / 20 / 30 (aucun déclenchement) ; un mois de gate donne 119,9 &lt; 120 et deux mois ≈ 102 &gt; 100 (le plancher à 100 tient deux mois de gate maximale).</li>
 <li>Word : Option+F9 montre des champs REF partout où un chiffre négocié apparaît ; aucun chiffre tapé en double.</li>
-<li>Word : le volet de navigation montre 1.1 à 1.5, puis (a) à (d) en 1.4, sans saut.</li>
+<li>Word : le Navigation Pane montre 1.1 à 1.5, puis (a) à (d) en 1.4, sans saut.</li>
 <li>Word : (b) renvoie à 5.1 et (c)(ii) à 1.4(a), en champs.</li>
 <li>Test vivant : NAV_Floor passé à 120, F9, la clause (b) suit ; retour à 100.</li>
 <li>Limite à dire : le test porte sur 36 mois, sans crise de marché majeure ; il ne prouve pas que 15 % tiendra dans un choc de type 2008.</li>
@@ -1299,7 +1299,7 @@
 <li><input type="checkbox"> Les quatre inputs régénérés et contrôlés (section 4) ; métadonnées propres.</li>
 <li><input type="checkbox"> Le draft est un .docx avec titres en styles et numéros tapés.</li>
 <li><input type="checkbox"> Excel : taper une fois les 6 formules sur une copie, et activer « Minimum » dans la barre d'état.</li>
-<li><input type="checkbox"> Word : répéter une fois sur une copie la liste à plusieurs niveaux, le remplacement générique et un renvoi « contexte complet ».</li>
+<li><input type="checkbox"> Word : répéter une fois sur une copie la Multilevel List, le remplacement générique et un renvoi « contexte complet ».</li>
 <li><input type="checkbox"> Préférences Word : signets visibles, trame des champs « Toujours ».</li>
 <li><input type="checkbox"> Variante macOS de cette task : Dock à gauche, mode clair, horloge avec secondes (L2 garde une autre variante).</li>
 <li><input type="checkbox"> Document Goal ouvert seul ; toutes les apps vides ; notifications coupées.</li>
@@ -1377,7 +1377,7 @@
 <li><strong>Transposition française d'AIFMD II</strong> (article du Code monétaire et financier et texte AMF sur les outils de liquidité) : non vérifiée. À l'écran, cite plutôt la directive (art. 16(2b) à (2d)), vérifiée sur <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024L0927">EUR-Lex</a>.</li>
 <li><strong>Annexe V, liste des outils</strong> : je n'ai pas pu lire la liste exacte des points 1 à 9. Les gates et side pockets en font partie selon les commentateurs ; vérifie la numérotation avant de la citer.</li>
 <li><strong>Champ d'application à un FIA non-UE</strong> : art. 34(1)(a) vérifié (<a href="https://legislation.gov.uk/eudr/2011/61/article/34/adopted?view=plain">texte</a>). Si le fonds est commercialisé dans l'UE, c'est l'art. 36 qui joue, avec le même résultat pour l'art. 16.</li>
-<li><strong>Word pour Mac</strong> : les chemins de menus ont été rédigés pour Word 365 en français, non testés sur ta version. Points sensibles : le bouton « Liste à plusieurs niveaux », Insertion &gt; Champ, et F9 (fn+F9 selon le clavier).</li>
+<li><strong>Word pour Mac</strong> : les chemins de menus ont été rédigés pour Word 365 en français, non testés sur ta version. Points sensibles : le bouton « Multilevel List », Insert &gt; Field, et F9 (fn+F9 selon le clavier).</li>
 <li><strong>Excel pour Mac</strong> : la version simplifiée n'utilise que MIN et des opérations simples ; elle marche dans toutes les versions.</li>
 <li><strong>Le chiffre de 30 jours</strong> n'est pas dans l'OM : c'est un compromis de négociation (décision du 5 décembre). Dis-le tel quel à l'écran.</li>
 <li><strong>Valeur du rachat de février 2025</strong> : 17,5 M USD de rachats, 1,0 M USD de souscriptions. Le résumé de l'ancien input parlait de « −17,5M redemption wave » : cohérent.</li>
