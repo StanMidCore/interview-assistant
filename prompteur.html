@@ -70,10 +70,13 @@
   #reader .type { color:#9be39b; font-family:Menlo,monospace; font-size:calc(var(--fs) * .8); background:#18221a; border-radius:8px; padding:.5em .7em; }
   #reader .type::before { content:"TAPE : "; color:var(--dim); font-family:-apple-system,sans-serif; font-size:.8em; }
   .bottom { flex:0 0 auto; display:flex; gap:8px; align-items:center; padding-top:8px; border-top:1px solid var(--border); }
-  #playBtn { flex:1; font-size:1.35rem; padding:18px 10px; border-radius:14px; background:var(--green); color:#111; }
-  #playBtn.on { background:var(--red); }
-  #chrono { font-variant-numeric:tabular-nums; font-size:1.1rem; min-width:3.6em; text-align:center; color:var(--dim); }
+  #chronoBtn { flex:0 0 auto; font-size:1.2rem; padding:14px 16px; border-radius:14px; background:var(--green); color:#111; min-width:5.2em; }
+  #chronoBtn.on { background:var(--red); }
+  .chbox { flex:1; display:flex; flex-direction:column; align-items:center; line-height:1.15; }
+  #chrono { font-variant-numeric:tabular-nums; font-size:2rem; font-weight:700; color:var(--dim); }
   #chrono.on { color:var(--text); }
+  #target { font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--dim); white-space:nowrap; }
+  #target .ok { color:#7ddc7d; } #target .warn { color:#f5b041; } #target .late { color:#ff6b6b; }
 
   /* Documents (script, dossier) */
   .doc { flex:1; overflow-y:auto; padding:4px 4px 60px; font-size:1rem; line-height:1.55; }
@@ -127,15 +130,12 @@
     </div>
     <div class="bar">
       <button class="btn" onclick="zoom(-1)">A−</button><span class="val" id="fsVal"></span><button class="btn" onclick="zoom(1)">A+</button>
-      <span style="flex:1"></span>
-      <button class="btn" onclick="speed(-1)">Vitesse −</button><span class="val" id="spVal"></span><button class="btn" onclick="speed(1)">+</button>
     </div>
     <div id="reader"></div>
     <div class="bottom">
-      <button class="btn" onclick="nudge(-1)">▲</button>
-      <button id="playBtn" class="btn" onclick="togglePlay()">▶ Lecture</button>
-      <button class="btn" onclick="nudge(1)">▼</button>
-      <div id="chrono">0:00</div>
+      <button id="chronoBtn" class="btn" onclick="toggleChrono()">▶ Start</button>
+      <div class="chbox"><div id="chrono">0:00</div><div id="target"></div></div>
+      <button class="btn" id="resetBtn" onclick="resetChrono()" title="Remettre le chrono à zéro">Zéro</button>
     </div>
   </div>
   <div id="pane-script" class="pane"><div class="doc" id="scriptDoc"></div></div>
@@ -2195,13 +2195,11 @@ function openTask(id, tab) {
   try { history.replaceState(null, '', '#' + id + '/' + (tab || 'prompt')); } catch(x){}
 }
 function goHome() {
-  pause();
   document.getElementById('task').classList.remove('on');
   document.getElementById('home').classList.add('on');
   try { history.replaceState(null, '', '#'); } catch(x){}
 }
 function showTab(tab) {
-  if (tab !== 'prompt') pause();
   curTab = tab;
   ['prompt','script','dossier'].forEach(function(t){ document.getElementById('pane-' + t).classList.toggle('on', t === tab); });
   document.querySelectorAll('.tabs .btn').forEach(function(b){ b.classList.toggle('sel', b.dataset.tab === tab); });
@@ -2228,13 +2226,47 @@ function loadDocs() {
 }
 
 // ---------- Prompteur défilant ----------
-let playing = false, raf = null, lastT = 0, acc = 0, wakeLock = null;
-let fs = 1.5, sp = 30;
-try { fs = parseFloat(localStorage.getItem('lect_fs')) || 1.5; sp = parseInt(localStorage.getItem('lect_sp')) || 30; } catch(x){}
-let chronoS = 0, chronoTimer = null;
+let wakeLock = null, fs = 1.5;
+try { fs = parseFloat(localStorage.getItem('lect_fs')) || 1.5; } catch(x){}
+// Chrono indépendant du défilement : basé sur l'heure réelle, survit au verrouillage et au rechargement.
+let chStart = 0, chAcc = 0, chTimer = null;
+try { chStart = parseInt(localStorage.getItem('ch_start')) || 0; chAcc = parseInt(localStorage.getItem('ch_acc')) || 0; } catch(x){}
+function chSave() { try { localStorage.setItem('ch_start', chStart); localStorage.setItem('ch_acc', chAcc); } catch(x){} }
+function chSecs() { return Math.floor((chAcc + (chStart ? Date.now() - chStart : 0)) / 1000); }
+function fmt(n) { const a = Math.abs(n); return (n < 0 ? '−' : '') + Math.floor(a/60) + ':' + String(a%60).padStart(2,'0'); }
+function toggleChrono() {
+  if (chStart) { chAcc += Date.now() - chStart; chStart = 0; } else { chStart = Date.now(); }
+  chSave(); chUI();
+}
+let resetArm = null;
+function resetChrono() {
+  const b = document.getElementById('resetBtn');
+  if (!resetArm) { b.innerText = 'Sûr ?'; resetArm = setTimeout(function(){ resetArm = null; b.innerText = 'Zéro'; }, 2500); return; }
+  clearTimeout(resetArm); resetArm = null; b.innerText = 'Zéro';
+  chStart = 0; chAcc = 0; chSave(); chUI();
+}
+function chUI() {
+  const b = document.getElementById('chronoBtn'), c = document.getElementById('chrono');
+  if (b) { b.innerText = chStart ? '❚❚ Pause' : (chAcc ? '▶ Reprendre' : '▶ Start'); b.classList.toggle('on', !!chStart); }
+  if (c) c.classList.toggle('on', !!chStart);
+  clearInterval(chTimer); if (chStart) chTimer = setInterval(showChrono, 250);
+  showChrono();
+}
+function sectionStart() {
+  const v = document.getElementById('jump'); if (!v || !v.value) return null;
+  const h = document.getElementById(v.value); if (!h) return null;
+  const m = /^(\d+):(\d\d)$/.exec(h.dataset.time || ''); return m ? { s: +m[1]*60 + +m[2], t: h.dataset.time } : null;
+}
+function showChrono() {
+  const n = chSecs(), c = document.getElementById('chrono'); if (c) c.innerText = fmt(n);
+  const t = document.getElementById('target'); if (!t) return;
+  const sec = sectionStart();
+  if (!sec) { t.innerHTML = 'Section hors chrono'; return; }
+  const d = n - sec.s, cls = d <= 30 ? 'ok' : (d <= 120 ? 'warn' : 'late');
+  t.innerHTML = 'Section prévue ' + sec.t + ' · <span class="' + cls + '">' + (d > 0 ? '+' : '') + fmt(d) + '</span>';
+}
 function reader() { return document.getElementById('reader'); }
 function loadLecture() {
-  pause(); chronoS = 0; showChrono();
   const r = reader(); r.innerHTML = '';
   const tpl = document.getElementById(curTask.id + '-lecture');
   if (!tpl) { r.innerHTML = '<p>Pas encore disponible.</p>'; return; }
@@ -2245,46 +2277,24 @@ function loadLecture() {
   let pos = 0; try { pos = parseInt(localStorage.getItem('lect_pos_' + curTask.id)) || 0; } catch(x){}
   setTimeout(function(){ r.scrollTop = pos; syncJump(); }, 0);
   r.onscroll = function(){ syncJump(); try { localStorage.setItem('lect_pos_' + curTask.id, Math.round(r.scrollTop)); } catch(x){} };
-  ['touchstart','wheel','mousedown'].forEach(function(ev){ r.addEventListener(ev, function(){ if (playing) pause(); }, { passive:true }); });
+  keepAwake(true); chUI();
 }
-function frame(t) {
-  if (!playing) return;
-  if (lastT) { acc += sp * (t - lastT) / 1000; const px = Math.floor(acc); if (px >= 1) { reader().scrollTop += px; acc -= px; } }
-  lastT = t;
-  const r = reader(); if (r.scrollTop + r.clientHeight >= r.scrollHeight - 2) { pause(); return; }
-  raf = requestAnimationFrame(frame);
-}
-function play() {
-  if (playing) return; playing = true; lastT = 0; acc = 0; raf = requestAnimationFrame(frame);
-  keepAwake(true); clearInterval(chronoTimer); chronoTimer = setInterval(function(){ chronoS++; showChrono(); }, 1000);
-  const b = document.getElementById('playBtn'); b.innerText = '❚❚ Pause'; b.classList.add('on');
-  document.getElementById('chrono').classList.add('on');
-}
-function pause() {
-  playing = false; if (raf) cancelAnimationFrame(raf); raf = null; clearInterval(chronoTimer);
-  keepAwake(false);
-  const b = document.getElementById('playBtn'); if (b) { b.innerText = '▶ Lecture'; b.classList.remove('on'); }
-  const c = document.getElementById('chrono'); if (c) c.classList.remove('on');
-}
-function togglePlay() { playing ? pause() : play(); }
-function nudge(d) { const r = reader(); r.scrollBy({ top: d * r.clientHeight * 0.25, behavior:'smooth' }); }
-function toStart() { pause(); reader().scrollTop = 0; chronoS = 0; showChrono(); }
+function toStart() { reader().scrollTop = 0; syncJump(); }
 function toggleAll() { const secs = reader().querySelectorAll('.sec'); const anyClosed = Array.prototype.some.call(secs, function(x){ return !x.classList.contains('open'); }); secs.forEach(function(x){ x.classList.toggle('open', anyClosed); }); document.getElementById('allBtn').innerText = anyClosed ? 'Tout ▴' : 'Tout ▾'; }
-function jumpTo(id) { const h = document.getElementById(id); if (!h) return; h.parentNode.classList.add('open'); const r = reader(); r.scrollTop = h.offsetTop - r.offsetTop - 8; }
+function jumpTo(id) { const h = document.getElementById(id); if (!h) return; h.parentNode.classList.add('open'); const r = reader(); r.scrollTop = h.offsetTop - r.offsetTop - 8; showChrono(); }
 function syncJump() {
   const r = reader(), line = r.scrollTop + 40 + r.offsetTop; let cur = null;
   r.querySelectorAll('h2.lh').forEach(function(h){ if (h.offsetTop <= line + 5) cur = h; });
   if (cur) document.getElementById('jump').value = cur.id;
+  showChrono();
 }
-function showChrono() { const c = document.getElementById('chrono'); if (c) c.innerText = Math.floor(chronoS/60) + ':' + String(chronoS%60).padStart(2,'0'); }
 function zoom(d) { fs = Math.round(Math.min(3, Math.max(0.9, fs + d * 0.1)) * 10) / 10; document.documentElement.style.setProperty('--fs', fs + 'rem'); document.getElementById('fsVal').innerText = Math.round(fs * 10); try { localStorage.setItem('lect_fs', fs); } catch(x){} }
-function speed(d) { sp = Math.min(200, Math.max(5, sp + d * 5)); document.getElementById('spVal').innerText = sp; try { localStorage.setItem('lect_sp', sp); } catch(x){} }
 async function keepAwake(on) { try { if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch(x){} }
-document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && playing) keepAwake(true); });
-document.addEventListener('keydown', function(e){ if (e.code === 'Space' && curTab === 'prompt' && document.getElementById('task').classList.contains('on')) { e.preventDefault(); togglePlay(); } });
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') { keepAwake(true); chUI(); } });
+document.addEventListener('keydown', function(e){ if (e.code === 'Space' && curTab === 'prompt' && document.getElementById('task').classList.contains('on')) { e.preventDefault(); toggleChrono(); } });
 
 // ---------- Start ----------
-zoom(0); speed(0); renderHome();
+zoom(0); chUI(); renderHome();
 (function(){ const m = location.hash.match(/^#([^/]+)\/(\w+)/); if (m && TASKS.find(function(t){ return t.id === m[1] && t.ready; })) openTask(m[1], m[2]); })();
 </script>
 </body>
