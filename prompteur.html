@@ -99,13 +99,34 @@
   .doc .toc { background:var(--panel); border-radius:10px; padding:8px 12px; margin-bottom:10px; font-size:.9rem; }
   .doc .toc a { display:block; padding:4px 0; text-decoration:none; }
   .doc .live { font-size:.8rem; color:var(--dim); margin-bottom:8px; }
+
+  /* ---------- Thème clair (ordinateur) ---------- */
+  html.light { --bg:#fafaf7; --panel:#ffffff; --panel2:#f0f0ec; --text:#1d1d1f; --dim:#5f6370; --accent:#c76a12; --green:#2e9e4f; --red:#d64561; --blue:#1f5fbf; --border:#dcdcd6; }
+  html.light .btn, html.light .bar select { background:#e9e9e4; color:#1d1d1f; }
+  html.light .btn.go, html.light #chronoBtn, html.light .tabs .btn.sel { color:#fff; }
+  html.light #reader .lh .tm { color:#fff; }
+  html.light #reader .sec.open .lh { color:#000; }
+  html.light #reader .say { color:#1d1d1f; }
+  html.light #reader .say b { color:#000; background:#ffe58a; border-radius:3px; padding:0 .1em; }
+  html.light #reader .say.li .dash, html.light #reader .say.num .n { color:#1f5fbf; }
+  html.light #reader .note { color:#b3261e; border-left-color:#b3261e; }
+  html.light #reader .type { color:#14532d; background:#e6f4ea; }
+  html.light #target .ok { color:#1e7f3a; } html.light #target .warn { color:#a85d00; } html.light #target .late { color:#b3261e; }
+  html.light .doc blockquote { background:#fbf3e6; color:#3b2a12; }
+  html.light .doc code { background:#efefea; } html.light .doc pre { background:#f3f3ef; }
+  html.light .doc th { background:#efefea; }
+  html.light .doc table.clair { background:#eaf1fb; }
+  #themeBtn { flex:0 0 auto; }
+  @media (min-width:900px) { body { max-width:900px; margin:0 auto; } }
 </style>
+<script>(function(){ var t=null; try{ t=localStorage.getItem('theme'); }catch(x){} if(!t) t = (window.matchMedia && matchMedia('(min-width: 900px)').matches) ? 'light' : 'dark'; if(t==='light') document.documentElement.classList.add('light'); })();
+function toggleTheme(){ var on=document.documentElement.classList.toggle('light'); try{ localStorage.setItem('theme', on?'light':'dark'); }catch(x){} }</script>
 </head>
 <body>
 
 <!-- ============ HOME ============ -->
 <div id="home" class="view on">
-  <div class="home-h">Mes tasks</div>
+  <div style="display:flex;align-items:center"><div class="home-h" style="flex:1">Mes tasks</div><button class="btn themeBtn" onclick="toggleTheme()">☀︎ / ☾</button></div>
   <div class="home-sub">Prompteur, script complet et dossier de préparation pour chaque task.</div>
   <div id="homeScroll"></div>
 </div>
@@ -115,6 +136,7 @@
   <div class="top">
     <button class="btn" onclick="goHome()">←</button>
     <div class="name" id="taskName"></div>
+    <button class="btn themeBtn" onclick="toggleTheme()">☀︎ / ☾</button>
   </div>
   <div class="tabs">
     <button class="btn" data-tab="prompt" onclick="showTab('prompt')">Prompteur</button>
