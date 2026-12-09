@@ -176,6 +176,11 @@
 <p class="note">Pause 1 seconde.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="2:00" id="sec2"><span class="tm">2:00</span><span class="ttl">Excel : ouvrir le fichier</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de la phase (avant le premier clic).</p>
+<p class="say">Phase 1 is in <b>Excel</b>.</p>
+<p class="say">I&#x27;ll open the administrator&#x27;s <b>NAV file</b>.</p>
+<p class="say">It&#x27;s 3 years of monthly figures for the fund.</p>
+<p class="say">I&#x27;ll use it to see if the bank&#x27;s trigger <b>would have fired</b>.</p>
 <p class="note">Bouton jaune en haut à gauche de la fenêtre du Goal pour la réduire. Puis clic sur l&#x27;icône Excel dans le Dock, et je dis où je suis (1 s). Word reste réduit.</p>
 <p class="say">I minimise the Goal with the <b>yellow button</b>, top left.</p>
 <p class="say">Now I click <b>Excel</b> in the Dock.</p>
@@ -195,6 +200,10 @@
 <p class="say">So let&#x27;s test it on the fund&#x27;s own data.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="2:45" id="sec3"><span class="tm">2:45</span><span class="ttl">Excel : les 6 en-têtes</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Next, I build <b>6 columns</b> of monthly changes.</p>
+<p class="say">Half on total NAV, half on NAV per share.</p>
+<p class="say">That shows what investors did, and what the manager did.</p>
 <p class="note">Clic sur la cellule I5 (juste à droite de l&#x27;en-tête H5). Tape les 6 en-têtes avec Tab entre chaque : 1M Total | 1M Per share | 3M Total | 3M Per share | 12M Total | 12M Per share. Puis Return.</p>
 <p class="say">I click <b>cell I5</b>, right after the Shares header.</p>
 <p class="say">I type <b>6 headers</b>, with Tab between each, up to <b>N5</b>.</p>
@@ -203,6 +212,9 @@
 <p class="say">That&#x27;s the comparison I need.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="3:15" id="sec4"><span class="tm">3:15</span><span class="ttl">Excel : les formules 1 mois</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">First, the <b>1-month change</b>.</p>
+<p class="say">Each cell compares a month with the month before.</p>
 <p class="note">Clic sur I7. Tape =G7/G6-1, Return.</p>
 <p class="say">I click <b>I7</b>, under &quot;1M Total&quot;. That&#x27;s January 2024.</p>
 <p class="say">I type <b>G7 over G6, minus 1</b>.</p>
@@ -216,6 +228,9 @@
 <p class="say">Both formulas fill down to <b>row 41</b>.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="4:00" id="sec5"><span class="tm">4:00</span><span class="ttl">Excel : 3 et 12 mois</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Same idea over <b>3 months</b> and <b>12 months</b>.</p>
+<p class="say">The bank&#x27;s draft has a trigger for each.</p>
 <p class="note">Clic sur K9. Tape =G9/G6-1, Return. Clic sur L9. Tape =C9/C6-1, Return.</p>
 <p class="say">For 3 months, I start in <b>K9</b>. That&#x27;s March 2024. I need 3 months of history.</p>
 <p class="say">K9 is <b>G9 over G6, minus 1</b>. Total NAV.</p>
@@ -232,6 +247,9 @@
 <p class="say">Then <b>Increase Decimal</b> once. Now I can read 1 decimal.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="5:00" id="sec6"><span class="tm">5:00</span><span class="ttl">Excel : le faux déclenchement</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now the test. I&#x27;ll <b>colour in red</b> every month below minus 10%.</p>
+<p class="say">Red means the bank&#x27;s trigger would have fired.</p>
 <p class="note">Sélectionne I7:I41. Home &gt; Conditional Formatting (milieu droit du ruban) &gt; Highlight Cells Rules &gt; Less Than… &gt; tape -10% &gt; OK. I20 devient rouge.</p>
 <p class="say">I select <b>column I</b>, I7 to I41. The bank&#x27;s measure.</p>
 <p class="say">Home tab, middle right: <b>Conditional Formatting</b>.</p>
@@ -267,6 +285,9 @@
 <p class="say">But the fund&#x27;s own investors could then trigger termination.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="7:00" id="sec8"><span class="tm">7:00</span><span class="ttl">Excel : les pires baisses</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Next, I find the <b>worst month</b> in each column.</p>
+<p class="say">I need it to set my own thresholds.</p>
 <p class="note">Sélectionne J7:J41. Lis « Min » dans la barre d&#x27;état en bas à droite : −6.8%. Puis L9:L41 (−7.6%), N18:N41 (−4.8%).</p>
 <p class="say">Now I need the <b>worst declines</b>, adjusted for flows.</p>
 <p class="say">I select <b>J7 to J41</b>.</p>
@@ -280,6 +301,9 @@
 <p class="say">So only the <b>1-month trigger</b> is the problem.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="7:45" id="sec9"><span class="tm">7:45</span><span class="ttl">D2 : les seuils</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Phase 2: the <b>thresholds</b>.</p>
+<p class="say">I&#x27;ll pick the 3 percentages I send back to the bank.</p>
 <p class="note">Clic sur I20. Les doubles se font de tête.</p>
 <p class="say">Back to <b>I20</b>: minus 12.06%.</p>
 <p class="say">The easy fix? Keep the bank&#x27;s measure, and go to 12%.</p>
@@ -302,6 +326,9 @@
 <p class="say">And the bank would reject the whole package.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="8:45" id="sec10"><span class="tm">8:45</span><span class="ttl">D3 : le plancher</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now the <b>NAV floor</b>.</p>
+<p class="say">It&#x27;s a minimum size for the fund. Below it, the bank can terminate.</p>
 <p class="note">Clic sur G41 (141.82). Laisse-le sélectionné pendant le calcul dit à voix haute.</p>
 <p class="say">With flows taken out, the bank can&#x27;t see the fund <b>shrinking</b>.</p>
 <p class="say">That&#x27;s a fair credit concern. So I&#x27;ll give it a <b>NAV floor</b>.</p>
@@ -324,6 +351,11 @@
 <p class="say">I minimise Excel with the <b>yellow button</b>, top left. Done with Excel.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="10:00" id="sec11"><span class="tm">10:00</span><span class="ttl">Word : ouvrir et lire le draft</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de la phase.</p>
+<p class="say">Phase 3 is in <b>Word</b>.</p>
+<p class="say">I&#x27;ll open the <b>bank&#x27;s draft</b> and the <b>offering memorandum</b>.</p>
+<p class="say">The draft is the contract I&#x27;ll mark up.</p>
+<p class="say">The offering memorandum tells me what the fund is allowed to do.</p>
 <p class="note">Excel est déjà réduit (bouton jaune). Clic sur l&#x27;icône Word dans le Dock, puis je dis où je suis (1 s).</p>
 <p class="say">Excel&#x27;s in the Dock now. I click <b>Word</b> in the Dock.</p>
 <p class="say">It&#x27;s open, with no document.</p>
@@ -352,6 +384,10 @@
 <p class="say">First, I rebuild the numbering.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="12:30" id="sec12"><span class="tm">12:30</span><span class="ttl">Word : la liste à plusieurs niveaux</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now I fix the <b>numbering</b>.</p>
+<p class="say">Today it&#x27;s typed by hand, so it breaks when I add a clause.</p>
+<p class="say">I&#x27;ll let Word <b>number the headings</b> itself.</p>
 <p class="note">Clic dans le titre « PART 1. TERMINATION PROVISIONS », en haut de la page 1, sous le tableau.</p>
 <p class="say">I click in <b>Part 1</b>, top of page 1, under the parties table.</p>
 <p class="note">Onglet Home, ligne d&#x27;icônes de paragraphe en haut au milieu : 3e icône après Bullets et Numbering (3 lignes en escalier 1. / a. / i.), « Multilevel List ». Petite flèche &gt; Define New Multilevel List… Si l&#x27;icône n&#x27;apparaît pas, élargis la fenêtre. Si la boîte est réduite, clique sur la flèche en bas à gauche.</p>
@@ -380,6 +416,9 @@
 <p class="say">The typed one is still next to it. Let&#x27;s remove those.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="15:00" id="sec13"><span class="tm">15:00</span><span class="ttl">Word : retirer les numéros tapés</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Each heading now has 2 numbers: Word&#x27;s and the typed one.</p>
+<p class="say">I&#x27;ll <b>remove the typed ones</b> in 3 searches.</p>
 <p class="note">Menu du haut Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Flèche en bas à gauche pour les options. Coche « Use wildcards ».</p>
 <p class="say">Top menu bar: <b>Edit, Find, Advanced Find and Replace</b>.</p>
 <p class="say"><b>Replace tab</b>, at the top.</p>
@@ -416,6 +455,10 @@
 <p class="say">So the bank sees my real changes, not 40 lines of formatting.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="18:00" id="sec14"><span class="tm">18:00</span><span class="ttl">Word : suivi des modifications et tableau</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now the real changes start.</p>
+<p class="say">I turn on <b>Track Changes</b>, so the bank sees them.</p>
+<p class="say">Then I put all my <b>numbers in 1 table</b>, at the top of 1.4.</p>
 <p class="note">Onglet Review &gt; Track Changes (milieu du ruban) : le bouton reste enfoncé.</p>
 <p class="say"><b>Review tab</b>, middle: <b>Track Changes</b> on.</p>
 <p class="say">From here, the bank sees every change.</p>
@@ -450,6 +493,9 @@
 <p class="say">More on that later. <b>KP_Period</b>.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="21:30" id="sec15"><span class="tm">21:30</span><span class="ttl">Word : les signets</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Next, I give each value in the table a <b>name</b>, a bookmark.</p>
+<p class="say">The clauses will use the names, not the numbers.</p>
 <p class="note">Dans la colonne Value, ligne 2 : double-clic sur « 15 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule.</p>
 <p class="say">Each value becomes a <b>bookmark</b>.</p>
 <p class="say">The clauses will point to the table, never to typed numbers.</p>
@@ -468,6 +514,10 @@
 <p class="say">If the bank moves a number, I change it <b>once</b>, here.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="23:30" id="sec16"><span class="tm">23:30</span><span class="ttl">Word : 1.4(a) avec des champs</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now I rewrite the <b>NAV trigger</b>, clause 1.4(a).</p>
+<p class="say">I swap the bank&#x27;s numbers for <b>links to my table</b>.</p>
+<p class="say">Then I change the <b>measure</b>, to take flows out.</p>
 <p class="note">Sous le tableau, dans (a), 1er tiret « One-Month Decline » : sélectionne « 10.0% » et supprime-le.</p>
 <p class="say">Under the table, in <b>(a)</b>, first bullet: One-Month.</p>
 <p class="say">I select the bank&#x27;s <b>10.0%</b> and delete it.</p>
@@ -501,6 +551,8 @@
 <p class="say"><b>5.1</b> shows up in grey. Full stop.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="27:00" id="sec17"><span class="tm">27:00</span><span class="ttl">Word : le nouveau (b) NAV Floor Event</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Next, a <b>new clause</b> for the floor I offered the bank.</p>
 <p class="note">Clic à la fin du dernier paragraphe de (a), après le point. Return. Onglet Home &gt; galerie Styles (à droite) &gt; Heading 3. Tape le titre.</p>
 <p class="say">Now the <b>floor</b>.</p>
 <p class="say">I click at the end of (a). Return.</p>
@@ -519,6 +571,10 @@
 <p class="say"><b>USD 100 million</b>, linked to the table. Full stop.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="28:30" id="sec18"><span class="tm">28:30</span><span class="ttl">D4 : la suspension</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de la phase.</p>
+<p class="say">Phase 4: <b>suspension</b> and <b>key person</b>.</p>
+<p class="say">First, suspension: when the fund stops NAV or redemptions.</p>
+<p class="say">I&#x27;ll compare the bank&#x27;s clause with the offering memorandum.</p>
 <p class="note">Clic dans la fenêtre de l&#x27;OM (à droite). Sélectionne le titre et le texte de 8.1 &gt; onglet Home &gt; Text Highlight Color (surligneur, ruban à gauche) jaune. Pareil pour 9.1 puis 9.2.</p>
 <p class="say">I click in the <b>offering memorandum</b>, on the right.</p>
 <p class="say"><b>Section 8.1</b>: the board can suspend NAV and redemptions.</p>
@@ -559,6 +615,9 @@
 <p class="say">Or accept it. And the fund loses its hedges <b>in a crisis</b>.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="32:00" id="sec19"><span class="tm">32:00</span><span class="ttl">D5 : key person</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Now <b>key person</b>: what happens if the lead manager leaves.</p>
+<p class="say">The question is how long the fund gets to replace them.</p>
 <p class="note">Clic dans la fenêtre de l&#x27;OM, à droite. Surligne la section 10, surtout « thirty (30) to ninety (90) calendar days ».</p>
 <p class="say">Offering memorandum, on the right: <b>section 10</b>, key persons.</p>
 <p class="say">I highlight &quot;<b>thirty to ninety days</b>&quot;.</p>
@@ -586,6 +645,9 @@
 <p class="say">Then the ISDA is stricter than the fund&#x27;s own rules.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="35:00" id="sec20"><span class="tm">35:00</span><span class="ttl">Word : renvois et champs</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">Last drafting step: <b>cross-references</b>.</p>
+<p class="say">I link my new clauses to the right clauses, so they never go out of date.</p>
 <p class="note">Dans (b) NAV Floor Event, clic juste avant le point final, après le champ USD 100,000,000. Supprime le point. Tape :</p>
 <p class="say">The draft has <b>no cross-reference clause</b>.</p>
 <p class="say">So I add references where they&#x27;re needed.</p>
@@ -614,6 +676,9 @@
 <p class="say">Option F9 again to hide them.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="37:30" id="sec21"><span class="tm">37:30</span><span class="ttl">Contrôle final contre le Goal</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Présentation de l&#x27;étape.</p>
+<p class="say">The work is done. Now I <b>check it against my goal</b>.</p>
+<p class="say">Remember the 3 tests from the start.</p>
 <p class="note">Fais défiler jusqu&#x27;au tableau en haut de 1.4. Clique juste après « USD 1 » dans la ligne 5, colonne Value. Supprime le 0 suivant (fn+Delete), tape 2. Ne retape pas toute la valeur : ça effacerait le signet.</p>
 <p class="say">Now I check my <b>3 criteria</b>.</p>
 <p class="say">First: are the references <b>live</b>?</p>
@@ -721,6 +786,10 @@
 <h2>2:00 — Excel : ouvrir le fichier</h2>
 <p><strong>À l'écran :</strong> Bouton jaune en haut à gauche de la fenêtre du Goal pour la réduire. Puis clic sur l'icône Excel dans le Dock, et je dis où je suis (1 s). Word reste réduit. Menu du haut File &gt; Open… &gt; le fichier de VL &gt; Open. Puis Window &gt; Fill. Passe la souris sur les en-têtes de la ligne 5, de B à H.</p>
 <blockquote>
+<p>Phase 1 is in <strong>Excel</strong>.</p>
+<p>I'll open the administrator's <strong>NAV file</strong>.</p>
+<p>It's 3 years of monthly figures for the fund.</p>
+<p>I'll use it to see if the bank's trigger <strong>would have fired</strong>.</p>
 <p>I minimise the Goal with the <strong>yellow button</strong>, top left.</p>
 <p>Now I click <strong>Excel</strong> in the Dock.</p>
 <p>It's open, with no workbook.</p>
@@ -739,6 +808,9 @@
 <h2>2:45 — Excel : les 6 en-têtes</h2>
 <p><strong>À l'écran :</strong> Clic sur la cellule I5 (juste à droite de l'en-tête H5). Tape les 6 en-têtes avec Tab entre chaque : 1M Total | 1M Per share | 3M Total | 3M Per share | 12M Total | 12M Per share. Puis Return.</p>
 <blockquote>
+<p>Next, I build <strong>6 columns</strong> of monthly changes.</p>
+<p>Half on total NAV, half on NAV per share.</p>
+<p>That shows what investors did, and what the manager did.</p>
 <p>I click <strong>cell I5</strong>, right after the Shares header.</p>
 <p>I type <strong>6 headers</strong>, with Tab between each, up to <strong>N5</strong>.</p>
 <p>1, 3 and 12 months. Each one on total NAV, and per share.</p>
@@ -748,6 +820,8 @@
 <h2>3:15 — Excel : les formules 1 mois</h2>
 <p><strong>À l'écran :</strong> Clic sur I7. Tape =G7/G6-1, Return. Clic sur J7. Tape =C7/C6-1, Return. Sélectionne I7:J7 (clic sur I7, Shift+clic sur J7). Double-clic sur le petit carré en bas à droite de J7.</p>
 <blockquote>
+<p>First, the <strong>1-month change</strong>.</p>
+<p>Each cell compares a month with the month before.</p>
 <p>I click <strong>I7</strong>, under "1M Total". That's January 2024.</p>
 <p>I type <strong>G7 over G6, minus 1</strong>.</p>
 <p>That's this month's total NAV against last month. The bank's measure.</p>
@@ -760,6 +834,8 @@
 <h2>4:00 — Excel : 3 et 12 mois</h2>
 <p><strong>À l'écran :</strong> Clic sur K9. Tape =G9/G6-1, Return. Clic sur L9. Tape =C9/C6-1, Return. Sélectionne K9:L9, double-clic sur le petit carré en bas à droite de L9. Clic sur M18. Tape =G18/G6-1, Return. Clic sur N18. Tape =C18/C6-1, Return. Sélectionne M18:N18, double-clic sur le petit carré. Sélectionne I7:N41 (clic I7, Shift+clic N41). Onglet Home (ruban en haut, à gauche) &gt; bouton % &gt; une fois « Increase Decimal ».</p>
 <blockquote>
+<p>Same idea over <strong>3 months</strong> and <strong>12 months</strong>.</p>
+<p>The bank's draft has a trigger for each.</p>
 <p>For 3 months, I start in <strong>K9</strong>. That's March 2024. I need 3 months of history.</p>
 <p>K9 is <strong>G9 over G6, minus 1</strong>. Total NAV.</p>
 <p><strong>L9</strong>, next to it, is <strong>C9 over C6, minus 1</strong>. Per share.</p>
@@ -774,6 +850,8 @@
 <h2>5:00 — Excel : le faux déclenchement</h2>
 <p><strong>À l'écran :</strong> Sélectionne I7:I41. Home &gt; Conditional Formatting (milieu droit du ruban) &gt; Highlight Cells Rules &gt; Less Than… &gt; tape -10% &gt; OK. I20 devient rouge. Sélectionne J7:J41. Même chemin, -10%, OK. Rien ne devient rouge. Clic sur E20 (−17.5). Ici la contrainte mord. Silence 1 seconde.</p>
 <blockquote>
+<p>Now the test. I'll <strong>colour in red</strong> every month below minus 10%.</p>
+<p>Red means the bank's trigger would have fired.</p>
 <p>I select <strong>column I</strong>, I7 to I41. The bank's measure.</p>
 <p>Home tab, middle right: <strong>Conditional Formatting</strong>.</p>
 <p><strong>Highlight Cells Rules, Less Than</strong>.</p>
@@ -808,6 +886,8 @@
 <h2>7:00 — Excel : les pires baisses</h2>
 <p><strong>À l'écran :</strong> Sélectionne J7:J41. Lis « Min » dans la barre d'état en bas à droite : −6.8%. Puis L9:L41 (−7.6%), N18:N41 (−4.8%). Sélectionne K9:K41 (−14.0%), puis M18:M41 (−18.6%).</p>
 <blockquote>
+<p>Next, I find the <strong>worst month</strong> in each column.</p>
+<p>I need it to set my own thresholds.</p>
 <p>Now I need the <strong>worst declines</strong>, adjusted for flows.</p>
 <p>I select <strong>J7 to J41</strong>.</p>
 <p><strong>Status bar</strong>, bottom right: <strong>Minimum, minus 6.8%</strong>. That's 1 month.</p>
@@ -821,6 +901,8 @@
 <h2>7:45 — D2 : les seuils</h2>
 <p><strong>À l'écran :</strong> Clic sur I20. Les doubles se font de tête.</p>
 <blockquote>
+<p>Phase 2: the <strong>thresholds</strong>.</p>
+<p>I'll pick the 3 percentages I send back to the bank.</p>
 <p>Back to <strong>I20</strong>: minus 12.06%.</p>
 <p>The easy fix? Keep the bank's measure, and go to 12%.</p>
 <p>February <strong>still breaches</strong>.</p>
@@ -844,6 +926,8 @@
 <h2>8:45 — D3 : le plancher</h2>
 <p><strong>À l'écran :</strong> Clic sur G41 (141.82). Laisse-le sélectionné pendant le calcul dit à voix haute. Pause. La contrainte mord. Menu du haut File &gt; Save As… &gt; nom « NAV trigger analysis » &gt; Save. Puis bouton jaune en haut à gauche de la fenêtre Excel pour la réduire, AVANT d'ouvrir Word.</p>
 <blockquote>
+<p>Now the <strong>NAV floor</strong>.</p>
+<p>It's a minimum size for the fund. Below it, the bank can terminate.</p>
 <p>With flows taken out, the bank can't see the fund <strong>shrinking</strong>.</p>
 <p>That's a fair credit concern. So I'll give it a <strong>NAV floor</strong>.</p>
 <p>I click <strong>G41</strong>: today's total NAV, <strong>141.8 million</strong>.</p>
@@ -865,6 +949,10 @@
 <h2>10:00 — Word : ouvrir et lire le draft</h2>
 <p><strong>À l'écran :</strong> Excel est déjà réduit (bouton jaune). Clic sur l'icône Word dans le Dock, puis je dis où je suis (1 s). Menu du haut File &gt; Open… &gt; le draft de la banque &gt; Open. Puis File &gt; Open… &gt; l'extrait d'OM &gt; Open. Menu Window &gt; Arrange All. Ne t'arrête pas sur le tableau du haut de la page 1 (ligne « Drafting Status ») : ne le lis pas, ne le surligne pas. Clique dans la fenêtre du draft. Onglet View (ruban du draft) &gt; coche « Navigation Pane ». Dans le volet de gauche, onglet « Headings ». Ne t'attarde pas sur 1.3 Cross Default : c'est pour la task suivante. Clique sur « (a) Net Asset Value (NAV) Trigger Event » dans le volet, puis pointe « this Section 1.4(a) » à la fin du paragraphe « For the avoidance of doubt… ». Clic sur le titre « 1.4 Additional Termination Events ». Montre la galerie Styles à droite de l'onglet Home.</p>
 <blockquote>
+<p>Phase 3 is in <strong>Word</strong>.</p>
+<p>I'll open the <strong>bank's draft</strong> and the <strong>offering memorandum</strong>.</p>
+<p>The draft is the contract I'll mark up.</p>
+<p>The offering memorandum tells me what the fund is allowed to do.</p>
 <p>Excel's in the Dock now. I click <strong>Word</strong> in the Dock.</p>
 <p>It's open, with no document.</p>
 <p>Top menu bar: <strong>File, Open</strong>. The <strong>bank's draft</strong>.</p>
@@ -889,6 +977,9 @@
 <h2>12:30 — Word : la liste à plusieurs niveaux</h2>
 <p><strong>À l'écran :</strong> Clic dans le titre « PART 1. TERMINATION PROVISIONS », en haut de la page 1, sous le tableau. Onglet Home, ligne d'icônes de paragraphe en haut au milieu : 3e icône après Bullets et Numbering (3 lignes en escalier 1. / a. / i.), « Multilevel List ». Petite flèche &gt; Define New Multilevel List… Si l'icône n'apparaît pas, élargis la fenêtre. Si la boîte est réduite, clique sur la flèche en bas à gauche. Level 1 (liste « Level » en haut à gauche). Number style for this level (milieu) : 1, 2, 3. Enter formatting for number : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Link level to style (en haut à droite) : Heading 1. Follow number with : Space. Level 2 : efface « Enter formatting for number ». Include level number from (à droite du style) : Level 1. Tape un point. Number style : 1, 2, 3. Link level to style : Heading 2. Restart list after : Level 1. Follow number with : Space. Level 3 : Number style a, b, c. Enter formatting for number : parenthèse, lettre grise, parenthèse. Link level to style : Heading 3. Restart list after : Level 2. Follow number with : Space. Bouton OK en bas à droite de la boîte.</p>
 <blockquote>
+<p>Now I fix the <strong>numbering</strong>.</p>
+<p>Today it's typed by hand, so it breaks when I add a clause.</p>
+<p>I'll let Word <strong>number the headings</strong> itself.</p>
 <p>I click in <strong>Part 1</strong>, top of page 1, under the parties table.</p>
 <p><strong>Home tab</strong>, top middle. Third icon after Bullets and Numbering: <strong>Multilevel List</strong>.</p>
 <p>I open the arrow. <strong>Define New Multilevel List</strong>.</p>
@@ -913,6 +1004,8 @@
 <h2>15:00 — Word : retirer les numéros tapés</h2>
 <p><strong>À l'écran :</strong> Menu du haut Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Flèche en bas à gauche pour les options. Coche « Use wildcards ». Find what : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Bouton Format (en bas) &gt; Style… &gt; Heading 2 &gt; OK. Replace with : vide. Replace All. Word annonce 6. Bouton « No Formatting » (en bas). Find what : PART [0-9]. (espace final). Format &gt; Style… &gt; Heading 1. Replace All : 2. « No Formatting ». Find what : ([a-z]) (espace final). Format &gt; Style… &gt; Heading 3. Replace All : 3. Bouton Close. SI ÇA RATE : dis « The wildcard search missed some, I'll remove these by hand » et efface les numéros titre par titre. Clic droit sur « PART 2. » (en bas de la page 2) &gt; Set Numbering Value… &gt; Set value to : 5 &gt; OK. Pointe « 1.5 Set-Off » dans le Navigation Pane, à gauche. Clic dans le titre « PART 1. ». Onglet Review &gt; New Comment (à gauche du ruban). Tape le commentaire.</p>
 <blockquote>
+<p>Each heading now has 2 numbers: Word's and the typed one.</p>
+<p>I'll <strong>remove the typed ones</strong> in 3 searches.</p>
 <p>Top menu bar: <strong>Edit, Find, Advanced Find and Replace</strong>.</p>
 <p><strong>Replace tab</strong>, at the top.</p>
 <p>The arrow bottom left opens the options.</p>
@@ -943,6 +1036,9 @@
 <h2>18:00 — Word : suivi des modifications et tableau</h2>
 <p><strong>À l'écran :</strong> Onglet Review &gt; Track Changes (milieu du ruban) : le bouton reste enfoncé. Clic sur « (a) Net Asset Value… » dans le Navigation Pane. Puis clic à la fin de la phrase d'introduction de 1.4 (« …sole Affected Party: »), juste au-dessus de (a). Return. Onglet Insert (ruban) &gt; Table (à gauche) &gt; grille 3 colonnes × 7 lignes. Ligne 1 : Parameter | Value | Bookmark (Tab entre chaque). Ligne 2 : One-Month Decline Percentage | 15% | NAV_1M. Ligne 3 : Three-Month Decline Percentage | 20% | NAV_3M. Ligne 4 : Twelve-Month Decline Percentage | 30% | NAV_12M. Ligne 5 : NAV Floor | USD 100,000,000 | NAV_Floor. Ligne 6 : Suspension Grace Period | thirty (30) calendar days | Susp_Grace. Ligne 7 : Key Person Replacement Period | ninety (90) calendar days | KP_Period.</p>
 <blockquote>
+<p>Now the real changes start.</p>
+<p>I turn on <strong>Track Changes</strong>, so the bank sees them.</p>
+<p>Then I put all my <strong>numbers in 1 table</strong>, at the top of 1.4.</p>
 <p><strong>Review tab</strong>, middle: <strong>Track Changes</strong> on.</p>
 <p>From here, the bank sees every change.</p>
 <p>In the pane, I click <strong>1.4</strong>.</p>
@@ -969,6 +1065,8 @@
 <h2>21:30 — Word : les signets</h2>
 <p><strong>À l'écran :</strong> Dans la colonne Value, ligne 2 : double-clic sur « 15 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule. Menu du haut Insert &gt; Bookmark… &gt; Bookmark name : NAV_1M &gt; Add. Même geste pour chaque valeur de la colonne Value : 20% → NAV_3M ; 30% → NAV_12M ; USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period. Insert &gt; Bookmark… pour montrer les 6 noms, puis Cancel.</p>
 <blockquote>
+<p>Next, I give each value in the table a <strong>name</strong>, a bookmark.</p>
+<p>The clauses will use the names, not the numbers.</p>
 <p>Each value becomes a <strong>bookmark</strong>.</p>
 <p>The clauses will point to the table, never to typed numbers.</p>
 <p>Value column, row 2: I select "<strong>15%</strong>". Just the text.</p>
@@ -985,6 +1083,9 @@
 <h2>23:30 — Word : 1.4(a) avec des champs</h2>
 <p><strong>À l'écran :</strong> Sous le tableau, dans (a), 1er tiret « One-Month Decline » : sélectionne « 10.0% » et supprime-le. Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Bookmark. Insert reference to : Bookmark text. For which bookmark : NAV_1M. Insert. Close. 2e tiret « Three-Month Decline » : sélectionne « 20.0% », supprime, Insert &gt; Cross-reference… &gt; NAV_3M &gt; Insert. 3e tiret : « 30.0% » → NAV_12M. Dans la phrase d'introduction de (a), sélectionne « the Net Asset Value of Party B declines by » et tape à la place : Sélectionne toute la phrase « For the avoidance of doubt, "Net Asset Value"… redemptions. » (dernier paragraphe de (a)) et tape la définition, en 3 morceaux : Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Heading. Insert reference to : Heading number (full context). For which heading : « NAV Reporting and Delivery ». Insert. Close. Tape un point.</p>
 <blockquote>
+<p>Now I rewrite the <strong>NAV trigger</strong>, clause 1.4(a).</p>
+<p>I swap the bank's numbers for <strong>links to my table</strong>.</p>
+<p>Then I change the <strong>measure</strong>, to take flows out.</p>
 <p>Under the table, in <strong>(a)</strong>, first bullet: One-Month.</p>
 <p>I select the bank's <strong>10.0%</strong> and delete it.</p>
 <p>Top menu bar: <strong>Insert, Cross-reference</strong>.</p>
@@ -1014,6 +1115,7 @@
 <h2>27:00 — Word : le nouveau (b) NAV Floor Event</h2>
 <p><strong>À l'écran :</strong> Clic à la fin du dernier paragraphe de (a), après le point. Return. Onglet Home &gt; galerie Styles (à droite) &gt; Heading 3. Tape le titre. Montre le Navigation Pane à gauche. Return. Home &gt; galerie Styles &gt; Normal. Tape le texte : Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; NAV_Floor &gt; Insert &gt; Close. Tape un point.</p>
 <blockquote>
+<p>Next, a <strong>new clause</strong> for the floor I offered the bank.</p>
 <p>Now the <strong>floor</strong>.</p>
 <p>I click at the end of (a). Return.</p>
 <p>Home tab, Styles gallery on the right: <strong>Heading 3</strong>.</p>
@@ -1030,6 +1132,9 @@
 <h2>28:30 — D4 : la suspension</h2>
 <p><strong>À l'écran :</strong> Clic dans la fenêtre de l'OM (à droite). Sélectionne le titre et le texte de 8.1 &gt; onglet Home &gt; Text Highlight Color (surligneur, ruban à gauche) jaune. Pareil pour 9.1 puis 9.2. Retour dans la fenêtre du draft, à gauche. Clic sur (c) dans le Navigation Pane. Pointe la phrase de la banque. Les 4 formules. Sélectionne le paragraphe de la banque sous le titre (c) et supprime-le. Tape (i), (ii), (iii). Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; Susp_Grace &gt; Insert &gt; Close. Tape un point.</p>
 <blockquote>
+<p>Phase 4: <strong>suspension</strong> and <strong>key person</strong>.</p>
+<p>First, suspension: when the fund stops NAV or redemptions.</p>
+<p>I'll compare the bank's clause with the offering memorandum.</p>
 <p>I click in the <strong>offering memorandum</strong>, on the right.</p>
 <p><strong>Section 8.1</strong>: the board can suspend NAV and redemptions.</p>
 <p>I highlight it in <strong>yellow</strong>. Home tab, highlighter.</p>
@@ -1067,6 +1172,8 @@
 <h2>32:00 — D5 : key person</h2>
 <p><strong>À l'écran :</strong> Clic dans la fenêtre de l'OM, à droite. Surligne la section 10, surtout « thirty (30) to ninety (90) calendar days ». Retour dans le draft, à gauche. Clic sur (d) dans le Navigation Pane. Pointe « thirty (30) calendar days » et « sole discretion ». Dans (d), sélectionne « acceptable to Party A in its sole discretion », supprime, tape à la place : Dans (d), sélectionne « thirty (30) calendar days », supprime. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; KP_Period &gt; Insert &gt; Close. Clic à la fin du paragraphe (d), après le point. Tape :</p>
 <blockquote>
+<p>Now <strong>key person</strong>: what happens if the lead manager leaves.</p>
+<p>The question is how long the fund gets to replace them.</p>
 <p>Offering memorandum, on the right: <strong>section 10</strong>, key persons.</p>
 <p>I highlight "<strong>thirty to ninety days</strong>".</p>
 <p>It depends: interim or permanent replacement.</p>
@@ -1091,6 +1198,8 @@
 <h2>35:00 — Word : renvois et champs</h2>
 <p><strong>À l'écran :</strong> Dans (b) NAV Floor Event, clic juste avant le point final, après le champ USD 100,000,000. Supprime le point. Tape : Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Heading &gt; Heading number (full context) &gt; « NAV Reporting and Delivery » &gt; Insert &gt; Close. Tape un point. Dans (c), fin du paragraphe (ii), après le champ « thirty (30) calendar days », avant le point. Supprime le point. Tape : Menu du haut Insert &gt; Cross-reference… &gt; Heading &gt; Heading number (full context) &gt; « Net Asset Value (NAV) Trigger Event » &gt; Insert &gt; Close. Tape la suite : Cmd+A, puis F9 (ou fn+F9). Clic dans le texte pour désélectionner. Option+F9 : les codes de champ s'affichent. Montre-les. Option+F9 à nouveau.</p>
 <blockquote>
+<p>Last drafting step: <strong>cross-references</strong>.</p>
+<p>I link my new clauses to the right clauses, so they never go out of date.</p>
 <p>The draft has <strong>no cross-reference clause</strong>.</p>
 <p>So I add references where they're needed.</p>
 <p>In <strong>(b)</strong>, I click before the final full stop and delete it.</p>
@@ -1115,6 +1224,8 @@
 <h2>37:30 — Contrôle final contre le Goal</h2>
 <p><strong>À l'écran :</strong> Fais défiler jusqu'au tableau en haut de 1.4. Clique juste après « USD 1 » dans la ligne 5, colonne Value. Supprime le 0 suivant (fn+Delete), tape 2. Ne retape pas toute la valeur : ça effacerait le signet. Cmd+A, F9. Clic sur (b) dans le Navigation Pane. Remets 0 à la place du 2 dans la ligne 5. Cmd+A, F9. Navigation Pane : fais-le défiler du haut en bas. Clic sur l'icône Excel dans le Dock (Excel passe devant Word). Montre la colonne J. Puis bouton jaune en haut à gauche d'Excel pour le réduire tout de suite (moins de 30 s). Dans Word, menu du haut File &gt; Save As… &gt; nom « Schedule – Fund mark-up » &gt; File Format : Word Document (.docx) &gt; Save. Bouton jaune en haut à gauche de la fenêtre de l'OM (à droite) pour la réduire. Puis clic dans le draft et menu du haut Window &gt; Fill. Le livrable reste seul à l'écran.</p>
 <blockquote>
+<p>The work is done. Now I <strong>check it against my goal</strong>.</p>
+<p>Remember the 3 tests from the start.</p>
 <p>Now I check my <strong>3 criteria</strong>.</p>
 <p>First: are the references <strong>live</strong>?</p>
 <p>Table, <strong>row 5</strong>, Value column. I change the floor from <strong>100 to 120</strong>.</p>
