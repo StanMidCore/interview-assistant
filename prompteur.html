@@ -176,7 +176,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Accessibility Inspector lancé, fenêtre fermée : son icône est dans le Dock avec un point dessous.</p>
 <p class="note">Finder : TOUTES ses fenêtres fermées (bouton rouge). Pendant l&#x27;enregistrement, tu ouvres les fichiers par File &gt; Open dans l&#x27;app, jamais par le Finder (le reviewer a relevé à 02:21 un Finder fermé sans le dire). Si une fenêtre Finder apparaît quand même : « I close Finder with the red close button, top left of the Finder window. »</p>
 <p class="note">TaskRecorder : colle le Goal exact dans « Task Description », apps « Microsoft Word » et « Microsoft Excel » comme dans l&#x27;idée approuvée. Test micro : la barre verte bouge.</p>
-<p class="note">Draft de la banque : dans 1.4(a), dernier paragraphe, la phrase doit finir par « …as reported by Party B&#x27;s administrator. » (sans « , without adjustment for investor subscriptions or redemptions »). Si l&#x27;input n&#x27;a pas été régénéré, la consigne de l&#x27;étape 1.4(a) couvre le cas.</p>
+<p class="note">Draft de la banque (input régénéré) : dans 1.4(a), le paragraphe « For the avoidance of doubt, &quot;Net Asset Value&quot; in this Section 1.4(a) means… » a disparu en entier. (a) se termine par le 3e tiret « Twelve-Month Decline… ». Aucun mot « subscriptions » ou « redemptions » dans le draft.</p>
 <p class="note">Fichiers d&#x27;entrée renommés sans « generated_inputs_ ». Notifications coupées (Ne pas déranger).</p>
 <p class="note">Excel ouvert SANS classeur, réduit dans le Dock. Barre d&#x27;état : clic droit &gt; coche « Minimum ». Word ouvert SANS document, réduit. Pas de plein écran.</p>
 <p class="note">Mémoire : redémarre le Mac juste avant, aucun navigateur ouvert, Moniteur d&#x27;activité &gt; Mémoire : pression mémoire verte, puis quitte le Moniteur.</p>
@@ -184,7 +184,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Règle pendant tout l&#x27;enregistrement : chaque clic est dit AVANT d&#x27;être fait, avec OÙ (menu du haut, onglet, bouton, cellule exacte, plage, clause, coin de fenêtre, position dans le Dock), QUOI, et POURQUOI. Un auditeur qui ne voit pas l&#x27;écran doit pouvoir refaire la tâche. Clic, puis 1 seconde de pause. Pas de silence de plus de 5 secondes.</p>
 <p class="note">Exemples du reviewer à ne plus faire : « I copied percentage and I select all of the row of this column » → « I copy cell I7 and paste it into cells I8 to I41. » ; « select all the other rows of the column » → « I select cells K10 to K41 » ; « if we click here in the document map, so the second icon » → « At the top of the Navigation Pane, on the left of the screen, I click the second icon, Document Map. »</p>
 <p class="note">Une erreur ? Dis-la, corrige-la, vérifie : « I typed the wrong cell, I&#x27;m fixing it in I7. »</p>
-<p class="note">Horaires calculés large : parole + manipulations, plus 2 min pour chaque section où tu tapes. Fin prévue vers 51:30, marge de 4 min 30 avant 55:59. Repères : Word ouvert à 16:30, phase 4 à 37:45, contrôle à 47:15. À ta dernière prise, Word s&#x27;ouvrait vers 23:00 : Excel doit aller plus vite (formules tapées sans hésiter, pas de recherche à la souris). Si tu es en retard, raccourcis les phrases d&#x27;explication, jamais les où / quoi / pourquoi.</p>
+<p class="note">Horaires calculés large : parole + manipulations, plus 2 min pour chaque section où tu tapes. Fin prévue vers 48:45, marge de 7 min avant 55:59. Repères : Word ouvert à 14:30, phase 4 à 35:00, contrôle à 44:30. À ta dernière prise, Word s&#x27;ouvrait vers 23:00 : Excel doit encore aller plus vite (il est fini à 14:30) (formules tapées sans hésiter, pas de recherche à la souris). Si tu es en retard, raccourcis les phrases d&#x27;explication, jamais les où / quoi / pourquoi.</p>
 </div></section>
 <section class="sec"><h2 class="lh" data-time="0:00" id="sec1"><span class="tm">0:00</span><span class="ttl">Opening (1:30 max)</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Le document Goal seul à l&#x27;écran. Parle avec tes mots. Ne lis pas le Goal mot à mot.</p>
@@ -219,108 +219,80 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Menu du haut Window &gt; Fill.</p>
 <p class="say">Top menu, <b>Window, Fill</b>, so the sheet fills the screen.</p>
 <p class="note">Présentation du fichier, maintenant qu&#x27;il est ouvert.</p>
-<p class="say">The sheet holds the <b>monthly NAV history</b> and the <b>investor flows</b>.</p>
+<p class="say">The sheet holds the fund&#x27;s <b>monthly NAV</b>, from the administrator.</p>
 <p class="say">I&#x27;ll test if the bank&#x27;s trigger <b>would have fired</b>.</p>
 <p class="note">Fais défiler doucement de la ligne 6 à la ligne 41 avec la molette, puis remonte.</p>
 <p class="say">I scroll down with the mouse: <b>row 6</b> is December 2023, <b>row 41</b> November 2026. I scroll back up.</p>
-<p class="note">Passe la souris sur les en-têtes de la ligne 5, de B à H.</p>
-<p class="say">I move my mouse along the headers, in <b>row 5</b>:</p>
-<p class="say li"><span class="dash">–</span> <b>column C</b>, NAV per share,</p>
-<p class="say li"><span class="dash">–</span> <b>columns D and E</b>, subscriptions and redemptions,</p>
-<p class="say li"><span class="dash">–</span> <b>column G</b>, total NAV, in millions.</p>
-<p class="say">The bank&#x27;s trigger runs on <b>total NAV</b>: 10, 20, 30%. Our guide says the same.</p>
+<p class="note">Pointe l&#x27;en-tête G5. Ne commente pas les colonnes D, E, F.</p>
+<p class="say">I point at <b>column G</b>, header in <b>G5</b>: total NAV, in millions.</p>
+<p class="say">The bank&#x27;s trigger runs on that NAV: <b>10, 20, 30%</b>. Our guide says the same.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="3:00" id="sec3"><span class="tm">3:00</span><span class="ttl">Excel : en-têtes et formules 1 mois</span><span class="chev">▸</span></h2><div class="body">
-<p class="say">Next, I add 4 columns of changes, <b>I to L</b>.</p>
-<p class="say">They separate what the investors did from what the manager did.</p>
-<p class="note">Clic sur la cellule I5. Tape les 4 en-têtes avec Tab entre chaque : 1M Total | 1M Per share | 3M Per share | 12M Per share. Puis Return.</p>
-<p class="say">I click cell <b>I5</b>, right of the last header, H5. I type 4 headers, <b>Tab</b> between each:</p>
-<p class="say li"><span class="dash">–</span> <b>I5</b>: 1M Total. <b>J5</b>: 1M Per share.</p>
-<p class="say li"><span class="dash">–</span> <b>K5</b>: 3M Per share. <b>L5</b>: 12M Per share.</p>
+<section class="sec"><h2 class="lh" data-time="2:45" id="sec3"><span class="tm">2:45</span><span class="ttl">Excel : en-têtes et formule 1 mois</span><span class="chev">▸</span></h2><div class="body">
+<p class="say">Next, I add 3 columns of NAV changes, <b>I to K</b>: 1, 3 and 12 months.</p>
+<p class="note">Clic sur la cellule I5. Tape les 3 en-têtes avec Tab entre chaque : 1M | 3M | 12M. Puis Return.</p>
+<p class="say">I click cell <b>I5</b>, right of the last header, H5. I type 3 headers, <b>Tab</b> between each:</p>
+<p class="say li"><span class="dash">–</span> <b>I5</b>: 1M. <b>J5</b>: 3M. <b>K5</b>: 12M.</p>
 <p class="note">Clic sur I7. Tape =G7/G6-1, Return.</p>
 <p class="say">I click cell <b>I7</b>. I type <b>equals G7 divided by G6, minus 1</b>. Return.</p>
-<p class="say">That&#x27;s the 1-month change of total NAV, the bank&#x27;s way.</p>
-<p class="note">Clic sur J7. Tape =C7/C6-1, Return.</p>
-<p class="say">I click cell <b>J7</b>. I type <b>equals C7 divided by C6, minus 1</b>. Return.</p>
-<p class="say">That&#x27;s the 1-month change per share, without flows.</p>
-<p class="note">Sélectionne I7:J7 (clic sur I7, Shift+clic sur J7). Cmd+C.</p>
-<p class="say">I select cells <b>I7 and J7</b>: click I7, Shift-click J7. I copy them, <b>Command C</b>.</p>
-<p class="note">Clic sur I8, Shift+clic sur J41. Cmd+V. Puis Esc pour enlever les pointillés.</p>
-<p class="say">I select cells <b>I8 to J41</b>: click I8, Shift-click J41. I paste, <b>Command V</b>.</p>
-<p class="say">Both formulas now run down to row 41, November 2026.</p>
+<p class="say">That&#x27;s the 1-month change of NAV, the bank&#x27;s measure.</p>
+<p class="note">Clic sur I7, Cmd+C. Clic sur I8, Shift+clic sur I41. Cmd+V. Puis Esc pour enlever les pointillés.</p>
+<p class="say">I copy cell <b>I7</b>, <b>Command C</b>.</p>
+<p class="say">I select cells <b>I8 to I41</b>: click I8, Shift-click I41. I paste, <b>Command V</b>.</p>
+<p class="say">The formula now runs down to row 41, November 2026.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="7:30" id="sec4"><span class="tm">7:30</span><span class="ttl">Excel : 3 et 12 mois par part</span><span class="chev">▸</span></h2><div class="body">
-<p class="say">For 3 and 12 months, I only need the per share measure.</p>
-<p class="note">Clic sur K9. Tape =C9/C6-1, Return.</p>
-<p class="say">I click cell <b>K9</b>. Row 9 is the first month with 3 months behind it.</p>
-<p class="say">I type <b>equals C9 divided by C6, minus 1</b>. Return.</p>
-<p class="note">Clic sur K9, Cmd+C. Clic K10, Shift+clic K41, Cmd+V.</p>
-<p class="say">I copy <b>K9</b>. I select cells <b>K10 to K41</b>: click K10, Shift-click K41. I paste.</p>
-<p class="note">Clic sur L18. Tape =C18/C6-1, Return.</p>
-<p class="say">I click cell <b>L18</b>. Row 18 is 12 months after row 6.</p>
-<p class="say">I type <b>equals C18 divided by C6, minus 1</b>. Return.</p>
-<p class="note">Clic sur L18, Cmd+C. Clic L19, Shift+clic L41, Cmd+V.</p>
-<p class="say">I copy <b>L18</b>. I select cells <b>L19 to L41</b>, and paste.</p>
-<p class="note">Sélectionne I7:L41 (clic I7, Shift+clic L41). Onglet Home (ruban, à gauche) &gt; bouton % &gt; une fois « Increase Decimal ».</p>
-<p class="say">I select cells <b>I7 to L41</b>: click I7, Shift-click L41.</p>
+<section class="sec"><h2 class="lh" data-time="6:30" id="sec4"><span class="tm">6:30</span><span class="ttl">Excel : 3 et 12 mois</span><span class="chev">▸</span></h2><div class="body">
+<p class="say">Same method for the bank&#x27;s 3-month and 12-month triggers.</p>
+<p class="note">Clic sur J9. Tape =G9/G6-1, Return.</p>
+<p class="say">I click cell <b>J9</b>. Row 9 is the first month with 3 months behind it.</p>
+<p class="say">I type <b>equals G9 divided by G6, minus 1</b>. Return.</p>
+<p class="note">Clic sur J9, Cmd+C. Clic J10, Shift+clic J41, Cmd+V.</p>
+<p class="say">I copy <b>J9</b>. I select cells <b>J10 to J41</b>: click J10, Shift-click J41. I paste.</p>
+<p class="note">Clic sur K18. Tape =G18/G6-1, Return.</p>
+<p class="say">I click cell <b>K18</b>. Row 18 is 12 months after row 6.</p>
+<p class="say">I type <b>equals G18 divided by G6, minus 1</b>. Return.</p>
+<p class="note">Clic sur K18, Cmd+C. Clic K19, Shift+clic K41, Cmd+V.</p>
+<p class="say">I copy <b>K18</b>. I select cells <b>K19 to K41</b>, and paste.</p>
+<p class="note">Sélectionne I7:K41 (clic I7, Shift+clic K41). Onglet Home (ruban, à gauche) &gt; bouton % &gt; une fois « Increase Decimal ».</p>
+<p class="say">I select cells <b>I7 to K41</b>: click I7, Shift-click K41.</p>
 <p class="say"><b>Home tab</b>, left of the ribbon: the <b>percent button</b>, then <b>Increase Decimal</b> once.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="11:15" id="sec5"><span class="tm">11:15</span><span class="ttl">Excel : le faux déclenchement</span><span class="chev">▸</span></h2><div class="body">
-<p class="say">Now the real test: would the bank&#x27;s 10% trigger have fired?</p>
+<section class="sec"><h2 class="lh" data-time="10:30" id="sec5"><span class="tm">10:30</span><span class="ttl">Excel : le déclenchement et les pires baisses</span><span class="chev">▸</span></h2><div class="body">
+<p class="say">Now the real test: would the bank&#x27;s triggers have fired?</p>
 <p class="note">Sélectionne I7:I41 (clic I7, Shift+clic I41). Lis « Minimum » dans la barre d&#x27;état en bas à droite : −12.1%.</p>
-<p class="say">I select cells <b>I7 to I41</b>: the bank&#x27;s measure, total NAV.</p>
+<p class="say">I select cells <b>I7 to I41</b>, 1 month.</p>
 <p class="say">I look at the <b>status bar</b>, bottom right of the Excel window: <b>minimum, minus 12.1%</b>.</p>
-<p class="say">Below minus 10%: the bank&#x27;s trigger fires.</p>
 <p class="note">Fais défiler jusqu&#x27;à la ligne 20 et clique sur I20.</p>
 <p class="say">I scroll down to row 20. I click cell <b>I20</b>, February 2025: <b>minus 12.1%</b>.</p>
-<p class="note">Clic sur J20 (−1.90%).</p>
-<p class="say">I click cell <b>J20</b>, same month, per share: only <b>minus 1.90%</b>.</p>
-<p class="note">Clic sur E20 (−17.5).</p>
-<p class="say">Why the gap? I click cell <b>E20</b>, redemptions: <b>17.5 million</b> out.</p>
-<p class="say">It&#x27;s <b>investors leaving</b>, not a loss.</p>
-<p class="say">So the bank&#x27;s trigger would have terminated us for a redemption.</p>
+<p class="say">Below 10%: the bank&#x27;s 1-month trigger <b>would have fired</b>.</p>
+<p class="say">The bank could have closed all our hedges.</p>
 <p class="note">Ici la contrainte mord. Silence 1 seconde.</p>
+<p class="note">Sélectionne J9:J41 : −14.0%. Puis K18:K41 : −18.6%.</p>
+<p class="say">I select cells <b>J9 to J41</b>, 3 months. Status bar: <b>minus 14.0%</b>. Under 20.</p>
+<p class="say">I select cells <b>K18 to K41</b>, 12 months: <b>minus 18.6%</b>. Under 30.</p>
+<p class="say">So only the <b>1-month</b> trigger is a problem.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="12:30" id="sec6"><span class="tm">12:30</span><span class="ttl">D1 : quelle VL mesure le trigger</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Les 4 formules. Lentement. La souris reste sur J20.</p>
-<p class="say">I&#x27;ve got <b>2 options</b>:</p>
-<p class="say num"><span class="n">1.</span> <b>Total NAV</b>, like the bank.</p>
-<p class="say num"><span class="n">2.</span> <b>NAV per share</b>.</p>
-<p class="say"><b>What decides it</b> is the gate: <b>15% a month</b>, section 9.1 of the offering memorandum.</p>
-<p class="note">L&#x27;OM n&#x27;est pas ouvert : cite simplement la section 9.1, sans l&#x27;ouvrir.</p>
-<p class="say">On total NAV, investors alone can trip a 10% trigger.</p>
-<p class="say">Per share ignores flows. It shows only the manager&#x27;s performance.</p>
-<p class="say"><b>So I&#x27;m going with</b> <b>NAV per share</b>.</p>
-<p class="say"><b>A less experienced lawyer</b> would keep total NAV. It matches the guide.</p>
-<p class="say">Then our own investors could terminate the hedges.</p>
-</div></section>
-<section class="sec"><h2 class="lh" data-time="13:15" id="sec7"><span class="tm">13:15</span><span class="ttl">Excel : les pires baisses</span><span class="chev">▸</span></h2><div class="body">
-<p class="say">Before I choose my levels, I need the worst falls, per share.</p>
-<p class="note">Sélectionne J7:J41. Lis « Minimum » dans la barre d&#x27;état : −6.8%. Puis K9:K41 (−7.6%), L18:L41 (−4.8%).</p>
-<p class="say">I select cells <b>J7 to J41</b>, 1 month per share. <b>Status bar</b>, bottom right: <b>minus 6.8%</b>.</p>
-<p class="say">I select cells <b>K9 to K41</b>, 3 months: <b>minus 7.6%</b>.</p>
-<p class="say">I select cells <b>L18 to L41</b>, 12 months: <b>minus 4.8%</b>.</p>
-<p class="say">Those are my reference points for the thresholds.</p>
-</div></section>
-<section class="sec"><h2 class="lh" data-time="13:45" id="sec8"><span class="tm">13:45</span><span class="ttl">D2 : les seuils</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="11:30" id="sec6"><span class="tm">11:30</span><span class="ttl">D2 : les seuils</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Présentation de la phase.</p>
 <p class="say">Phase 2: the <b>thresholds</b> and the <b>floor</b>.</p>
-<p class="note">Les doubles se font de tête.</p>
+<p class="note">Les calculs se font de tête.</p>
 <p class="say"><b>3 options</b>:</p>
 <p class="say num"><span class="n">1.</span> Keep <b>10, 20, 30</b>.</p>
-<p class="say num"><span class="n">2.</span> Ask for <b>more everywhere</b>.</p>
-<p class="say num"><span class="n">3.</span> Set a <b>rule</b> from the data.</p>
-<p class="say"><b>What decides it</b> is the margin. 10% leaves barely <b>3 points</b> above minus 6.8.</p>
-<p class="say"><b>So I&#x27;m going with</b> a rule: <b>twice the worst</b>, rounded up to 5.</p>
-<p class="say">Twice 6.8 is 13.6: <b>15%</b> on 1 month. The bank&#x27;s <b>20 and 30</b> already cover the rest.</p>
-<p class="say"><b>A less experienced lawyer</b> would ask for more everywhere. The bank would say no.</p>
+<p class="say num"><span class="n">2.</span> Ask for <b>twice the worst</b> everywhere: <b>25, 30, 40</b>.</p>
+<p class="say num"><span class="n">3.</span> A <b>rule</b>: worst decline <b>plus 5 points</b>, rounded up to 5.</p>
+<p class="say"><b>What decides it</b> is the margin, and what the bank can accept.</p>
+<p class="say">10% fails on our own history. Twice the worst asks too much.</p>
+<p class="say"><b>So I&#x27;m going with</b> the rule: 12.1 plus 5 gives <b>20%</b> on 1 month.</p>
+<p class="say">On 3 months, 14 plus 5 is 19: the bank&#x27;s <b>20</b> stays. 12 months: its <b>30</b> stays.</p>
+<p class="say">I change <b>1 number</b> only.</p>
+<p class="say"><b>A less experienced lawyer</b> would keep 10%. It matches the guide.</p>
+<p class="say">February 2025 would have ended our hedges.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="14:30" id="sec9"><span class="tm">14:30</span><span class="ttl">D3 : le plancher</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="12:45" id="sec7"><span class="tm">12:45</span><span class="ttl">D3 : le plancher</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Clic sur G41 (141.82). Laisse-le sélectionné pendant le calcul dit à voix haute.</p>
-<p class="say">Per share, the bank can&#x27;t see the fund shrink. So I offer a <b>floor</b>.</p>
-<p class="say">I click cell <b>G41</b>, total NAV, last row: today, <b>141.8 million</b>.</p>
+<p class="say">At 20%, the bank loses its early warning. So I offer a <b>floor</b> in exchange.</p>
+<p class="say">I click cell <b>G41</b>, last row: today&#x27;s NAV, <b>141.8 million</b>.</p>
 <p class="say"><b>3 options</b>: <b>120</b>, <b>100</b>, or <b>75 million</b>.</p>
-<p class="say"><b>What decides it</b> is the gate. 1 gated month takes 15%: <b>120.5</b> left.</p>
+<p class="say"><b>What decides it</b> is the gate in section 9.1: 15% a month. 1 gated month leaves <b>120.5</b>.</p>
 <p class="say">With a small loss, we&#x27;re <b>under 120</b>.</p>
 <p class="note">Pause. La contrainte mord.</p>
 <p class="say">So <b>120 fails</b> after 1 lawful month. 100 survives <b>2 months</b>. 75 protects nothing.</p>
@@ -332,7 +304,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say">Top menu, <b>File, Close</b>: the workbook closes, Excel stays open.</p>
 <p class="say">I minimise Excel: <b>yellow button</b>, top left of the Excel window.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="16:30" id="sec10"><span class="tm">16:30</span><span class="ttl">Word : ouvrir et lire le draft</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="14:30" id="sec8"><span class="tm">14:30</span><span class="ttl">Word : ouvrir et lire le draft</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Annonce de la phase : 1 phrase, puis tu ouvres le document.</p>
 <p class="say">Phase 3 is in <b>Word</b>.</p>
 <p class="note">Clic sur l&#x27;icône Word dans le Dock.</p>
@@ -357,7 +329,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say"><b>Home tab</b>: the <b>Styles gallery</b>, on the right of the ribbon, says <b>Heading 2</b>.</p>
 <p class="say">So I can make Word number the headings by style.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="18:30" id="sec11"><span class="tm">18:30</span><span class="ttl">Word : la liste à plusieurs niveaux</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="16:30" id="sec9"><span class="tm">16:30</span><span class="ttl">Word : la liste à plusieurs niveaux</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">Now I make Word number the headings itself.</p>
 <p class="say">That way, adding a sub-clause never breaks the numbers.</p>
 <p class="note">Clic dans le titre « PART 1. TERMINATION PROVISIONS », en haut de la page 1, sous le tableau.</p>
@@ -376,7 +348,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say"><b>OK</b>, bottom right of the dialog. Word numbers every heading now.</p>
 <p class="say">The typed numbers remain, next to Word&#x27;s numbers.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="21:00" id="sec12"><span class="tm">21:00</span><span class="ttl">Word : retirer les numéros tapés</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="19:15" id="sec10"><span class="tm">19:15</span><span class="ttl">Word : retirer les numéros tapés</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">Each heading now has 2 numbers. I remove the typed ones.</p>
 <p class="note">Menu du haut Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Flèche en bas à gauche pour les options. Coche « Use wildcards ».</p>
 <p class="say">Top menu, <b>Edit, Find, Advanced Find and Replace</b>. I click the <b>Replace</b> tab.</p>
@@ -398,7 +370,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say">In the Document Map: <b>1.1 to 1.5</b>, no gap. <b>Set-Off is 1.5 now</b>.</p>
 <p class="say">A typed &quot;1.6&quot; would be wrong. So I&#x27;ll use <b>cross-references</b>.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="23:45" id="sec13"><span class="tm">23:45</span><span class="ttl">Word : suivi des modifications et tableau</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="21:45" id="sec11"><span class="tm">21:45</span><span class="ttl">Word : suivi des modifications et tableau</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">Now my real changes start, so the bank must see them.</p>
 <p class="note">Onglet Review &gt; Track Changes (milieu du ruban) : le bouton reste enfoncé.</p>
 <p class="say"><b>Review tab</b>, middle of the ribbon: I switch <b>Track Changes</b> on.</p>
@@ -413,8 +385,8 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say">I type each row, <b>Tab</b> between cells.</p>
 <p class="note">Ligne 1 : Parameter | Value | Bookmark</p>
 <p class="say li"><span class="dash">–</span> Row 1, headers: <b>Parameter, Value, Bookmark</b>.</p>
-<p class="note">Ligne 2 : One-Month Decline Percentage | 15% | NAV_1M</p>
-<p class="say li"><span class="dash">–</span> Row 2: <b>One-Month Decline</b>, <b>15%</b>, from my rule in Excel.</p>
+<p class="note">Ligne 2 : One-Month Decline Percentage | 20% | NAV_1M</p>
+<p class="say li"><span class="dash">–</span> Row 2: <b>One-Month Decline</b>, <b>20%</b>, from my rule in Excel.</p>
 <p class="note">Pas de ligne pour 20% et 30% : ce sont les chiffres de la banque, inchangés.</p>
 <p class="note">Ligne 3 : NAV Floor | USD 100,000,000 | NAV_Floor</p>
 <p class="say li"><span class="dash">–</span> Row 3: <b>NAV Floor</b>, <b>100 million</b>, tested in Excel.</p>
@@ -423,11 +395,11 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Ligne 5 : Key Person Replacement Period | ninety (90) calendar days | KP_Period</p>
 <p class="say li"><span class="dash">–</span> Row 5: <b>Key Person period</b>, <b>90 days</b>. Same.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="29:00" id="sec14"><span class="tm">29:00</span><span class="ttl">Word : les signets</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="27:00" id="sec12"><span class="tm">27:00</span><span class="ttl">Word : les signets</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">Now I give each value a name: a <b>bookmark</b>.</p>
 <p class="say">The clauses will use the names, not typed numbers.</p>
-<p class="note">Dans la colonne Value, ligne 2 : double-clic sur « 15 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule.</p>
-<p class="say">In the <b>Value column</b>, row 2, I double-click <b>15</b>. <b>Shift and right arrow</b> add the % sign.</p>
+<p class="note">Dans la colonne Value, ligne 2 : double-clic sur « 20 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule.</p>
+<p class="say">In the <b>Value column</b>, row 2, I double-click <b>20</b>. <b>Shift and right arrow</b> add the % sign.</p>
 <p class="say">Not the end of the cell, or the bookmark breaks.</p>
 <p class="note">Menu du haut Insert &gt; Bookmark… &gt; Bookmark name : NAV_1M &gt; Add.</p>
 <p class="say">Top menu, <b>Insert, Bookmark</b>. In <b>Bookmark name</b>, I type <b>NAV_1M</b>. <b>Add</b>.</p>
@@ -438,23 +410,18 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say li"><span class="dash">–</span> row 5, I select <b>ninety calendar days</b>. <b>Insert, Bookmark</b>: <b>KP_Period</b>. Add.</p>
 <p class="say">If the bank moves a number, I change it <b>once</b>.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="30:45" id="sec15"><span class="tm">30:45</span><span class="ttl">Word : 1.4(a) et le nouveau (b) NAV Floor</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="29:00" id="sec13"><span class="tm">29:00</span><span class="ttl">Word : 1.4(a) et le nouveau (b) NAV Floor</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">Now I rewrite the NAV trigger itself, clause <b>1.4(a)</b>.</p>
-<p class="say">2 changes: link the 15% to my table, and switch to NAV per share.</p>
+<p class="say">I link the 1-month threshold to my table.</p>
 <p class="note">Sous le tableau, dans (a), 1er tiret « One-Month Decline » : sélectionne « 10.0% » et supprime-le (Delete).</p>
 <p class="say">Under the table, in <b>1.4(a)</b>, first dash, <b>One-Month Decline</b>.</p>
 <p class="say">I select the bank&#x27;s &quot;<b>10.0%</b>&quot; and press <b>Delete</b>.</p>
 <p class="note">Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Bookmark. Insert reference to : Bookmark text. For which bookmark : NAV_1M. Insert. Close.</p>
 <p class="say">Top menu, <b>Insert, Cross-reference</b>. <b>Reference type</b>: <b>Bookmark</b>. <b>Insert reference to</b>: <b>Bookmark text</b>.</p>
 <p class="say">In the list, I click <b>NAV_1M</b>. <b>Insert</b>, then <b>Close</b>.</p>
-<p class="say"><b>15%</b> appears with a grey background: a field. If the table changes, the clause follows.</p>
+<p class="say"><b>20%</b> appears with a grey background: a field. If the table changes, the clause follows.</p>
 <p class="note">Ne touche pas aux 2e et 3e tirets (20.0% et 30.0%).</p>
 <p class="say">I leave the 20% and 30% dashes: the bank&#x27;s figures stay.</p>
-<p class="note">DÉFINITION, dernier paragraphe de (a) (« For the avoidance of doubt, &quot;Net Asset Value&quot; in this Section 1.4(a) means the aggregate net asset value… »). Sélectionne seulement « aggregate net asset value of Party B across all classes of shares » et tape à la place le texte vert. Si le draft contient encore « , without adjustment for investor subscriptions or redemptions », sélectionne-le aussi jusqu&#x27;avant le point final.</p>
-<p class="say">Last paragraph of (a): the bank defines Net Asset Value as <b>aggregate</b> NAV. That&#x27;s total NAV.</p>
-<p class="say">I select &quot;<b>aggregate net asset value of Party B across all classes of shares</b>&quot;. I type instead:</p>
-<p class="type">net asset value per share of Party B</p>
-<p class="say">Now every &quot;Net Asset Value&quot; in 1.4(a) means <b>NAV per share</b>. The 3 dashes follow.</p>
 <p class="note">Nouveau (b) NAV Floor Event : la clause qui applique le plancher (demande du reviewer).</p>
 <p class="say">Next, the floor. The table holds the number. Now a <b>clause applies it</b>.</p>
 <p class="note">Clic à la fin du dernier paragraphe de (a), après le point. Return. Onglet Home &gt; galerie Styles (à droite) &gt; Heading 3. Tape le titre.</p>
@@ -473,7 +440,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say"><b>USD 100,000,000</b> comes from the table. I type a full stop.</p>
 <p class="say">The bank gets its protection. And a gated month can&#x27;t break it.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="37:45" id="sec16"><span class="tm">37:45</span><span class="ttl">D4 : suspension et key person, contre l&#x27;OM</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="35:00" id="sec14"><span class="tm">35:00</span><span class="ttl">D4 : suspension et key person, contre l&#x27;OM</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Présentation de la phase.</p>
 <p class="say">Phase 4: <b>suspension</b> and <b>key person</b>, checked against the offering memorandum.</p>
 <p class="note">Clic sur (c) dans le Document Map. Pointe « immediate », « gate, side pocket » et « regardless of duration ».</p>
@@ -506,7 +473,8 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Dans (c), sélectionne le mot « immediate » et son espace. Delete.</p>
 <p class="say">In (c), first line, I select the word &quot;<b>immediate</b>&quot;. <b>Delete</b>.</p>
 <p class="note">Sélectionne depuis « for any reason whatsoever » jusqu&#x27;à « regardless of duration. » inclus (fin du paragraphe). Tape :</p>
-<p class="say">I select from &quot;<b>for any reason whatsoever</b>&quot; to the end, &quot;<b>regardless of duration</b>&quot;. I type:</p>
+<p class="say">I select from &quot;<b>for any reason whatsoever</b>&quot;.</p>
+<p class="say">To the end, &quot;<b>regardless of duration</b>&quot;. I type:</p>
 <p class="type">for more than</p>
 <p class="note">Tape une espace. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; Susp_Grace &gt; Insert &gt; Close. Puis tape la suite :</p>
 <p class="say">Top menu, <b>Insert, Cross-reference</b>, <b>Bookmark text</b>, <b>Susp_Grace</b>. Insert, Close. <b>30 days</b>, from the table.</p>
@@ -515,7 +483,8 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="type">applied in accordance with Sections 9.1 and 9.2 of Party B&#x27;s Offering Memorandum.</p>
 <p class="note">Clic sur (d) dans le Document Map. Pointe « thirty (30) calendar days » et « sole discretion ».</p>
 <p class="say">Now <b>key person</b>. In the Document Map, I click <b>(d)</b>.</p>
-<p class="say">The bank wants <b>30 days</b>, and a replacement approved in <b>its sole discretion</b>.</p>
+<p class="say">The bank wants <b>30 days</b>.</p>
+<p class="say">And a replacement approved in <b>its sole discretion</b>.</p>
 <p class="say"><b>3 options</b>: <b>30</b>, <b>60</b> or <b>90 days</b>.</p>
 <p class="say"><b>What decides it</b> is section 10: a permanent replacement takes <b>90 days</b>.</p>
 <p class="say"><b>So I&#x27;m going with 90</b>, approved by the fund&#x27;s board.</p>
@@ -527,7 +496,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say"><b>Insert, Cross-reference</b>, <b>Bookmark text</b>, <b>KP_Period</b>. Insert, Close. <b>90 days</b>.</p>
 <p class="say"><b>A less experienced lawyer</b> would take 30. The ISDA would be stricter than the fund.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="47:15" id="sec17"><span class="tm">47:15</span><span class="ttl">Contrôle final : renvois à l&#x27;écran</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="44:30" id="sec15"><span class="tm">44:30</span><span class="ttl">Contrôle final : renvois à l&#x27;écran</span><span class="chev">▸</span></h2><div class="body">
 <p class="say">The drafting is done. Now I test it against my <b>3 checks</b>.</p>
 <p class="note">CONTRÔLE DES RENVOIS (le reviewer : « the cross-reference check isn&#x27;t shown on camera »). Dis-le clairement.</p>
 <p class="say"><b>Check 1, the cross-references.</b> I&#x27;ll prove they update by themselves.</p>
@@ -541,13 +510,12 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">Remonte au tableau, remets 0 à la place du 2 dans la ligne 3. Cmd+A, F9. Reviens sur (b).</p>
 <p class="say">I scroll back to the table, row 3. I put the 0 back: <b>100 million</b>. <b>Command A</b>, <b>F9</b>.</p>
 <p class="say"><b>(b)</b> says <b>USD 100,000,000</b> again.</p>
-<p class="note">Menu du haut Edit &gt; Find &gt; Find… : la case de recherche est en haut du volet de gauche. Tape « regardless » : 0 résultat. Puis « aggregate » : 0 résultat.</p>
+<p class="note">Menu du haut Edit &gt; Find &gt; Find… : la case de recherche est en haut du volet de gauche. Tape « regardless » : 0 résultat.</p>
 <p class="say">Top menu, <b>Edit, Find, Find</b>. The search box is at the top of the left pane.</p>
 <p class="say">I type &quot;<b>regardless</b>&quot;: <b>no results</b>. The suspension clause is fixed.</p>
-<p class="say">I type &quot;<b>aggregate</b>&quot;: <b>no results</b>. The total NAV definition is gone.</p>
 <p class="note">Clique sur la 2e icône (Document Map) en haut du volet de gauche. Fais défiler le Document Map du haut en bas.</p>
 <p class="say">I click the <b>Document Map</b> icon again, top of the left pane. I scroll it, top to bottom: <b>(a) to (d), 1.1 to 1.5</b>, no gap.</p>
-<p class="say"><b>Check 2</b>: Excel&#x27;s worst month, <b>minus 6.8%</b>, never reaches 15%.</p>
+<p class="say"><b>Check 2</b>: Excel&#x27;s worst month, <b>minus 12.1%</b>, stays under 20%.</p>
 <p class="say"><b>Check 3</b>: 1 gated month leaves <b>120.5 million</b>. Well above 100.</p>
 <p class="note">Dans Word, menu du haut File &gt; Save As… &gt; nom « Schedule – Fund mark-up » &gt; File Format : Word Document (.docx) &gt; Save.</p>
 <p class="say">Top menu, <b>File, Save As</b>. Name: &quot;<b>Schedule, Fund mark-up</b>&quot;.</p>
@@ -555,7 +523,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="note">L&#x27;OM est déjà réduit. Menu du haut Window &gt; Fill sur le draft. Le livrable reste seul à l&#x27;écran.</p>
 <p class="say">Top menu, <b>Window, Fill</b>: my deliverable, alone on screen.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="50:15" id="sec18"><span class="tm">50:15</span><span class="ttl">Épilogue (3 min max)</span><span class="chev">▸</span></h2><div class="body">
+<section class="sec"><h2 class="lh" data-time="47:30" id="sec16"><span class="tm">47:30</span><span class="ttl">Épilogue (3 min max)</span><span class="chev">▸</span></h2><div class="body">
 <p class="note">Le Schedule annoté reste ouvert, seul à l&#x27;écran (OM et Excel réduits). Ne touche plus à rien. Dis-le avec tes mots, plus lentement.</p>
 <p class="note">1. Ce que j&#x27;ai vérifié, et ses limites</p>
 <p class="say"><b>First, what I checked.</b></p>
@@ -563,14 +531,14 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say">No threshold hit in <b>36 months</b>.</p>
 <p class="say"><b>The limit</b>: 36 months is short. No real crisis happened.</p>
 <p class="note">2. La décision clé</p>
-<p class="say"><b>The key decision</b> was the measure, not the numbers.</p>
+<p class="say"><b>The key decision</b> was the 1-month threshold.</p>
 <p class="say">The bank&#x27;s 10% matched our guide. So it looked fine.</p>
-<p class="say">But on <b>total NAV</b>, 1 redemption month would have fired it.</p>
+<p class="say">But <b>February 2025</b> would have fired it.</p>
 <p class="note">3. Le moment difficile</p>
 <p class="say"><b>The hardest moment</b> was the floor.</p>
 <p class="say">120 looked reasonable. It failed after <b>1 gated month</b>. So 100.</p>
 <p class="note">4. Les faiblesses</p>
-<p class="say"><b>Weaknesses</b>: per share hides a fund that <b>shrinks</b>.</p>
+<p class="say"><b>Weaknesses</b>: a full gated month uses <b>15</b> of my <b>20 points</b>.</p>
 <p class="say"><b>30 days</b> of suspension may be too short in a real crisis.</p>
 <p class="say">And <b>90 days</b> may come back at 60.</p>
 <p class="note">5. Le principe</p>
@@ -579,10 +547,10 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p class="say">Test it on the <b>fund&#x27;s own numbers</b> first.</p>
 <p class="note">Fin de l&#x27;épilogue. SEULEMENT MAINTENANT : fais revenir TaskRecorder et clique Stop. Dock et horloge visibles jusqu&#x27;au bout.</p>
 </div></section>
-<section class="sec"><h2 class="lh" data-time="Après" id="sec19"><span class="tm">Après</span><span class="ttl">Vérifications avant de soumettre</span><span class="chev">▸</span></h2><div class="body">
-<p class="note">Ouvre le livrable « Schedule – Fund mark-up.docx » et vérifie : (b) NAV Floor Event avec USD 100,000,000 ; (c) sans « immediate » ni « regardless of duration », avec la grâce de 30 jours et l&#x27;exclusion gate / side pocket (9.1 et 9.2) ; définition « net asset value per share of Party B » à la place de « aggregate net asset value… » ; (d) 90 jours et « approved by the board of directors ».</p>
+<section class="sec"><h2 class="lh" data-time="Après" id="sec17"><span class="tm">Après</span><span class="ttl">Vérifications avant de soumettre</span><span class="chev">▸</span></h2><div class="body">
+<p class="note">Ouvre le livrable « Schedule – Fund mark-up.docx » et vérifie : (b) NAV Floor Event avec USD 100,000,000 ; (c) sans « immediate » ni « regardless of duration », avec la grâce de 30 jours et l&#x27;exclusion gate / side pocket (9.1 et 9.2) ; (a) avec le champ 20 % sur le 1er tiret, 20 % et 30 % de la banque inchangés ; (d) 90 jours et « approved by the board of directors ».</p>
 <p class="note">Review &gt; Track Changes : l&#x27;auteur des modifications est « Fund Counsel », jamais ton nom.</p>
-<p class="note">METADATA (le reviewer : février 2025 −1,80 % dans la Metadata, −1,90 % dans le tableur) : reprends les chiffres EXACTS du tableur. Février 2025 : total NAV −12.1 % (I20), NAV per share −1.90 % (J20), rachats 17.5 M (E20). Pires baisses par part : −6.8 % (1M), −7.6 % (3M), −4.8 % (12M). NAV actuelle 141.82 M (G41). Seuils 15 / 20 / 30 %, plancher USD 100,000,000, grâce suspension 30 jours, key person 90 jours.</p>
+<p class="note">METADATA : reprends les chiffres EXACTS du tableur. Pires baisses de la VL : −12.06 % sur 1 mois (I20, février 2025), −14.00 % sur 3 mois (J27, septembre 2025), −18.58 % sur 12 mois (K28, octobre 2025). NAV actuelle 141.82 M (G41). Seuils 20 / 20 / 30 %, plancher USD 100,000,000 (1 mois de gate : 120.5 M), grâce suspension 30 jours, key person 90 jours. Plus aucune mention de VL par part, de souscriptions ni de rachats.</p>
 <p class="note">Réécoute 3 passages (début, milieu, fin) : on comprend où et pourquoi sans voir l&#x27;écran ? Aucun « this / here / there » sans nom ? Le Goal est réduit dès la fin de l&#x27;opening ?</p>
 <p class="note">Durée totale entre 15:00 et 55:59. Frappe au clavier moins de 25 % de la vidéo, aucun bloc de frappe de plus de 45 secondes.</p>
 <p class="note">Raccourcis : Cmd+A, F9, Shift+clic, Shift+flèche, fn+Delete, Tab seulement (annoncés à voix haute). Moins de 10.</p>
@@ -594,7 +562,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <h2>Mode d'emploi</h2>
 <p>Ce script n'est pas à lire. Il sert à savoir ce que tu dis, pourquoi et à quel moment. Chaque segment a deux parties : <strong>À l'écran</strong> (les gestes) et le texte parlé en anglais (en citation), avec les textes tapés en code.</p>
 <p><strong>Le ton.</strong> Un senior qui travaille devant un collègue. Anglais simple, phrases de 12 mots maximum, une idée par ligne, contractions (I'm, it's, doesn't). Les mots en gras sont les mots clés à appuyer. Tu peux hésiter ou dire « let me check that ». Ce qui est sanctionné, c'est le silence et la lecture.</p>
-<p><strong>Le rythme.</strong> Environ 51 minutes, calculées large, 2 min ajoutées par section de frappe (parole + manipulations). Intro et épilogue 2 minutes maximum chacun. Excel en un bloc d’environ 15 minutes (1:30–16:30), décisions D1 à D3 comprises. Ne lis jamais une colonne ou une clause en entier : résume en une phrase pendant que tu surlignes.</p>
+<p><strong>Le rythme.</strong> Environ 49 minutes, calculées large, 2 min ajoutées par section de frappe (parole + manipulations). Intro et épilogue 2 minutes maximum chacun. Excel en un bloc d’environ 13 minutes (1:30–14:30), décisions D1 à D3 comprises. Ne lis jamais une colonne ou une clause en entier : résume en une phrase pendant que tu surlignes.</p>
 <p><strong>La règle où / quoi / pourquoi.</strong> Chaque clic se dit avec l'endroit (onglet, bouton, cellule, clause, gauche ou droite de l'écran), l'action, et la raison ou la source de chaque valeur au moment où tu la tapes. Jamais « here », « this » ou « as we mentioned » sans nommer. Clic, puis 1 seconde de pause. Pas de silence de plus de 5 secondes.</p>
 <p><strong>Les quatre formules</strong>, pour chaque décision :</p>
 <ol>
@@ -658,113 +626,64 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 </p>
 </blockquote>
 <h2>1:30 — Excel : ouvrir le fichier</h2>
-<p><strong>À l'écran :</strong> Annonce de la phase : 1 phrase, puis tu ouvres le fichier. Clic sur l'icône Excel dans le Dock. Word reste réduit. Menu du haut File &gt; Open… &gt; le fichier de VL &gt; Open. Pas de Finder. Menu du haut Window &gt; Fill. Fais défiler doucement de la ligne 6 à la ligne 41 avec la molette, puis remonte. Passe la souris sur les en-têtes de la ligne 5, de B à H.</p>
+<p><strong>À l'écran :</strong> Annonce de la phase : 1 phrase, puis tu ouvres le fichier. Clic sur l'icône Excel dans le Dock. Word reste réduit. Menu du haut File &gt; Open… &gt; le fichier de VL &gt; Open. Pas de Finder. Menu du haut Window &gt; Fill. Fais défiler doucement de la ligne 6 à la ligne 41 avec la molette, puis remonte. Pointe l'en-tête G5. Ne commente pas les colonnes D, E, F.</p>
 <blockquote>
 <p>Phase 1 is in <strong>Excel</strong>.</p>
 <p>I click the <strong>Excel icon</strong>, in the Dock at the bottom.</p>
 <p>Top menu, <strong>File, Open</strong>. I pick the <strong>NAV History</strong> file, then <strong>Open</strong>.</p>
 <p>Top menu, <strong>Window, Fill</strong>, so the sheet fills the screen.</p>
-<p>The sheet holds the <strong>monthly NAV history</strong> and the <strong>investor flows</strong>.</p>
+<p>The sheet holds the fund's <strong>monthly NAV</strong>, from the administrator.</p>
 <p>I'll test if the bank's trigger <strong>would have fired</strong>.</p>
 <p>I scroll down with the mouse: <strong>row 6</strong> is December 2023, <strong>row 41</strong> November 2026. I scroll back up.</p>
-<p>I move my mouse along the headers, in <strong>row 5</strong>:</p>
-<ul>
-<li>
-<p><strong>column C</strong>, NAV per share,</p>
-</li>
-<li>
-<p><strong>columns D and E</strong>, subscriptions and redemptions,</p>
-</li>
-<li>
-<p><strong>column G</strong>, total NAV, in millions.</p>
-</li>
-</ul>
-<p>The bank's trigger runs on <strong>total NAV</strong>: 10, 20, 30%. Our guide says the same.
+<p>I point at <strong>column G</strong>, header in <strong>G5</strong>: total NAV, in millions.</p>
+<p>The bank's trigger runs on that NAV: <strong>10, 20, 30%</strong>. Our guide says the same.
 </p>
 </blockquote>
-<h2>3:00 — Excel : en-têtes et formules 1 mois</h2>
-<p><strong>À l'écran :</strong> Clic sur la cellule I5. Tape les 4 en-têtes avec Tab entre chaque : 1M Total | 1M Per share | 3M Per share | 12M Per share. Puis Return. Clic sur I7. Tape =G7/G6-1, Return. Clic sur J7. Tape =C7/C6-1, Return. Sélectionne I7:J7 (clic sur I7, Shift+clic sur J7). Cmd+C. Clic sur I8, Shift+clic sur J41. Cmd+V. Puis Esc pour enlever les pointillés.</p>
+<h2>2:45 — Excel : en-têtes et formule 1 mois</h2>
+<p><strong>À l'écran :</strong> Clic sur la cellule I5. Tape les 3 en-têtes avec Tab entre chaque : 1M | 3M | 12M. Puis Return. Clic sur I7. Tape =G7/G6-1, Return. Clic sur I7, Cmd+C. Clic sur I8, Shift+clic sur I41. Cmd+V. Puis Esc pour enlever les pointillés.</p>
 <blockquote>
-<p>Next, I add 4 columns of changes, <strong>I to L</strong>.</p>
-<p>They separate what the investors did from what the manager did.</p>
-<p>I click cell <strong>I5</strong>, right of the last header, H5. I type 4 headers, <strong>Tab</strong> between each:</p>
+<p>Next, I add 3 columns of NAV changes, <strong>I to K</strong>: 1, 3 and 12 months.</p>
+<p>I click cell <strong>I5</strong>, right of the last header, H5. I type 3 headers, <strong>Tab</strong> between each:</p>
 <ul>
-<li>
-<p><strong>I5</strong>: 1M Total. <strong>J5</strong>: 1M Per share.</p>
-</li>
-<li>
-<p><strong>K5</strong>: 3M Per share. <strong>L5</strong>: 12M Per share.</p>
-</li>
+<li><strong>I5</strong>: 1M. <strong>J5</strong>: 3M. <strong>K5</strong>: 12M.</li>
 </ul>
 <p>I click cell <strong>I7</strong>. I type <strong>equals G7 divided by G6, minus 1</strong>. Return.</p>
-<p>That's the 1-month change of total NAV, the bank's way.</p>
-<p>I click cell <strong>J7</strong>. I type <strong>equals C7 divided by C6, minus 1</strong>. Return.</p>
-<p>That's the 1-month change per share, without flows.</p>
-<p>I select cells <strong>I7 and J7</strong>: click I7, Shift-click J7. I copy them, <strong>Command C</strong>.</p>
-<p>I select cells <strong>I8 to J41</strong>: click I8, Shift-click J41. I paste, <strong>Command V</strong>.</p>
-<p>Both formulas now run down to row 41, November 2026.
+<p>That's the 1-month change of NAV, the bank's measure.</p>
+<p>I copy cell <strong>I7</strong>, <strong>Command C</strong>.</p>
+<p>I select cells <strong>I8 to I41</strong>: click I8, Shift-click I41. I paste, <strong>Command V</strong>.</p>
+<p>The formula now runs down to row 41, November 2026.
 </p>
 </blockquote>
-<h2>7:30 — Excel : 3 et 12 mois par part</h2>
-<p><strong>À l'écran :</strong> Clic sur K9. Tape =C9/C6-1, Return. Clic sur K9, Cmd+C. Clic K10, Shift+clic K41, Cmd+V. Clic sur L18. Tape =C18/C6-1, Return. Clic sur L18, Cmd+C. Clic L19, Shift+clic L41, Cmd+V. Sélectionne I7:L41 (clic I7, Shift+clic L41). Onglet Home (ruban, à gauche) &gt; bouton % &gt; une fois « Increase Decimal ».</p>
+<h2>6:30 — Excel : 3 et 12 mois</h2>
+<p><strong>À l'écran :</strong> Clic sur J9. Tape =G9/G6-1, Return. Clic sur J9, Cmd+C. Clic J10, Shift+clic J41, Cmd+V. Clic sur K18. Tape =G18/G6-1, Return. Clic sur K18, Cmd+C. Clic K19, Shift+clic K41, Cmd+V. Sélectionne I7:K41 (clic I7, Shift+clic K41). Onglet Home (ruban, à gauche) &gt; bouton % &gt; une fois « Increase Decimal ».</p>
 <blockquote>
-<p>For 3 and 12 months, I only need the per share measure.</p>
-<p>I click cell <strong>K9</strong>. Row 9 is the first month with 3 months behind it.</p>
-<p>I type <strong>equals C9 divided by C6, minus 1</strong>. Return.</p>
-<p>I copy <strong>K9</strong>. I select cells <strong>K10 to K41</strong>: click K10, Shift-click K41. I paste.</p>
-<p>I click cell <strong>L18</strong>. Row 18 is 12 months after row 6.</p>
-<p>I type <strong>equals C18 divided by C6, minus 1</strong>. Return.</p>
-<p>I copy <strong>L18</strong>. I select cells <strong>L19 to L41</strong>, and paste.</p>
-<p>I select cells <strong>I7 to L41</strong>: click I7, Shift-click L41.</p>
+<p>Same method for the bank's 3-month and 12-month triggers.</p>
+<p>I click cell <strong>J9</strong>. Row 9 is the first month with 3 months behind it.</p>
+<p>I type <strong>equals G9 divided by G6, minus 1</strong>. Return.</p>
+<p>I copy <strong>J9</strong>. I select cells <strong>J10 to J41</strong>: click J10, Shift-click J41. I paste.</p>
+<p>I click cell <strong>K18</strong>. Row 18 is 12 months after row 6.</p>
+<p>I type <strong>equals G18 divided by G6, minus 1</strong>. Return.</p>
+<p>I copy <strong>K18</strong>. I select cells <strong>K19 to K41</strong>, and paste.</p>
+<p>I select cells <strong>I7 to K41</strong>: click I7, Shift-click K41.</p>
 <p><strong>Home tab</strong>, left of the ribbon: the <strong>percent button</strong>, then <strong>Increase Decimal</strong> once.
 </p>
 </blockquote>
-<h2>11:15 — Excel : le faux déclenchement</h2>
-<p><strong>À l'écran :</strong> Sélectionne I7:I41 (clic I7, Shift+clic I41). Lis « Minimum » dans la barre d'état en bas à droite : −12.1%. Fais défiler jusqu'à la ligne 20 et clique sur I20. Clic sur J20 (−1.90%). Clic sur E20 (−17.5). Ici la contrainte mord. Silence 1 seconde.</p>
+<h2>10:30 — Excel : le déclenchement et les pires baisses</h2>
+<p><strong>À l'écran :</strong> Sélectionne I7:I41 (clic I7, Shift+clic I41). Lis « Minimum » dans la barre d'état en bas à droite : −12.1%. Fais défiler jusqu'à la ligne 20 et clique sur I20. Ici la contrainte mord. Silence 1 seconde. Sélectionne J9:J41 : −14.0%. Puis K18:K41 : −18.6%.</p>
 <blockquote>
-<p>Now the real test: would the bank's 10% trigger have fired?</p>
-<p>I select cells <strong>I7 to I41</strong>: the bank's measure, total NAV.</p>
+<p>Now the real test: would the bank's triggers have fired?</p>
+<p>I select cells <strong>I7 to I41</strong>, 1 month.</p>
 <p>I look at the <strong>status bar</strong>, bottom right of the Excel window: <strong>minimum, minus 12.1%</strong>.</p>
-<p>Below minus 10%: the bank's trigger fires.</p>
 <p>I scroll down to row 20. I click cell <strong>I20</strong>, February 2025: <strong>minus 12.1%</strong>.</p>
-<p>I click cell <strong>J20</strong>, same month, per share: only <strong>minus 1.90%</strong>.</p>
-<p>Why the gap? I click cell <strong>E20</strong>, redemptions: <strong>17.5 million</strong> out.</p>
-<p>It's <strong>investors leaving</strong>, not a loss.</p>
-<p>So the bank's trigger would have terminated us for a redemption.
+<p>Below 10%: the bank's 1-month trigger <strong>would have fired</strong>.</p>
+<p>The bank could have closed all our hedges.</p>
+<p>I select cells <strong>J9 to J41</strong>, 3 months. Status bar: <strong>minus 14.0%</strong>. Under 20.</p>
+<p>I select cells <strong>K18 to K41</strong>, 12 months: <strong>minus 18.6%</strong>. Under 30.</p>
+<p>So only the <strong>1-month</strong> trigger is a problem.
 </p>
 </blockquote>
-<h2>12:30 — D1 : quelle VL mesure le trigger</h2>
-<p><strong>À l'écran :</strong> Les 4 formules. Lentement. La souris reste sur J20. L'OM n'est pas ouvert : cite simplement la section 9.1, sans l'ouvrir.</p>
-<blockquote>
-<p>I've got <strong>2 options</strong>:</p>
-<ol>
-<li>
-<p><strong>Total NAV</strong>, like the bank.</p>
-</li>
-<li>
-<p><strong>NAV per share</strong>.</p>
-</li>
-</ol>
-<p><strong>What decides it</strong> is the gate: <strong>15% a month</strong>, section 9.1 of the offering memorandum.</p>
-<p>On total NAV, investors alone can trip a 10% trigger.</p>
-<p>Per share ignores flows. It shows only the manager's performance.</p>
-<p><strong>So I'm going with</strong> <strong>NAV per share</strong>.</p>
-<p><strong>A less experienced lawyer</strong> would keep total NAV. It matches the guide.</p>
-<p>Then our own investors could terminate the hedges.
-</p>
-</blockquote>
-<h2>13:15 — Excel : les pires baisses</h2>
-<p><strong>À l'écran :</strong> Sélectionne J7:J41. Lis « Minimum » dans la barre d'état : −6.8%. Puis K9:K41 (−7.6%), L18:L41 (−4.8%).</p>
-<blockquote>
-<p>Before I choose my levels, I need the worst falls, per share.</p>
-<p>I select cells <strong>J7 to J41</strong>, 1 month per share. <strong>Status bar</strong>, bottom right: <strong>minus 6.8%</strong>.</p>
-<p>I select cells <strong>K9 to K41</strong>, 3 months: <strong>minus 7.6%</strong>.</p>
-<p>I select cells <strong>L18 to L41</strong>, 12 months: <strong>minus 4.8%</strong>.</p>
-<p>Those are my reference points for the thresholds.
-</p>
-</blockquote>
-<h2>13:45 — D2 : les seuils</h2>
-<p><strong>À l'écran :</strong> Les doubles se font de tête.</p>
+<h2>11:30 — D2 : les seuils</h2>
+<p><strong>À l'écran :</strong> Les calculs se font de tête.</p>
 <blockquote>
 <p>Phase 2: the <strong>thresholds</strong> and the <strong>floor</strong>.</p>
 <p><strong>3 options</strong>:</p>
@@ -773,25 +692,28 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>Keep <strong>10, 20, 30</strong>.</p>
 </li>
 <li>
-<p>Ask for <strong>more everywhere</strong>.</p>
+<p>Ask for <strong>twice the worst</strong> everywhere: <strong>25, 30, 40</strong>.</p>
 </li>
 <li>
-<p>Set a <strong>rule</strong> from the data.</p>
+<p>A <strong>rule</strong>: worst decline <strong>plus 5 points</strong>, rounded up to 5.</p>
 </li>
 </ol>
-<p><strong>What decides it</strong> is the margin. 10% leaves barely <strong>3 points</strong> above minus 6.8.</p>
-<p><strong>So I'm going with</strong> a rule: <strong>twice the worst</strong>, rounded up to 5.</p>
-<p>Twice 6.8 is 13.6: <strong>15%</strong> on 1 month. The bank's <strong>20 and 30</strong> already cover the rest.</p>
-<p><strong>A less experienced lawyer</strong> would ask for more everywhere. The bank would say no.
+<p><strong>What decides it</strong> is the margin, and what the bank can accept.</p>
+<p>10% fails on our own history. Twice the worst asks too much.</p>
+<p><strong>So I'm going with</strong> the rule: 12.1 plus 5 gives <strong>20%</strong> on 1 month.</p>
+<p>On 3 months, 14 plus 5 is 19: the bank's <strong>20</strong> stays. 12 months: its <strong>30</strong> stays.</p>
+<p>I change <strong>1 number</strong> only.</p>
+<p><strong>A less experienced lawyer</strong> would keep 10%. It matches the guide.</p>
+<p>February 2025 would have ended our hedges.
 </p>
 </blockquote>
-<h2>14:30 — D3 : le plancher</h2>
+<h2>12:45 — D3 : le plancher</h2>
 <p><strong>À l'écran :</strong> Clic sur G41 (141.82). Laisse-le sélectionné pendant le calcul dit à voix haute. Pause. La contrainte mord. Menu du haut File &gt; Save As… &gt; nom « NAV trigger analysis » &gt; Save. Puis File &gt; Close (ferme le classeur, pas Excel). Puis bouton jaune pour réduire Excel vide.</p>
 <blockquote>
-<p>Per share, the bank can't see the fund shrink. So I offer a <strong>floor</strong>.</p>
-<p>I click cell <strong>G41</strong>, total NAV, last row: today, <strong>141.8 million</strong>.</p>
+<p>At 20%, the bank loses its early warning. So I offer a <strong>floor</strong> in exchange.</p>
+<p>I click cell <strong>G41</strong>, last row: today's NAV, <strong>141.8 million</strong>.</p>
 <p><strong>3 options</strong>: <strong>120</strong>, <strong>100</strong>, or <strong>75 million</strong>.</p>
-<p><strong>What decides it</strong> is the gate. 1 gated month takes 15%: <strong>120.5</strong> left.</p>
+<p><strong>What decides it</strong> is the gate in section 9.1: 15% a month. 1 gated month leaves <strong>120.5</strong>.</p>
 <p>With a small loss, we're <strong>under 120</strong>.</p>
 <p>So <strong>120 fails</strong> after 1 lawful month. 100 survives <strong>2 months</strong>. 75 protects nothing.</p>
 <p><strong>So I'm going with 100 million</strong>.</p>
@@ -802,7 +724,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>I minimise Excel: <strong>yellow button</strong>, top left of the Excel window.
 </p>
 </blockquote>
-<h2>16:30 — Word : ouvrir et lire le draft</h2>
+<h2>14:30 — Word : ouvrir et lire le draft</h2>
 <p><strong>À l'écran :</strong> Annonce de la phase : 1 phrase, puis tu ouvres le document. Clic sur l'icône Word dans le Dock. Menu du haut File &gt; Open… &gt; le draft de la banque &gt; Open. N'ouvre PAS l'OM maintenant. Menu du haut Window &gt; Fill. Pas de redimensionnement à la souris. Ne t'arrête pas sur le tableau du haut de la page 1 (ligne « Drafting Status ») : ne le lis pas, ne le surligne pas. Onglet View (ruban) &gt; coche « Navigation Pane ». Le volet s'ouvre à gauche. En haut du volet, clique sur la 2e icône : Document Map. Pointe 1.4 puis 1.6 dans le Document Map. Ne t'attarde pas sur 1.3 Cross Default : c'est pour la task suivante. Clic sur le titre « 1.4 Additional Termination Events » dans le texte. Montre la galerie Styles à droite de l'onglet Home.</p>
 <blockquote>
 <p>Phase 3 is in <strong>Word</strong>.</p>
@@ -820,7 +742,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>So I can make Word number the headings by style.
 </p>
 </blockquote>
-<h2>18:30 — Word : la liste à plusieurs niveaux</h2>
+<h2>16:30 — Word : la liste à plusieurs niveaux</h2>
 <p><strong>À l'écran :</strong> Clic dans le titre « PART 1. TERMINATION PROVISIONS », en haut de la page 1, sous le tableau. Onglet Home, groupe paragraphe en haut au milieu : 3e icône après Bullets et Numbering (3 lignes en escalier 1. / a. / i.), « Multilevel List ». Petite flèche &gt; Define New Multilevel List… Si la boîte est réduite, clique sur la flèche en bas à gauche. Level 1 (liste « Level » en haut à gauche). Number style for this level : 1, 2, 3. Enter formatting for number : efface, tape « PART », espace, laisse le chiffre gris, tape un point. Link level to style (en haut à droite) : Heading 1. Follow number with : Space. Level 2 : efface « Enter formatting for number ». Include level number from : Level 1. Tape un point. Number style : 1, 2, 3. Link level to style : Heading 2. Restart list after : Level 1. Follow number with : Space. Level 3 : Number style a, b, c. Enter formatting for number : parenthèse, lettre grise, parenthèse. Link level to style : Heading 3. Restart list after : Level 2. Follow number with : Space. Bouton OK en bas à droite de la boîte.</p>
 <blockquote>
 <p>Now I make Word number the headings itself.</p>
@@ -844,7 +766,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>The typed numbers remain, next to Word's numbers.
 </p>
 </blockquote>
-<h2>21:00 — Word : retirer les numéros tapés</h2>
+<h2>19:15 — Word : retirer les numéros tapés</h2>
 <p><strong>À l'écran :</strong> Menu du haut Edit &gt; Find &gt; Advanced Find and Replace… &gt; onglet Replace. Flèche en bas à gauche pour les options. Coche « Use wildcards ». Find what : [0-9]{1,2}.[0-9]{1,2} (avec un espace à la fin). Bouton Format (en bas) &gt; Style… &gt; Heading 2 &gt; OK. Replace with : vide. Replace All. Word annonce 6. SI ÇA RATE : dis « The wildcard search missed some, I'll remove them by hand ». Dans le Document Map à gauche, clic sur chaque titre restant : « PART 1. », « PART 2. », puis (a), (b), (c). Dans le texte, sélectionne le numéro tapé et son espace, Delete. Clic droit sur le titre « PART 2. » (en bas de la page 2) &gt; Set Numbering Value… &gt; Set value to : 5 &gt; OK. Pointe « 1.5 Set-Off » dans le Document Map, à gauche.</p>
 <blockquote>
 <p>Each heading now has 2 numbers. I remove the typed ones.</p>
@@ -863,8 +785,8 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>A typed "1.6" would be wrong. So I'll use <strong>cross-references</strong>.
 </p>
 </blockquote>
-<h2>23:45 — Word : suivi des modifications et tableau</h2>
-<p><strong>À l'écran :</strong> Onglet Review &gt; Track Changes (milieu du ruban) : le bouton reste enfoncé. Clic sur « (a) Net Asset Value… » dans le Document Map. Puis clic à la fin de la phrase d'introduction de 1.4 (« …sole Affected Party: »), juste au-dessus de (a). Return. Onglet Insert (ruban) &gt; Table (à gauche) &gt; grille 3 colonnes × 5 lignes. Ligne 1 : Parameter | Value | Bookmark Ligne 2 : One-Month Decline Percentage | 15% | NAV_1M Pas de ligne pour 20% et 30% : ce sont les chiffres de la banque, inchangés. Ligne 3 : NAV Floor | USD 100,000,000 | NAV_Floor Ligne 4 : Suspension Grace Period | thirty (30) calendar days | Susp_Grace Ligne 5 : Key Person Replacement Period | ninety (90) calendar days | KP_Period</p>
+<h2>21:45 — Word : suivi des modifications et tableau</h2>
+<p><strong>À l'écran :</strong> Onglet Review &gt; Track Changes (milieu du ruban) : le bouton reste enfoncé. Clic sur « (a) Net Asset Value… » dans le Document Map. Puis clic à la fin de la phrase d'introduction de 1.4 (« …sole Affected Party: »), juste au-dessus de (a). Return. Onglet Insert (ruban) &gt; Table (à gauche) &gt; grille 3 colonnes × 5 lignes. Ligne 1 : Parameter | Value | Bookmark Ligne 2 : One-Month Decline Percentage | 20% | NAV_1M Pas de ligne pour 20% et 30% : ce sont les chiffres de la banque, inchangés. Ligne 3 : NAV Floor | USD 100,000,000 | NAV_Floor Ligne 4 : Suspension Grace Period | thirty (30) calendar days | Susp_Grace Ligne 5 : Key Person Replacement Period | ninety (90) calendar days | KP_Period</p>
 <blockquote>
 <p>Now my real changes start, so the bank must see them.</p>
 <p><strong>Review tab</strong>, middle of the ribbon: I switch <strong>Track Changes</strong> on.</p>
@@ -880,7 +802,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>Row 1, headers: <strong>Parameter, Value, Bookmark</strong>.</p>
 </li>
 <li>
-<p>Row 2: <strong>One-Month Decline</strong>, <strong>15%</strong>, from my rule in Excel.</p>
+<p>Row 2: <strong>One-Month Decline</strong>, <strong>20%</strong>, from my rule in Excel.</p>
 </li>
 <li>
 <p>Row 3: <strong>NAV Floor</strong>, <strong>100 million</strong>, tested in Excel.</p>
@@ -894,12 +816,12 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 </li>
 </ul>
 </blockquote>
-<h2>29:00 — Word : les signets</h2>
-<p><strong>À l'écran :</strong> Dans la colonne Value, ligne 2 : double-clic sur « 15 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule. Menu du haut Insert &gt; Bookmark… &gt; Bookmark name : NAV_1M &gt; Add. Même geste pour chaque valeur de la colonne Value : USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
+<h2>27:00 — Word : les signets</h2>
+<p><strong>À l'écran :</strong> Dans la colonne Value, ligne 2 : double-clic sur « 20 » puis Shift+flèche droite pour prendre le %. Pas la fin de cellule. Menu du haut Insert &gt; Bookmark… &gt; Bookmark name : NAV_1M &gt; Add. Même geste pour chaque valeur de la colonne Value : USD 100,000,000 → NAV_Floor ; thirty (30) calendar days → Susp_Grace ; ninety (90) calendar days → KP_Period.</p>
 <blockquote>
 <p>Now I give each value a name: a <strong>bookmark</strong>.</p>
 <p>The clauses will use the names, not typed numbers.</p>
-<p>In the <strong>Value column</strong>, row 2, I double-click <strong>15</strong>. <strong>Shift and right arrow</strong> add the % sign.</p>
+<p>In the <strong>Value column</strong>, row 2, I double-click <strong>20</strong>. <strong>Shift and right arrow</strong> add the % sign.</p>
 <p>Not the end of the cell, or the bookmark breaks.</p>
 <p>Top menu, <strong>Insert, Bookmark</strong>. In <strong>Bookmark name</strong>, I type <strong>NAV_1M</strong>. <strong>Add</strong>.</p>
 <p>Same gesture for the 3 other values, in the Value column:</p>
@@ -917,21 +839,17 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>If the bank moves a number, I change it <strong>once</strong>.
 </p>
 </blockquote>
-<h2>30:45 — Word : 1.4(a) et le nouveau (b) NAV Floor</h2>
-<p><strong>À l'écran :</strong> Sous le tableau, dans (a), 1er tiret « One-Month Decline » : sélectionne « 10.0% » et supprime-le (Delete). Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Bookmark. Insert reference to : Bookmark text. For which bookmark : NAV_1M. Insert. Close. Ne touche pas aux 2e et 3e tirets (20.0% et 30.0%). DÉFINITION, dernier paragraphe de (a) (« For the avoidance of doubt, "Net Asset Value" in this Section 1.4(a) means the aggregate net asset value… »). Sélectionne seulement « aggregate net asset value of Party B across all classes of shares » et tape à la place le texte vert. Si le draft contient encore « , without adjustment for investor subscriptions or redemptions », sélectionne-le aussi jusqu'avant le point final. Nouveau (b) NAV Floor Event : la clause qui applique le plancher (demande du reviewer). Clic à la fin du dernier paragraphe de (a), après le point. Return. Onglet Home &gt; galerie Styles (à droite) &gt; Heading 3. Tape le titre. Montre le Document Map à gauche. Return. Home &gt; galerie Styles &gt; Normal. Tape le texte : Tape une espace. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; NAV_Floor &gt; Insert &gt; Close. Tape un point.</p>
+<h2>29:00 — Word : 1.4(a) et le nouveau (b) NAV Floor</h2>
+<p><strong>À l'écran :</strong> Sous le tableau, dans (a), 1er tiret « One-Month Decline » : sélectionne « 10.0% » et supprime-le (Delete). Menu du haut Insert &gt; Cross-reference… &gt; Reference type : Bookmark. Insert reference to : Bookmark text. For which bookmark : NAV_1M. Insert. Close. Ne touche pas aux 2e et 3e tirets (20.0% et 30.0%). Nouveau (b) NAV Floor Event : la clause qui applique le plancher (demande du reviewer). Clic à la fin du dernier paragraphe de (a), après le point. Return. Onglet Home &gt; galerie Styles (à droite) &gt; Heading 3. Tape le titre. Montre le Document Map à gauche. Return. Home &gt; galerie Styles &gt; Normal. Tape le texte : Tape une espace. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; NAV_Floor &gt; Insert &gt; Close. Tape un point.</p>
 <blockquote>
 <p>Now I rewrite the NAV trigger itself, clause <strong>1.4(a)</strong>.</p>
-<p>2 changes: link the 15% to my table, and switch to NAV per share.</p>
+<p>I link the 1-month threshold to my table.</p>
 <p>Under the table, in <strong>1.4(a)</strong>, first dash, <strong>One-Month Decline</strong>.</p>
 <p>I select the bank's "<strong>10.0%</strong>" and press <strong>Delete</strong>.</p>
 <p>Top menu, <strong>Insert, Cross-reference</strong>. <strong>Reference type</strong>: <strong>Bookmark</strong>. <strong>Insert reference to</strong>: <strong>Bookmark text</strong>.</p>
 <p>In the list, I click <strong>NAV_1M</strong>. <strong>Insert</strong>, then <strong>Close</strong>.</p>
-<p><strong>15%</strong> appears with a grey background: a field. If the table changes, the clause follows.</p>
+<p><strong>20%</strong> appears with a grey background: a field. If the table changes, the clause follows.</p>
 <p>I leave the 20% and 30% dashes: the bank's figures stay.</p>
-<p>Last paragraph of (a): the bank defines Net Asset Value as <strong>aggregate</strong> NAV. That's total NAV.</p>
-<p>I select "<strong>aggregate net asset value of Party B across all classes of shares</strong>". I type instead:</p>
-<p><code>net asset value per share of Party B</code></p>
-<p>Now every "Net Asset Value" in 1.4(a) means <strong>NAV per share</strong>. The 3 dashes follow.</p>
 <p>Next, the floor. The table holds the number. Now a <strong>clause applies it</strong>.</p>
 <p>I click after the full stop, end of (a)'s last paragraph. <strong>Return</strong>.</p>
 <p><strong>Home tab</strong>, Styles gallery on the right of the ribbon: <strong>Heading 3</strong>. So Word numbers it.</p>
@@ -946,7 +864,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p>The bank gets its protection. And a gated month can't break it.
 </p>
 </blockquote>
-<h2>37:45 — D4 : suspension et key person, contre l'OM</h2>
+<h2>35:00 — D4 : suspension et key person, contre l'OM</h2>
 <p><strong>À l'écran :</strong> Clic sur (c) dans le Document Map. Pointe « immediate », « gate, side pocket » et « regardless of duration ». Menu du haut File &gt; Open… &gt; l'extrait d'OM &gt; Open. Window &gt; Fill. Le draft passe derrière. Section 9.1 : sélectionne « fifteen percent (15.0%) of the Net Asset Value » &gt; onglet Home &gt; Text Highlight Color (ruban, à gauche) &gt; jaune. Pointe 9.2 (side pockets) puis remonte à 8.1 : aucune durée maximale. Section 10 : sélectionne « thirty (30) to ninety (90) calendar days » &gt; Text Highlight Color jaune. Puis pointe « notify the Board and investors ». Bouton jaune en haut à gauche de la fenêtre de l'OM. Le draft revient sur (c). Les 4 formules, pour la suspension. Dans (c), sélectionne le mot « immediate » et son espace. Delete. Sélectionne depuis « for any reason whatsoever » jusqu'à « regardless of duration. » inclus (fin du paragraphe). Tape : Tape une espace. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; Susp_Grace &gt; Insert &gt; Close. Puis tape la suite : Clic sur (d) dans le Document Map. Pointe « thirty (30) calendar days » et « sole discretion ». Dans (d), sélectionne « acceptable to Party A in its sole discretion », tape à la place : Dans (d), sélectionne « thirty (30) calendar days », supprime. Menu du haut Insert &gt; Cross-reference… &gt; Bookmark &gt; Bookmark text &gt; KP_Period &gt; Insert &gt; Close.</p>
 <blockquote>
 <p>Phase 4: <strong>suspension</strong> and <strong>key person</strong>, checked against the offering memorandum.</p>
@@ -979,14 +897,16 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p><strong>So I'm going with</strong> the carve-out, and <strong>30 days</strong> of grace.</p>
 <p><strong>A less experienced lawyer</strong> would accept it. The fund loses its hedges <strong>when it gates</strong>.</p>
 <p>In (c), first line, I select the word "<strong>immediate</strong>". <strong>Delete</strong>.</p>
-<p>I select from "<strong>for any reason whatsoever</strong>" to the end, "<strong>regardless of duration</strong>". I type:</p>
+<p>I select from "<strong>for any reason whatsoever</strong>".</p>
+<p>To the end, "<strong>regardless of duration</strong>". I type:</p>
 <p><code>for more than</code></p>
 <p>Top menu, <strong>Insert, Cross-reference</strong>, <strong>Bookmark text</strong>, <strong>Susp_Grace</strong>. Insert, Close. <strong>30 days</strong>, from the table.</p>
 <p>Now the carve-out, from sections 9.1 and 9.2:</p>
 <p><code>. No Additional Termination Event shall occur by reason only of a redemption gate or side pocket</code></p>
 <p><code>applied in accordance with Sections 9.1 and 9.2 of Party B's Offering Memorandum.</code></p>
 <p>Now <strong>key person</strong>. In the Document Map, I click <strong>(d)</strong>.</p>
-<p>The bank wants <strong>30 days</strong>, and a replacement approved in <strong>its sole discretion</strong>.</p>
+<p>The bank wants <strong>30 days</strong>.</p>
+<p>And a replacement approved in <strong>its sole discretion</strong>.</p>
 <p><strong>3 options</strong>: <strong>30</strong>, <strong>60</strong> or <strong>90 days</strong>.</p>
 <p><strong>What decides it</strong> is section 10: a permanent replacement takes <strong>90 days</strong>.</p>
 <p><strong>So I'm going with 90</strong>, approved by the fund's board.</p>
@@ -997,8 +917,8 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p><strong>A less experienced lawyer</strong> would take 30. The ISDA would be stricter than the fund.
 </p>
 </blockquote>
-<h2>47:15 — Contrôle final : renvois à l'écran</h2>
-<p><strong>À l'écran :</strong> CONTRÔLE DES RENVOIS (le reviewer : « the cross-reference check isn't shown on camera »). Dis-le clairement. Fais défiler jusqu'au tableau en haut de 1.4. Clique juste après « USD 1 » dans la ligne 3, colonne Value. Supprime le 0 suivant (fn+Delete), tape 2. Ne retape pas toute la valeur : ça effacerait le signet. Cmd+A, puis F9 (ou fn+F9). Clic dans le texte pour désélectionner. Clic sur (b) dans le Document Map. Pointe le champ. Remonte au tableau, remets 0 à la place du 2 dans la ligne 3. Cmd+A, F9. Reviens sur (b). Menu du haut Edit &gt; Find &gt; Find… : la case de recherche est en haut du volet de gauche. Tape « regardless » : 0 résultat. Puis « aggregate » : 0 résultat. Clique sur la 2e icône (Document Map) en haut du volet de gauche. Fais défiler le Document Map du haut en bas. Dans Word, menu du haut File &gt; Save As… &gt; nom « Schedule – Fund mark-up » &gt; File Format : Word Document (.docx) &gt; Save. L'OM est déjà réduit. Menu du haut Window &gt; Fill sur le draft. Le livrable reste seul à l'écran.</p>
+<h2>44:30 — Contrôle final : renvois à l'écran</h2>
+<p><strong>À l'écran :</strong> CONTRÔLE DES RENVOIS (le reviewer : « the cross-reference check isn't shown on camera »). Dis-le clairement. Fais défiler jusqu'au tableau en haut de 1.4. Clique juste après « USD 1 » dans la ligne 3, colonne Value. Supprime le 0 suivant (fn+Delete), tape 2. Ne retape pas toute la valeur : ça effacerait le signet. Cmd+A, puis F9 (ou fn+F9). Clic dans le texte pour désélectionner. Clic sur (b) dans le Document Map. Pointe le champ. Remonte au tableau, remets 0 à la place du 2 dans la ligne 3. Cmd+A, F9. Reviens sur (b). Menu du haut Edit &gt; Find &gt; Find… : la case de recherche est en haut du volet de gauche. Tape « regardless » : 0 résultat. Clique sur la 2e icône (Document Map) en haut du volet de gauche. Fais défiler le Document Map du haut en bas. Dans Word, menu du haut File &gt; Save As… &gt; nom « Schedule – Fund mark-up » &gt; File Format : Word Document (.docx) &gt; Save. L'OM est déjà réduit. Menu du haut Window &gt; Fill sur le draft. Le livrable reste seul à l'écran.</p>
 <blockquote>
 <p>The drafting is done. Now I test it against my <strong>3 checks</strong>.</p>
 <p><strong>Check 1, the cross-references.</strong> I'll prove they update by themselves.</p>
@@ -1010,28 +930,27 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <p><strong>(b)</strong> says <strong>USD 100,000,000</strong> again.</p>
 <p>Top menu, <strong>Edit, Find, Find</strong>. The search box is at the top of the left pane.</p>
 <p>I type "<strong>regardless</strong>": <strong>no results</strong>. The suspension clause is fixed.</p>
-<p>I type "<strong>aggregate</strong>": <strong>no results</strong>. The total NAV definition is gone.</p>
 <p>I click the <strong>Document Map</strong> icon again, top of the left pane. I scroll it, top to bottom: <strong>(a) to (d), 1.1 to 1.5</strong>, no gap.</p>
-<p><strong>Check 2</strong>: Excel's worst month, <strong>minus 6.8%</strong>, never reaches 15%.</p>
+<p><strong>Check 2</strong>: Excel's worst month, <strong>minus 12.1%</strong>, stays under 20%.</p>
 <p><strong>Check 3</strong>: 1 gated month leaves <strong>120.5 million</strong>. Well above 100.</p>
 <p>Top menu, <strong>File, Save As</strong>. Name: "<strong>Schedule, Fund mark-up</strong>".</p>
 <p>Format: <strong>Word Document</strong>, so the bank can open it. <strong>Save</strong>.</p>
 <p>Top menu, <strong>Window, Fill</strong>: my deliverable, alone on screen.
 </p>
 </blockquote>
-<h2>50:15 — Épilogue (3 min max)</h2>
+<h2>47:30 — Épilogue (3 min max)</h2>
 <p><strong>À l'écran :</strong> Le Schedule annoté reste ouvert, seul à l'écran (OM et Excel réduits). Ne touche plus à rien. Dis-le avec tes mots, plus lentement. 1. Ce que j'ai vérifié, et ses limites 2. La décision clé 3. Le moment difficile 4. Les faiblesses 5. Le principe Fin de l'épilogue. SEULEMENT MAINTENANT : fais revenir TaskRecorder et clique Stop. Dock et horloge visibles jusqu'au bout.</p>
 <blockquote>
 <p><strong>First, what I checked.</strong></p>
 <p>Every cross-reference updates. The floor test proved it.</p>
 <p>No threshold hit in <strong>36 months</strong>.</p>
 <p><strong>The limit</strong>: 36 months is short. No real crisis happened.</p>
-<p><strong>The key decision</strong> was the measure, not the numbers.</p>
+<p><strong>The key decision</strong> was the 1-month threshold.</p>
 <p>The bank's 10% matched our guide. So it looked fine.</p>
-<p>But on <strong>total NAV</strong>, 1 redemption month would have fired it.</p>
+<p>But <strong>February 2025</strong> would have fired it.</p>
 <p><strong>The hardest moment</strong> was the floor.</p>
 <p>120 looked reasonable. It failed after <strong>1 gated month</strong>. So 100.</p>
-<p><strong>Weaknesses</strong>: per share hides a fund that <strong>shrinks</strong>.</p>
+<p><strong>Weaknesses</strong>: a full gated month uses <strong>15</strong> of my <strong>20 points</strong>.</p>
 <p><strong>30 days</strong> of suspension may be too short in a real crisis.</p>
 <p>And <strong>90 days</strong> may come back at 60.</p>
 <p><strong>For a less experienced lawyer</strong>:</p>
@@ -1060,8 +979,11 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 </ul>
 <p><strong>Ce qui change par rapport à l'ancienne Task 1.</strong> Les chiffres viennent des derniers fichiers (Solis, décembre 2023 à novembre 2026), pas de l'ancien script Borée (−28,8 % en janvier 2026, plancher 35 M$, triggers 22/35/40). L'ancien contenu du prompteur est remplacé.</p>
 <h2>2. Fiche à coller sur la plateforme (en anglais)</h2>
+<blockquote>
+<p><strong>Mise à jour 2026-12-15 :</strong> plus de test des flux ni de VL par part. Excel calcule la VL (colonne G) sur 1, 3 et 12 mois ; seuils 20/20/30 (pire baisse + 5 points, arrondie aux 5 % supérieurs) ; le prompteur fait foi pour le déroulé.</p>
+</blockquote>
 <h3>Goal</h3>
-<p>Negotiate, on behalf of a Cayman AIF managed by a French AIFM, the NAV-based Additional Termination Events in a European bank's first draft of a 2002 ISDA Schedule: test the bank's unadjusted total-NAV measure against 36 months of NAV and investor-flow data in Excel (two series, with the false trigger it would have caused shown on screen), move the trigger to NAV per share and calibrate 1-, 3- and 12-month thresholds and a USD NAV floor so that none would have been hit historically and the floor survives one month of the Offering Memorandum's maximum 15% redemption gate, then deliver in Word a fund mark-up in which those values sit in bookmarks and REF fields, a new sub-clause applies the USD 100,000,000 NAV floor, the suspension event is aligned with the Offering Memorandum (no termination for a gate or side pocket under sections 9.1 and 9.2, and a 30-day grace period for a suspension), the key-person event is aligned with the Offering Memorandum (90 days for a replacement approved by the fund's board), the numbering is rebuilt on heading styles and every internal cross-reference is a live field.</p>
+<p>Negotiate, for a Cayman fund managed by a French asset manager, the NAV-based Additional Termination Events in a European bank's first draft of a 2002 ISDA Schedule. The bank proposes 10%, 20% and 30% NAV decline triggers over 1, 3 and 12 months, an immediate termination for any suspension, gate or side pocket, and a 30-day key person period with a replacement approved by the bank, and these terms look acceptable because they match the fund's own ISDA guide. Using the fund's 3-year monthly NAV history in Excel and its Offering Memorandum, test whether these terms would have terminated the fund's hedges, then deliver the calculation workbook and a fund mark-up of the Schedule in Word, with tracked changes, numbering rebuilt on heading styles, the new sub-clauses inserted, and the negotiated values held in bookmarks and cross-references that update automatically.</p>
 <h3>Apps</h3>
 <ul>
 <li><strong>Main app:</strong> Microsoft Word (about 36 of 53 minutes).</li>
@@ -1696,7 +1618,7 @@ function toggleTheme(){ var on=document.documentElement.classList.toggle('light'
 <script>
 // ---------- Task registry ----------
 const TASKS = [
-  { id:'t1', code:'L1', chain:'Chaîne Legal', title:'Triggers de VL de l\'ISDA Schedule', status:'Prête à enregistrer', duration:'≈ 51 min', ready:true,
+  { id:'t1', code:'L1', chain:'Chaîne Legal', title:'Triggers de VL de l\'ISDA Schedule', status:'Prête à enregistrer', duration:'≈ 49 min', ready:true,
     links:{ 'Dossier':'https://claude.ai/artifact/MJZewrS3mMzhU35fxqjKPM', 'Script':'https://claude.ai/artifact/MJZewrS3mMzhU35fxqjKPM', 'Antisèche':'https://claude.ai/artifact/MJZewrS3mMzhU35fxqjKPM' } },
   { id:'t2', code:'L2', chain:'Chaîne Legal', title:'Collatéral et cas de défaut (CSA, Cross Default, set-off)', status:'À préparer', ready:false },
   { id:'t3', code:'L3', chain:'Chaîne Legal', title:'Structuration de l\'Independent Amount (TRS)', status:'À préparer', ready:false },
