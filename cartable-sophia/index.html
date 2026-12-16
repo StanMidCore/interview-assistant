@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le cartable de Sophia</title>
+<meta name="claude:search" content="Page d'accueil des applications de révision de CM2, sur une page de cahier à grands carreaux. Chaque grande carte colorée ouvre l'application d'une matière, pour l'instant la géographie.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@700&family=Grandstander:wght@800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#fbfcff;--line:rgba(82,112,210,.13);--line-strong:rgba(82,112,210,.24);
+  --ink:#1d2b64;--muted:#56628c;--card:#ffffff;--border:#d3daef;
+  --c1:#2f6fe0;--c2:#7c4ddb;--c3:#0d8fa0;--c4:#e07a10;--c5:#c2338a;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;--f-body:"Andika","Trebuchet MS",system-ui,sans-serif;--f-pen:"Caveat","Segoe Print",cursive}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#141a2c;--line:rgba(140,165,240,.07);--line-strong:rgba(140,165,240,.13);--ink:#e7ecff;--muted:#a3acd2;--card:#1d2440;--border:#323c66;--c1:#6d9cff;--c2:#ad8bff;--c3:#3fcfe0;--c4:#ffa64d;--c5:#f06bb8;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141a2c;--line:rgba(140,165,240,.07);--line-strong:rgba(140,165,240,.13);--ink:#e7ecff;--muted:#a3acd2;--card:#1d2440;--border:#323c66;--c1:#6d9cff;--c2:#ad8bff;--c3:#3fcfe0;--c4:#ffa64d;--c5:#f06bb8;color-scheme:dark}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line-strong) 31px 32px),repeating-linear-gradient(to bottom,transparent 0 7px,var(--line) 7px 8px),repeating-linear-gradient(to right,transparent 0 31px,var(--line) 31px 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--f-display);font-weight:800;font-size:34px;font-size:clamp(30px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--c5)}
+.hello{font-family:var(--f-pen);font-size:28px;color:var(--c5);margin:0}
+.apps{display:flex;flex-direction:column;gap:12px}
+a.app{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--border);border-left:8px solid var(--t);border-radius:16px;padding:14px 18px;transition:transform .15s,border-color .15s}
+a.app:hover{transform:translateY(-2px);border-color:var(--t)}
+a.app:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+a.app h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--t)}
+a.app p{margin:0;color:var(--muted);font-size:15px}
+a.app .go{margin-top:4px;font-weight:700;font-size:15px;color:var(--t)}
+.wrap>*+*{margin-top:0}</style>
+</head><body>
+<div class="wrap">
+  <h1>Le cartable <span>de Sophia</span></h1>
+  <p class="hello">Salut Sophia ! Qu’est-ce qu’on révise aujourd’hui ?</p>
+  <nav class="apps">
+    <a class="app" style="--t:var(--c2)" href="francais.html"><h2>Le français</h2><p>Conjugaison : le passé simple (1er, 2e et 3e groupe, verbes particuliers)</p><span class="go">Ouvrir →</span></a>
+    <a class="app" style="--t:var(--c4)" href="histoire.html"><h2>L’histoire</h2><p>La Révolution française : 1789, les Assemblées, la Terreur, la fin de la Révolution, ses grands hommes et la frise</p><span class="go">Ouvrir →</span></a>
+    <a class="app" style="--t:var(--c3)" href="geographie.html"><h2>La géographie</h2><p>Aller à l’école ailleurs dans le monde et en France : transports, espace proche, graphique en barres</p><span class="go">Ouvrir →</span></a>
+  </nav>
+</div>
+</body></html>

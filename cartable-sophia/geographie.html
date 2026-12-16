@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La géographie de Sophia</title>
+<meta name="claude:search" content="Application de révision de géographie pour le CM2, sur une page de cahier à grands carreaux. On choisit une leçon et on répond à un quiz de 10 questions à choix multiples, avec correction et explication, ou on compose son propre quiz en mélangeant les leçons. Leçons : aller à l'école ailleurs dans le monde, aller à l'école en France, l'espace proche et le graphique en barres.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@600;700&family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{
+  --paper:#fbfcff; --line:rgba(82,112,210,.13); --line-strong:rgba(82,112,210,.24); --margin:rgba(226,72,77,.45);
+  --ink:#1d2b64; --muted:#56628c; --card:#ffffff; --border:#d3daef; --soft:#eef2fc;
+  --good:#17894a; --good-bg:#e2f5e9; --bad:#cf2f2f; --bad-bg:#fde8e8;
+  --c-geo:#2f6fe0; --c-monde:#b5541c; --c-fr:#0d8fa0; --c-mix:#c2338a;
+  --b1:#7fb2ef; --b2:#79c98f; --b3:#f2d055; --b4:#f29a7f;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;
+  --f-body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --f-pen:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--line) 31px 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap>*+*{margin-top:0}</style>
+</head><body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:800;font-size:34px;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--c-mix)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ghost{background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c-geo);outline-offset:2px}
+.hello{font-family:var(--f-pen);font-size:30px;line-height:1.1;margin:0;color:var(--c-mix)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lesson{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px 16px 16px;color:var(--ink)}
+.lesson.on{border-color:var(--t);box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 25%,transparent)}
+.lesson h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.2;color:var(--t)}
+.lesson p{margin:0;color:var(--muted);font-size:15px}
+.best{font-size:14px;color:var(--muted)}
+.best b{color:var(--good)}
+.tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(120,130,170,.15);background:color-mix(in srgb,var(--t) 14%,transparent);color:var(--t)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:6px}
+.ltop,.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.lrow{margin-top:auto;padding-top:6px}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.pick input{width:20px;height:20px;accent-color:var(--t);cursor:pointer}
+.play{font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff;background:var(--t);border:none;border-radius:10px;padding:10px 14px;cursor:pointer}
+.mybar{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:12px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));background:var(--card);border-top:2px solid var(--c-mix);display:flex;align-items:center;gap:12px;flex-wrap:wrap;--t:var(--c-mix)}
+.mytxt{display:flex;flex-direction:column;flex:1 1 200px;min-width:0;font-size:14px;color:var(--muted)}
+.mytxt b{font-family:var(--f-display);font-size:18px;color:var(--c-mix)}
+.lens{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.len{font:inherit;font-weight:700;font-size:15px;min-width:42px;padding:6px 8px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+.len.on{background:var(--c-mix);border-color:var(--c-mix);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--card)}
+.dot.now{border-color:var(--t)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.score{font-family:var(--f-display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.prompt{margin:0;font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+.prompt b{color:var(--t)}
+.visual{display:flex;justify-content:center;overflow-x:auto}
+.visual svg,.explain svg{max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:14px 12px;min-height:58px;cursor:pointer;transition:transform .1s,border-color .15s;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--t);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt.dim{opacity:.5}
+.btn{font-family:var(--f-display);font-weight:800;font-size:18px;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--t)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+.fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stamp{font-family:var(--f-pen);font-weight:700;font-size:40px;line-height:1;padding:4px 16px 6px;border:3px solid currentColor;border-radius:12px;transform:rotate(-4deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.good{color:var(--good)}.stamp.bad{color:var(--bad)}
+.note{margin:0;font-family:var(--f-pen);font-size:25px;line-height:1.15}
+.note.good{color:var(--good)}.note.bad{color:var(--bad)}
+.explain{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+@keyframes stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.end{text-align:center;align-items:center}
+.stars{font-size:54px;letter-spacing:6px;line-height:1}
+.stars .on{color:#f5b301}.stars .off{color:var(--border)}
+.final{font-family:var(--f-display);font-weight:800;font-size:44px;margin:0;font-variant-numeric:tabular-nums}
+.review{text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.review h3{margin:0;font-family:var(--f-display);font-size:18px}
+.review ul{margin:0;padding-left:20px}.review li{margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+svg .ax{stroke:var(--ink);stroke-width:2}
+svg .gl{stroke:var(--muted);stroke-width:.6;opacity:.5}
+svg .yl{fill:var(--muted);font:400 12px var(--f-body);text-anchor:end}
+svg .xl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .vl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .tt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+@media (max-width:420px){.opt{font-size:17px}.prompt{font-size:19px}}
+</style>
+
+<div class="wrap" id="app"></div>
+<p style="text-align:center;margin:0 0 32px"><a href="index.html" style="color:var(--muted)">← Le cartable de Sophia</a></p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function opts(correct,distr,n=4){const o=[correct];for(const d of distr){if(d!=null&&!o.includes(d))o.push(d);if(o.length>=n)break}return shuffle(o)}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- Géo 7 : aller à l'école ailleurs dans le monde ---------- */
+const INDIV=['le vélo','la voiture','la marche à pied'];
+const COLL=['le bus','le car','le métro','le bateau'];
+const TRANS=[...INDIV.map(t=>[t,'individuel']),...COLL.map(t=>[t,'collectif'])];
+const TRX='Les transports <b>individuels</b> : le vélo, la voiture, la marche à pied.<br>Les transports <b>collectifs</b> (on voyage à plusieurs) : le bus, le car, le métro, le bateau.';
+const classQ=()=>{const t=pick(TRANS);return{key:'cl'+t[0],prompt:`<b>${cap(t[0])}</b> est un moyen de transport…`,type:'mc',options:['individuel','collectif'],answer:t[1],explain:TRX}};
+const MONDE=[
+ classQ,classQ,classQ,
+ ()=>{const c=pick(COLL);return{key:'qc'+c,prompt:'Lequel est un moyen de transport <b>collectif</b> ?',type:'mc',options:opts(c,shuffle(INDIV)),answer:c,explain:TRX}},
+ ()=>{const c=pick(INDIV);return{key:'qi'+c,prompt:'Lequel est un moyen de transport <b>individuel</b> ?',type:'mc',options:opts(c,shuffle(COLL)),answer:c,explain:TRX}},
+ ()=>({key:'var',prompt:'Pour aller à l’école, les enfants du monde utilisent des moyens de transport…',type:'mc',one:true,options:shuffle(['très variés','tous identiques','uniquement le bus','uniquement la marche à pied']),answer:'très variés',explain:'Les enfants utilisent des moyens de transport <b>très variés</b> pour aller à l’école : à pied, à vélo, en bus, en bateau…'}),
+ ()=>({key:'63',prompt:'En 2018, combien d’enfants en âge d’aller à l’école primaire n’y allaient pas ?',type:'mc',options:shuffle(['63 millions','63 000','6 millions','630 millions']),answer:'63 millions',explain:'En <b>2018</b>, <b>63 millions</b> d’enfants en âge d’aller à l’école primaire n’y allaient pas.'}),
+ ()=>({key:'an',prompt:'En quelle année 63 millions d’enfants en âge d’aller à l’école primaire n’y allaient pas ?',type:'mc',options:shuffle(['2018','1918','2008','1998']),answer:'2018',explain:'C’était en <b>2018</b> : 63 millions d’enfants n’allaient pas à l’école primaire.'}),
+ ()=>({key:'afr',prompt:'Plus de la moitié des enfants qui ne vont pas à l’école vivent…',type:'mc',one:true,options:shuffle(['sur le continent africain','en Europe','en Océanie','en Antarctique']),answer:'sur le continent africain',explain:'<b>Plus de la moitié</b> d’entre eux vivent sur le <b>continent africain</b>.'}),
+ ()=>({key:'moit',prompt:'Quelle part des enfants non scolarisés vit sur le continent africain ?',type:'mc',one:true,options:shuffle(['plus de la moitié','presque aucun','un enfant sur dix','tous']),answer:'plus de la moitié',explain:'<b>Plus de la moitié</b> des enfants qui ne vont pas à l’école vivent en Afrique.'}),
+ ()=>({key:'prog',prompt:'Dans le monde, la scolarisation des enfants…',type:'mc',options:shuffle(['progresse','recule','a disparu','ne change pas']),answer:'progresse',explain:'La scolarisation des enfants <b>progresse</b> dans le monde. Pourtant, beaucoup d’enfants ne vont toujours pas à l’école.'}),
+ ()=>({key:'guer',prompt:'Quels enfants rencontrent aussi des difficultés pour aller à l’école ?',type:'mc',one:true,options:shuffle(['ceux qui vivent dans des pays fragiles ou touchés par la guerre','ceux qui habitent tout près de l’école','ceux qui vont à l’école à vélo','ceux qui aiment beaucoup lire']),answer:'ceux qui vivent dans des pays fragiles ou touchés par la guerre',explain:'Les enfants qui vivent dans des <b>pays fragiles</b> ou <b>touchés par la guerre</b> rencontrent aussi des difficultés pour aller à l’école.'}),
+ ()=>({key:'scol',prompt:'La « scolarisation », c’est…',type:'mc',one:true,options:shuffle(['le fait d’aller à l’école','le fait de prendre le bus','une matière de l’école','la cantine de l’école']),answer:'le fait d’aller à l’école',explain:'La <b>scolarisation</b>, c’est le fait d’aller à l’école (on dit qu’un enfant est <b>scolarisé</b>).'}),
+ ()=>({key:'vf',prompt:'Vrai ou faux ? « En 2018, tous les enfants du monde allaient à l’école primaire. »',type:'mc',options:['Vrai','Faux'],answer:'Faux',explain:'<b>Faux.</b> En 2018, 63 millions d’enfants en âge d’aller à l’école primaire n’y allaient pas.'})
+];
+
+/* ---------- Géo 8 : aller à l'école en France ---------- */
+const PROCHE=['le domicile','le lieu de travail','le club de sport','le magasin où l’on fait ses courses','l’école','le parc où l’on joue'];
+const LOIN=['un pays visité une seule fois','le pôle Sud','la planète Mars','une île à l’autre bout du monde'];
+const DEF='<b>Espace proche</b> : les lieux fréquentés par une personne : domicile, travail, loisirs, courses.';
+const MODES=['À pied','Vélo','Voiture','Bus'];
+const FILL=['var(--b1)','var(--b2)','var(--b3)','var(--b4)'];
+function chart(vals,title){const W=340,H=250,L=40,B=210,T=40,top=16,sc=(B-T)/top,bw=46,gap=(W-L-10-4*bw)/4;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en barres"><text class="tt" x="${W/2}" y="20">${title}</text>`;
+  for(let v=0;v<=top;v+=2){const y=B-v*sc;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-6}" y2="${y}"/><text class="yl" x="${L-6}" y="${y+4}">${v}</text>`}
+  vals.forEach((v,i)=>{const x=L+gap/2+i*(bw+gap),h=v*sc;s+=`<rect x="${x}" y="${B-h}" width="${bw}" height="${h}" rx="3" fill="${FILL[i]}" stroke="var(--ink)" stroke-width="1.2"/><text class="xl" x="${x+bw/2}" y="${B+20}">${MODES[i]}</text>`});
+  s+=`<line class="ax" x1="${L}" y1="${T-6}" x2="${L}" y2="${B}"/><line class="ax" x1="${L}" y1="${B}" x2="${W-6}" y2="${B}"/>`;
+  return s+'</svg>'}
+function chartVals(){return shuffle([2,4,6,8,10,12,14,16]).slice(0,4)}
+const CT='Comment les élèves de la classe viennent à l’école';
+const low=m=>m==='À pied'?'à pied':m==='Vélo'?'à vélo':m==='Voiture'?'en voiture':'en bus';
+const FRANCE=[
+ ()=>({key:'def',prompt:'L’ensemble des lieux où nous allons chaque jour (école, travail, loisirs, courses) constitue notre…',type:'mc',one:true,options:shuffle(['espace proche','planisphère','continent','hémisphère']),answer:'espace proche',explain:'L’ensemble de ces lieux de vie constitue notre <b>espace proche</b>.'}),
+ ()=>({key:'def2',prompt:'Qu’est-ce que l’espace proche ?',type:'mc',one:true,options:shuffle(['les lieux fréquentés par une personne : domicile, travail, loisirs, courses','tous les pays du monde','les endroits où l’on va une seule fois en vacances','la carte de la France']),answer:'les lieux fréquentés par une personne : domicile, travail, loisirs, courses',explain:DEF}),
+ ()=>{const p=pick(PROCHE);return{key:'in'+p,prompt:'Lequel de ces lieux fait partie de l’<b>espace proche</b> ?',type:'mc',one:true,options:opts(p,shuffle(LOIN)),answer:p,explain:DEF}},
+ ()=>{const l=pick(LOIN);return{key:'out'+l,prompt:'Lequel de ces lieux ne fait <b>pas</b> partie de l’espace proche ?',type:'mc',one:true,options:opts(l,shuffle(PROCHE)),answer:l,explain:DEF+'<br>Un lieu où l’on ne va presque jamais n’en fait pas partie.'}},
+ ()=>({key:'pq',prompt:'Pourquoi nous déplaçons-nous chaque jour ?',type:'mc',one:true,options:shuffle(['pour aller à l’école, au travail, aux loisirs ou faire les courses','pour voir le pôle Nord','pour changer de pays','pour traverser l’océan']),answer:'pour aller à l’école, au travail, aux loisirs ou faire les courses',explain:'Quotidiennement, nous nous déplaçons pour aller à l’<b>école</b>, au <b>travail</b>, ou sur nos lieux de <b>loisirs</b> ou de <b>consommation</b> (les courses).'}),
+ ()=>({key:'quot',prompt:'« Quotidiennement » veut dire…',type:'mc',options:shuffle(['tous les jours','une fois par an','jamais','le dimanche']),answer:'tous les jours',explain:'<b>Quotidiennement</b> veut dire <b>tous les jours</b>.'}),
+ ()=>({key:'modes',prompt:'La marche à pied, le vélo, la voiture, les transports en commun… ce sont des…',type:'mc',one:true,options:shuffle(['modes de déplacement','points cardinaux','lieux de loisirs','continents']),answer:'modes de déplacement',explain:'Nous utilisons des <b>modes de déplacement</b> variés : la marche à pied, le vélo, la voiture, les transports en commun, etc.'}),
+ ()=>{const v=chartVals();return{key:'type',prompt:'Comment s’appelle ce type de graphique ?',visual:chart(v,CT),type:'mc',options:shuffle(['un graphique en barres','un planisphère','une rose des vents','une légende']),answer:'un graphique en barres',explain:'<b>Graphique en barres</b> : graphique représentant les données sous forme de colonnes verticales.'}},
+ ()=>({key:'col',prompt:'Dans un graphique en barres, les données sont représentées par…',type:'mc',one:true,options:shuffle(['des colonnes verticales','des parts de gâteau','des points cardinaux','des phrases']),answer:'des colonnes verticales',explain:'<b>Graphique en barres</b> : graphique représentant les données sous forme de <b>colonnes verticales</b>.'}),
+ ...[0,1].map(()=>()=>{const v=chartVals(),i=rnd(0,3);return{key:'n'+i,prompt:`Regarde le graphique. Combien d’élèves viennent à l’école <b>${low(MODES[i])}</b> ?`,visual:chart(v,CT),type:'mc',options:opts(String(v[i]),shuffle(v.filter(x=>x!==v[i]).map(String))),answer:String(v[i]),explain:`Je suis la barre « ${MODES[i]} » jusqu’en haut, puis je lis le nombre à gauche : <b>${v[i]} élèves</b>.`}}),
+ ()=>{const v=chartVals(),m=v.indexOf(Math.max(...v));return{key:'max',prompt:'Regarde le graphique. Quel mode de déplacement est le <b>plus</b> utilisé ?',visual:chart(v,CT),type:'mc',options:MODES.slice(),answer:MODES[m],explain:`La barre la plus haute est celle de « ${MODES[m]} » (${v[m]} élèves).`}},
+ ()=>{const v=chartVals(),m=v.indexOf(Math.min(...v));return{key:'min',prompt:'Regarde le graphique. Quel mode de déplacement est le <b>moins</b> utilisé ?',visual:chart(v,CT),type:'mc',options:MODES.slice(),answer:MODES[m],explain:`La barre la plus basse est celle de « ${MODES[m]} » (${v[m]} élèves).`}}
+];
+
+/* ---------- Leçons ---------- */
+const TOP={
+ monde:{c:'monde',tag:'Géo 7',title:'Aller à l’école ailleurs dans le monde',desc:'Transports individuels ou collectifs, 63 millions d’enfants non scolarisés',gen:MONDE,grp:'Aller à l’école'},
+ france:{c:'fr',tag:'Géo 8',title:'Aller à l’école en France',desc:'L’espace proche, les modes de déplacement, le graphique en barres',gen:FRANCE,grp:'Aller à l’école'},
+ custom:{c:'mix',tag:'Mon quiz',title:'Mon quiz'}};
+const LESSONS=Object.keys(TOP).filter(k=>TOP[k].grp);
+const LENS=[5,10,15,20];
+let SEL=['monde','france'],LEN=10;try{const v=JSON.parse(localStorage.getItem('geoSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||10}}catch(e){}
+const saveSel=()=>{try{localStorage.setItem('geoSophia.sel',JSON.stringify({sel:SEL,len:LEN}))}catch(e){}};
+
+const N=10;
+const PRAISE=['Bravo !','Très bien !','Super !','Génial !','Excellent !','Parfait !','Bien joué !','Championne !'];
+const SUBS=['Tu as tout compris.','Continue comme ça !','Quel cerveau !','C’est exactement ça.','Tu progresses, Sophia !','Rien ne t’arrête !'];
+let BEST={};try{BEST=JSON.parse(localStorage.getItem('geoSophia.best')||'{}')}catch(e){}
+let SOUND=true;try{SOUND=localStorage.getItem('geoSophia.sound')!=='off'}catch(e){}
+let S=null,actx=null;
+
+function chime(ok){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[300,240];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;const t=actx.currentTime+i*.12;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+function build(topic){const out=[],seen=new Set();let order;
+  if(topic==='custom'){order=[];while(order.length<LEN)order.push(...shuffle(SEL));order=shuffle(order.slice(0,LEN))}
+  else order=Array(N).fill(topic);
+  for(const t of order){let q,tries=0;do{q=pick(TOP[t].gen)();tries++}while(seen.has(t+q.key)&&tries<40);seen.add(t+q.key);q.topic=t;out.push(q)}
+  return out}
+
+function header(){return `<header><div><h1>La géographie <span>de Sophia</span></h1><p class="sub">Révisions de CM2 · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</p></div>
+  <button class="ghost" id="snd" aria-pressed="${SOUND}">Son : ${SOUND?'oui':'non'}</button></header>`}
+function bindSound(){$('#snd').onclick=()=>{SOUND=!SOUND;try{localStorage.setItem('geoSophia.sound',SOUND?'on':'off')}catch(e){}$('#snd').textContent='Son : '+(SOUND?'oui':'non');$('#snd').setAttribute('aria-pressed',SOUND)}}
+
+const card=k=>{const t=TOP[k],on=SEL.includes(k);return `<article class="lesson${on?' on':''}" style="--t:var(--c-${t.c})">
+  <div class="ltop"><span class="tag">${t.tag}</span><label class="pick"><input type="checkbox" id="sel-${k}" data-k="${k}" ${on?'checked':''}> Dans mon quiz</label></div>
+  <h3>${t.title}</h3><p>${t.desc}</p>
+  <div class="lrow"><span class="best">${BEST[k]!=null?`Meilleur score : <b>${BEST[k]}/${N}</b>`:'Pas encore essayé'}</span><button class="play" data-play="${k}">Quiz · 10 questions</button></div></article>`};
+function home(){S=null;const groups=[...new Set(LESSONS.map(k=>TOP[k].grp))];
+  $('#app').innerHTML=header()+`<p class="hello">Salut Sophia ! Choisis une leçon à réviser.</p>
+  <p class="sub" style="margin:-12px 0 0">Chaque leçon a son quiz de 10 questions. Coche « Dans mon quiz » pour mélanger plusieurs leçons et choisis le nombre de questions en bas.</p>`+
+  groups.map(g=>{const ks=LESSONS.filter(k=>TOP[k].grp===g);return `<section class="grp"><div class="ghead"><h2>${g}</h2></div><div class="grid">${ks.map(card).join('')}</div></section>`}).join('')+
+  `<div class="mybar" id="mybar"></div>`;
+  bindSound();
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>start(b.dataset.play));
+  document.querySelectorAll('.pick input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;SEL=c.checked?[...new Set([...SEL,k])]:SEL.filter(x=>x!==k);c.closest('.lesson').classList.toggle('on',c.checked);saveSel();bar()});
+  bar();window.scrollTo(0,0)}
+function bar(){const n=SEL.length,el=$('#mybar');
+  el.innerHTML=`<div class="mytxt"><b>Mon quiz</b><span>${n?`${n} leçon${n>1?'s':''} : ${LESSONS.filter(k=>SEL.includes(k)).map(k=>TOP[k].tag).join(', ')}`:'Coche des leçons pour composer ton quiz'}</span></div>
+   <div class="lens">${LENS.map(l=>`<button class="len${l===LEN?' on':''}" data-l="${l}" aria-pressed="${l===LEN}">${l}</button>`).join('')}<span>questions</span></div>
+   <button class="btn" id="go" ${n?'':'disabled'}>Lancer</button>`;
+  el.querySelectorAll('.len').forEach(b=>b.onclick=()=>{LEN=+b.dataset.l;saveSel();bar()});
+  $('#go').onclick=()=>{if(SEL.length)start('custom')}}
+
+function start(topic){S={topic,qs:build(topic),i:0,score:0,streak:0,res:[],errors:[]};quizShell();showQ()}
+function quizShell(){$('#app').innerHTML=header()+`<div class="bar" style="--t:var(--c-${TOP[S.topic].c})"><button class="ghost" id="back">← Leçons</button><div class="dots" id="dots"></div><div class="score" id="sc">0 / ${S.qs.length}</div></div><div class="qcard" id="card"></div>`;
+  bindSound();$('#back').onclick=home}
+function dots(){$('#dots').innerHTML=S.qs.map((_,k)=>`<span class="dot ${S.res[k]===true?'ok':S.res[k]===false?'ko':k===S.i?'now':''}"></span>`).join('');$('#sc').textContent=`${S.score} / ${S.qs.length}`}
+
+function showQ(){const q=S.qs[S.i];S.locked=false;dots();const c=$('#card');c.classList.remove('end');c.style.setProperty('--t',`var(--c-${TOP[q.topic].c})`);
+  let h=`<div class="qhead"><span class="tag">${TOP[q.topic].tag}</span><span>Question ${S.i+1} sur ${S.qs.length}</span></div><h2 class="prompt">${q.prompt}</h2>`;
+  if(q.visual)h+=`<div class="visual">${q.visual}</div>`;
+  const one=q.one||q.options.some(o=>String(o).length>16);
+  h+=`<div class="opts${one?' one':''}">`+q.options.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'</div>';
+  h+=`<div class="fb" id="fb" hidden></div>`;c.innerHTML=h;
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
+  c.scrollIntoView({block:'nearest'})}
+
+function answer(btn){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok=btn.textContent===String(q.answer);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===String(q.answer))b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+  feedback(ok)}
+
+function feedback(ok){const q=S.qs[S.i];S.res[S.i]=ok;chime(ok);
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.errors.push(q)}
+  const fb=$('#fb');let h;
+  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>`}
+  else h=`<div class="stamp bad">Presque !</div><p class="note bad">La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}</div>`;
+  const last=S.i===S.qs.length-1;h+=`<button class="btn wide" id="next">${last?'Voir mon score':'Question suivante →'}</button>`;
+  fb.innerHTML=h;fb.hidden=false;dots();$('#next').onclick=()=>{if(last)end();else{S.i++;showQ()}};
+  try{$('#next').focus({preventScroll:true})}catch(e){}fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+function end(){const s=S.score,k=S.topic,T=S.qs.length,r=s/T;if(k!=='custom'&&(BEST[k]==null||s>BEST[k])){BEST[k]=s;try{localStorage.setItem('geoSophia.best',JSON.stringify(BEST))}catch(e){}}
+  const stars=s===T?3:r>=.8?2:r>=.5?1:0;
+  const msg=s===T?'Parfait ! Tu es une championne de géographie !':r>=.8?'Excellent travail, bravo Sophia !':r>=.6?'Très bien ! Encore un petit effort.':'Continue, tu vas y arriver ! Relis la leçon et réessaie.';
+  const strip=x=>String(x).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+  const rev=S.errors.length?`<div class="review"><h3>À revoir</h3><ul>${S.errors.map(q=>`<li>${strip(q.prompt)} → <b>${q.answer}</b></li>`).join('')}</ul></div>`:'';
+  const c=$('#card');c.classList.add('end');c.innerHTML=`<div class="stars" aria-label="${stars} étoiles sur 3">${[0,1,2].map(i=>`<span class="${i<stars?'on':'off'}">★</span>`).join('')}</div>
+   <p class="final">${s} / ${T}</p><div class="stamp ${r>=.6?'good':'bad'}">${r>=.6?pick(PRAISE):'Courage !'}</div><p class="note ${r>=.6?'good':'bad'}">${msg}</p>${rev}
+   <div class="row"><button class="btn" id="again">Rejouer</button><button class="ghost" id="home">Choisir une autre leçon</button></div>`;
+  dots();$('#again').onclick=()=>start(k);$('#home').onclick=home;window.scrollTo({top:0,behavior:'smooth'})}
+
+home();
+}
+</script>
+</body></html>

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L’histoire de Sophia</title>
+<meta name="claude:search" content="Application de révision d'histoire pour le CM2 sur la Révolution française, sur une page de cahier à grands carreaux. On choisit une leçon et on répond à un quiz de 10 questions à choix multiples, avec correction et frise chronologique de 1789 à 1800. Leçons : 1789, le temps des Assemblées, la Terreur, la fin de la Révolution, les hommes de la Révolution et la chronologie.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@600;700&family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{
+  --paper:#fbfcff; --line:rgba(82,112,210,.13); --line-strong:rgba(82,112,210,.24); --margin:rgba(226,72,77,.45);
+  --ink:#1d2b64; --muted:#56628c; --card:#ffffff; --border:#d3daef; --soft:#eef2fc;
+  --good:#17894a; --good-bg:#e2f5e9; --bad:#cf2f2f; --bad-bg:#fde8e8;
+  --c-geo:#2f6fe0; --c-monde:#b5541c; --c-fr:#0d8fa0; --c-mix:#c2338a;
+  --b1:#7fb2ef; --b2:#79c98f; --b3:#f2d055; --b4:#f29a7f;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;
+  --f-body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --f-pen:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--line) 31px 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap>*+*{margin-top:0}</style>
+</head><body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:800;font-size:34px;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--c-mix)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ghost{background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c-geo);outline-offset:2px}
+.hello{font-family:var(--f-pen);font-size:30px;line-height:1.1;margin:0;color:var(--c-mix)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lesson{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px 16px 16px;color:var(--ink)}
+.lesson.on{border-color:var(--t);box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 25%,transparent)}
+.lesson h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.2;color:var(--t)}
+.lesson p{margin:0;color:var(--muted);font-size:15px}
+.best{font-size:14px;color:var(--muted)}
+.best b{color:var(--good)}
+.tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(120,130,170,.15);background:color-mix(in srgb,var(--t) 14%,transparent);color:var(--t)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:6px}
+.ltop,.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.lrow{margin-top:auto;padding-top:6px}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.pick input{width:20px;height:20px;accent-color:var(--t);cursor:pointer}
+.play{font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff;background:var(--t);border:none;border-radius:10px;padding:10px 14px;cursor:pointer}
+.mybar{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:12px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));background:var(--card);border-top:2px solid var(--c-mix);display:flex;align-items:center;gap:12px;flex-wrap:wrap;--t:var(--c-mix)}
+.mytxt{display:flex;flex-direction:column;flex:1 1 200px;min-width:0;font-size:14px;color:var(--muted)}
+.mytxt b{font-family:var(--f-display);font-size:18px;color:var(--c-mix)}
+.lens{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.len{font:inherit;font-weight:700;font-size:15px;min-width:42px;padding:6px 8px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+.len.on{background:var(--c-mix);border-color:var(--c-mix);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--card)}
+.dot.now{border-color:var(--t)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.score{font-family:var(--f-display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.prompt{margin:0;font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+.prompt b{color:var(--t)}
+.visual{display:flex;justify-content:center;overflow-x:auto}
+.visual svg,.explain svg{max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:14px 12px;min-height:58px;cursor:pointer;transition:transform .1s,border-color .15s;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--t);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt.dim{opacity:.5}
+.btn{font-family:var(--f-display);font-weight:800;font-size:18px;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--t)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+.fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stamp{font-family:var(--f-pen);font-weight:700;font-size:40px;line-height:1;padding:4px 16px 6px;border:3px solid currentColor;border-radius:12px;transform:rotate(-4deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.good{color:var(--good)}.stamp.bad{color:var(--bad)}
+.note{margin:0;font-family:var(--f-pen);font-size:25px;line-height:1.15}
+.note.good{color:var(--good)}.note.bad{color:var(--bad)}
+.explain{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+@keyframes stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.end{text-align:center;align-items:center}
+.stars{font-size:54px;letter-spacing:6px;line-height:1}
+.stars .on{color:#f5b301}.stars .off{color:var(--border)}
+.final{font-family:var(--f-display);font-weight:800;font-size:44px;margin:0;font-variant-numeric:tabular-nums}
+.review{text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.review h3{margin:0;font-family:var(--f-display);font-size:18px}
+.review ul{margin:0;padding-left:20px}.review li{margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+svg .ax{stroke:var(--ink);stroke-width:2}
+svg .gl{stroke:var(--muted);stroke-width:.6;opacity:.5}
+svg .yl{fill:var(--muted);font:400 12px var(--f-body);text-anchor:end}
+svg .xl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .vl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .tt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+@media (max-width:420px){.opt{font-size:17px}.prompt{font-size:19px}}
+.hero{display:flex;justify-content:center;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:8px}
+.hero svg{max-width:100%;height:auto}
+.ghead .all{padding:4px 12px;font-size:13px}
+svg .fr{fill:none;stroke:var(--ink);stroke-width:2}
+svg .fra{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .frt{stroke:var(--ink);stroke-width:1}
+svg .fry{fill:var(--muted);font:700 11px var(--f-body);text-anchor:middle}
+svg .frl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .per{fill:var(--c-geo);fill-opacity:0.45}
+svg .red{fill:var(--bad);fill-opacity:0.55}
+svg .evm{fill:var(--bad)}
+svg .evl{stroke:var(--bad);stroke-width:3}
+:root{--c-a:#2f6fe0;--c-b:#7c4ddb;--c-c:#cf2f2f;--c-d:#1f9a62;--c-e:#e07a10;--c-f:#0d8fa0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-a:#6d9cff;--c-b:#ad8bff;--c-c:#ff8080;--c-d:#4fd093;--c-e:#ffa64d;--c-f:#3fcfe0}}
+:root[data-theme="dark"]{--c-a:#6d9cff;--c-b:#ad8bff;--c-c:#ff8080;--c-d:#4fd093;--c-e:#ffa64d;--c-f:#3fcfe0}
+</style>
+
+<div class="wrap" id="app"></div>
+<p style="text-align:center;margin:0 0 32px"><a href="index.html" style="color:var(--muted)">← Le cartable de Sophia</a></p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function opts(correct,distr,n=4){const o=[correct];for(const d of distr){if(d!=null&&!o.includes(d))o.push(d);if(o.length>=n)break}return shuffle(o)}
+/* Q(clé, question, bonne réponse, mauvaises réponses, explication) */
+const Q=(key,prompt,answer,distr,explain,extra)=>()=>Object.assign({key,prompt,type:'mc',options:opts(answer,shuffle(distr)),answer,explain},extra||{});
+
+/* ---------- Frise ---------- */
+const X=d=>r1(18+(d-1789)*27.5);
+function r1(x){return Math.round(x*10)/10}
+function frise(o={}){let s=`<svg width="350" height="${o.label?120:96}" viewBox="0 0 350 ${o.label?120:96}" role="img" aria-label="Frise chronologique de 1789 à 1800">`;
+  if(o.per){const [a,b,cls]=o.per;s+=`<rect class="${cls||'per'}" x="${X(a)}" y="30" width="${r1(X(b)-X(a))}" height="22"/>`}
+  s+=`<rect class="fr" x="${X(1789)}" y="30" width="${r1(X(1800)-X(1789))}" height="22"/><polygon class="fra" points="${X(1800)},26 ${X(1800)+14},41 ${X(1800)},56"/>`;
+  for(let y=1789;y<=1800;y++){s+=`<line class="frt" x1="${X(y)}" y1="30" x2="${X(y)}" y2="52"/>`;if(y<1800)s+=`<text class="fry" x="${r1(X(y)+13.75)}" y="70">${String(y).slice(2)}</text>`}
+  s+=`<text class="fry" x="${X(1789)}" y="86" style="text-anchor:start">1789</text><text class="fry" x="${X(1800)}" y="86" style="text-anchor:end">1800</text>`;
+  if(o.ev!=null){const x=X(o.ev);s+=`<polygon class="evm" points="${x},28 ${x-7},14 ${x+7},14"/><line class="evl" x1="${x}" y1="28" x2="${x}" y2="54"/>`}
+  if(o.label)s+=`<text class="frl" x="175" y="110">${o.label}</text>`;
+  return s+'</svg>'}
+
+/* Événements (date décimale : année + mois/12) */
+const EV=[['l’ouverture des États généraux',1789+4/12,'5 mai 1789'],['la prise de la Bastille',1789+6.4/12,'14 juillet 1789'],['la Déclaration des droits de l’homme et du citoyen',1789+7.8/12,'26 août 1789'],
+ ['l’arrestation de Louis XVI à Varennes',1791+5.7/12,'21 juin 1791'],['la bataille de Valmy et la proclamation de la République',1792+8.7/12,'septembre 1792'],['l’exécution de Louis XVI',1793+0.7/12,'21 janvier 1793'],
+ ['l’exécution de Robespierre',1794+6.9/12,'juillet 1794 (10 thermidor an II)'],['le coup d’État du général Bonaparte',1799+10.3/12,'9 novembre 1799 (18 brumaire an VIII)']];
+const REG=[['la monarchie constitutionnelle',1789.5,1792.7],['la 1re République',1792.7,1795.8],['le Directoire',1795.8,1799.85]];
+const REGN=['la monarchie absolue',...REG.map(r=>r[0])];
+const FRISE=[
+ ...[0,1,2].map(()=>()=>{const i=rnd(0,EV.length-1),e=EV[i];const others=EV.filter(x=>Math.floor(x[1])!==Math.floor(e[1])).map(x=>x[0]);
+   return{key:'ev'+i,prompt:'Quel événement est marqué par le triangle sur la frise ?',visual:frise({ev:e[1]}),type:'mc',one:true,options:opts(e[0],shuffle(others)),answer:e[0],explain:`C’est <b>${e[0]}</b> : ${e[2]}.`,after:frise({ev:e[1],label:e[2]})}}),
+ ...[0,1].map(()=>()=>{const i=rnd(0,EV.length-1),e=EV[i],y=String(Math.floor(e[1]));
+   return{key:'an'+i,prompt:`En quelle année a eu lieu <b>${e[0]}</b> ?`,type:'mc',options:opts(y,shuffle(['1789','1790','1791','1792','1793','1794','1795','1799'])),answer:y,explain:`${e[0][0].toUpperCase()+e[0].slice(1)} : <b>${e[2]}</b>.`,after:frise({ev:e[1],label:e[2]})}}),
+ ...[0,1].map(()=>()=>{const r=pick(REG);return{key:'rg'+r[0],prompt:'Quel régime politique correspond à la période en couleur ?',visual:frise({per:[r[1],r[2]]}),type:'mc',one:true,options:shuffle(REGN),answer:r[0],explain:'Avant 1789 : la <b>monarchie absolue</b>. Puis la <b>monarchie constitutionnelle</b> (1789-1792), la <b>1re République</b> (septembre 1792) et le <b>Directoire</b> (1795-1799).'}}),
+ ()=>({key:'ter',prompt:'Quelle période est coloriée en rouge sur la frise ?',visual:frise({per:[1793+4/12,1794+7/12,'red']}),type:'mc',one:true,options:shuffle(['la Terreur','le Directoire','la monarchie absolue','la Grande Peur']),answer:'la Terreur',explain:'<b>La Terreur</b> : de mai 1793 à fin juillet 1794.'}),
+ ()=>{const [a,b]=shuffle(EV).slice(0,2).sort((x,y)=>x[1]-y[1]);return{key:'ord'+a[0]+b[0],prompt:'Quel événement a eu lieu <b>en premier</b> ?',type:'mc',one:true,options:shuffle([a[0],b[0]]),answer:a[0],explain:`${a[0][0].toUpperCase()+a[0].slice(1)} : ${a[2]}.<br>${b[0][0].toUpperCase()+b[0].slice(1)} : ${b[2]}.`,after:frise({ev:a[1]})}},
+ ()=>{const [a,b]=shuffle(EV).slice(0,2).sort((x,y)=>x[1]-y[1]);return{key:'ord2'+a[0]+b[0],prompt:'Quel événement a eu lieu <b>en premier</b> ?',type:'mc',one:true,options:shuffle([a[0],b[0]]),answer:a[0],explain:`${a[0][0].toUpperCase()+a[0].slice(1)} : ${a[2]}.<br>${b[0][0].toUpperCase()+b[0].slice(1)} : ${b[2]}.`,after:frise({ev:a[1]})}}
+];
+
+/* ---------- Ch. 1 : 1789 ---------- */
+const CH1=[
+ Q('cause','À la fin du XVIII<sup>e</sup> siècle, pourquoi le peuple est-il mécontent ?','les mauvaises récoltes font grimper le prix du pain',['le roi a baissé les impôts','il y a trop de fêtes au château','les paysans ont trop de terres'],'Les <b>mauvaises récoltes</b> font grimper le <b>prix du pain</b>, aliment de base, et le roi veut lever de <b>nouveaux impôts</b>.',{one:true}),
+ Q('caisse','Les caisses de l’État sont…','vides',['pleines','fermées','cachées'],'Les caisses de l’État sont <b>vides</b> : les guerres (comme celle de l’indépendance des États-Unis en 1776) ont coûté cher et la cour dépense trop.'),
+ Q('usa','Quelle guerre a coûté très cher à la France ?','la guerre d’indépendance des États-Unis',['la guerre de Cent Ans','la Première Guerre mondiale','la guerre de Troie'],'Les guerres ont coûté cher, dont la guerre d’<b>indépendance des États-Unis</b> (1776).',{one:true}),
+ Q('eg','Le 5 mai 1789, Louis XVI réunit…','les États généraux',['la Convention','le Directoire','le Comité de salut public'],'Le <b>5 mai 1789</b>, Louis XVI réunit les <b>États généraux</b> pour trouver une solution aux problèmes d’argent du royaume.'),
+ Q('ordres','Quels sont les trois ordres ?','la noblesse, le clergé, le tiers état',['le roi, la reine, le peuple','les paysans, les soldats, les marchands','les Montagnards, les Girondins, les Chouans'],'Les États généraux réunissent les députés des <b>trois ordres</b> : la <b>noblesse</b>, le <b>clergé</b> et le <b>tiers état</b>.',{one:true}),
+ Q('90','Le tiers état représente quelle part de la population ?','90 %',['10 %','50 %','25 %'],'Le tiers état représente <b>90 %</b> de la population : c’est pourquoi il trouve injuste le vote par ordre.'),
+ Q('dol','Où le peuple écrit-il ses plaintes et ses demandes ?','dans les cahiers de doléances',['dans le journal de Marat','sur les murs de la Bastille','dans la Constitution'],'Chaque ordre récolte les plaintes et les demandes du peuple dans des <b>cahiers de doléances</b>.',{one:true}),
+ Q('vote','Aux États généraux, le vote se fait…','par ordre et non par tête',['par tête et non par ordre','à main levée par tout le peuple','par le roi seul'],'Le vote se fait <b>par ordre</b> (une voix par ordre) et non par tête : le tiers état trouve cela injuste.',{one:true}),
+ Q('rec','Que réclame le tiers état ?','l’égalité devant l’impôt et une monarchie modérée',['plus d’impôts pour les paysans','le retour de la monarchie absolue','la fin de l’école'],'Le tiers état réclame l’<b>égalité devant l’impôt</b> et une <b>monarchie modérée</b>.',{one:true}),
+ Q('jdp','Le 20 juin 1789, les députés jurent de ne pas se séparer avant d’avoir donné une constitution à la France. C’est…','le Serment du Jeu de Paume',['la prise de la Bastille','la Grande Peur','le coup d’État'],'C’est le <b>Serment du Jeu de Paume</b>, le <b>20 juin 1789</b>.',{one:true}),
+ Q('const','Une constitution, c’est…','les règles essentielles qui organisent un pays',['une prison royale','un impôt payé au roi','une chanson révolutionnaire'],'<b>Constitution</b> : règles essentielles adoptées par un pays. Elles définissent la façon dont il est gouverné, l’organisation des pouvoirs et les droits des habitants.',{one:true}),
+ Q('bas','Que se passe-t-il le 14 juillet 1789 ?','la prise de la Bastille',['l’exécution du roi','la bataille de Valmy','la fuite à Varennes'],'Le <b>14 juillet 1789</b>, des Parisiens s’emparent de la <b>prison de la Bastille</b>, symbole du pouvoir du roi.',{after:frise({ev:1789+6.4/12,label:'14 juillet 1789'})}),
+ Q('bsym','La Bastille était une prison, symbole…','du pouvoir du roi',['de la République','de la liberté','de l’Église'],'La Bastille est le symbole du <b>pouvoir du roi</b>. Les Parisiens y prennent des armes et des munitions et libèrent les prisonniers.'),
+ Q('gp','Dans les campagnes, à l’été 1789, les paysans attaquent les seigneurs dans les châteaux. C’est…','la Grande Peur',['la Terreur','le Directoire','la Marseillaise'],'Affamés et apeurés, les paysans attaquent les seigneurs : c’est la <b>Grande Peur</b>.'),
+ Q('4a','Que vote l’Assemblée le 4 août 1789 ?','l’abolition des privilèges',['la mort du roi','la guerre à l’Autriche','le calendrier républicain'],'Le <b>4 août 1789</b>, l’Assemblée vote l’<b>abolition des privilèges</b> : les droits féodaux des seigneurs sont supprimés.'),
+ Q('ddhc','Le 26 août 1789, l’Assemblée adopte…','la Déclaration des droits de l’homme et du citoyen',['le Serment du Jeu de Paume','la Constitution de 1795','le drapeau tricolore'],'Le <b>26 août 1789</b> : la <b>Déclaration des droits de l’homme et du citoyen</b>.',{one:true}),
+ Q('libres','Que proclame la Déclaration des droits de l’homme et du citoyen ?','les hommes naissent libres et égaux en droits',['le roi a tous les pouvoirs','les nobles ne paient pas d’impôts','la France est un empire'],'Elle proclame que « <b>les hommes naissent libres et égaux en droits</b> ».',{one:true}),
+ Q('cit','Après 1789, les Français ne sont plus les sujets du roi mais…','les citoyens d’une nation',['les serviteurs des nobles','les soldats du roi','les esclaves de l’État'],'Les Français deviennent les <b>citoyens d’une nation</b>.',{one:true})
+];
+
+/* ---------- Le temps des Assemblées ---------- */
+const ASS=[
+ Q('ac','Quelle assemblée siège du 9 juillet 1789 au 30 septembre 1791 ?','l’Assemblée nationale constituante',['l’Assemblée législative','la Convention','le Directoire'],'Du 9 juillet 1789 au 30 septembre 1791 : l’<b>Assemblée nationale constituante</b>.',{one:true}),
+ Q('al','Quelle assemblée siège du 1er octobre 1791 au 21 septembre 1792 ?','l’Assemblée législative',['l’Assemblée nationale constituante','la Convention','les États généraux'],'Du 1<sup>er</sup> octobre 1791 au 21 septembre 1792 : l’<b>Assemblée législative</b>.',{one:true}),
+ Q('83','En combien de départements la France est-elle découpée ?','83',['93','101','13'],'La Constituante organise la France en <b>83 départements</b> (en 1790), eux-mêmes divisés en districts, en cantons et en communes.'),
+ Q('roi91','Avec la Constitution de 1791, le roi…','ne gouverne plus seul et doit prêter serment au pays',['a encore plus de pouvoirs','est remplacé par cinq directeurs','devient empereur'],'Le roi <b>ne gouverne plus seul</b> et doit <b>prêter serment</b> au pays : c’est la <b>monarchie constitutionnelle</b>.',{one:true}),
+ Q('imp','Avec la Constitution de 1791, qui paie des impôts ?','tous les Français',['seulement les paysans','seulement les nobles','personne'],'<b>Tous les Français</b> paient des impôts et la justice est <b>gratuite</b>.'),
+ Q('elus','Qui est désormais élu ?','les députés, les juges et les fonctionnaires',['seulement le roi','seulement les nobles','personne'],'Les <b>députés</b>, les <b>juges</b> et les <b>fonctionnaires</b> sont désormais élus.',{one:true}),
+ Q('clerge','Que deviennent les terres du clergé ?','elles sont confisquées',['elles sont données aux nobles','elles sont rendues au pape','elles restent à l’Église'],'Les terres du clergé sont <b>confisquées</b> et les prêtres sont <b>élus et payés par l’État</b>.'),
+ Q('var','Que se passe-t-il à Varennes le 21 juin 1791 ?','Louis XVI, en fuite, est arrêté',['la République est proclamée','les Français gagnent une bataille','Robespierre est guillotiné'],'Louis XVI tente de fuir à l’étranger : il est <b>arrêté à Varennes</b> le <b>21 juin 1791</b> et ramené à Paris. Le peuple ne lui fait plus confiance.',{one:true,after:frise({ev:1791+5.7/12,label:'21 juin 1791 : Varennes'})}),
+ Q('aut','En 1792, la France déclare la guerre…','à l’Autriche',['à l’Angleterre','à l’Espagne','aux États-Unis'],'En 1792, la France déclare la guerre à l’<b>Autriche</b> (et à la Prusse), qui soutiennent Louis XVI.'),
+ Q('tui','Le 10 août 1792, les Parisiens prennent d’assaut…','le palais des Tuileries',['la Bastille','le château de Versailles','la prison du Temple'],'Le <b>10 août 1792</b>, les Parisiens prennent d’assaut le <b>palais des Tuileries</b>. Louis XVI est enfermé dans la <b>prison du Temple</b>.'),
+ Q('temple','Où Louis XVI est-il enfermé en 1792 ?','à la prison du Temple',['à la Bastille','aux Tuileries','à Varennes'],'Après la déchéance du roi, Louis XVI est enfermé dans la <b>prison du Temple</b>.'),
+ Q('valmy','Le 20 septembre 1792, les Français sont vainqueurs à…','Valmy',['Varennes','Versailles','Waterloo'],'Le <b>20 septembre 1792</b>, les armées révolutionnaires sont victorieuses à <b>Valmy</b>.',{after:frise({ev:1792+8.7/12,label:'20 septembre 1792 : Valmy'})}),
+ Q('dant','Quel député demande aux Français de participer à la guerre contre l’Autriche ?','Danton',['Louis XVI','Bonaparte','Rouget de Lisle'],'Le député <b>Danton</b> organise la résistance : de nombreux volontaires s’enrôlent dans les armées.'),
+ Q('sc','Pourquoi appelle-t-on certains révolutionnaires les « sans-culottes » ?','ils portent un pantalon et non la culotte des gens riches',['ils n’ont pas de chaussures','ils sont trop pauvres pour s’habiller','ils portent une robe'],'Le <b>sans-culotte</b> porte un <b>pantalon</b> et non la <b>culotte</b> des gens riches.',{one:true}),
+ Q('bon','Le bonnet phrygien était le symbole…','des esclaves affranchis',['des rois de France','des soldats anglais','des prêtres'],'Le <b>bonnet phrygien</b> est le symbole des <b>esclaves affranchis</b> (libérés). C’est aussi la coiffe de <b>Marianne</b>.'),
+ Q('mar','Quel personnage, symbole de la République, porte le bonnet phrygien ?','Marianne',['Jeanne d’Arc','Marie-Antoinette','Charlemagne'],'Le bonnet phrygien est la coiffe de <b>Marianne</b>, surnom donné à la République française.'),
+ Q('vf1','Vrai ou faux ? « Sous l’Assemblée constituante, seuls les riches paient les nouveaux impôts. »','Faux',['Vrai'],'<b>Faux</b> : <b>tous</b> les Français paient des impôts.'),
+ Q('vf2','Vrai ou faux ? « Sous l’Assemblée législative, Louis XVI est enfermé à la Bastille. »','Faux',['Vrai'],'<b>Faux</b> : il est enfermé à la <b>prison du Temple</b>. La Bastille a été prise en 1789.')
+];
+
+/* ---------- Ch. 3 : de la monarchie constitutionnelle à la Terreur ---------- */
+const CH3=[
+ Q('mc','Quand les pouvoirs du roi sont limités par une constitution, on parle de…','monarchie constitutionnelle',['monarchie absolue','république','dictature'],'Les pouvoirs du roi sont <b>limités</b> par des textes et par une assemblée élue : la France devient une <b>monarchie constitutionnelle</b>.',{one:true}),
+ Q('3p','Dans la monarchie constitutionnelle, les 3 pouvoirs sont…','séparés',['tous au roi','supprimés','donnés à l’Église'],'Les <b>3 pouvoirs</b> (faire les lois, les faire appliquer, juger) sont <b>séparés</b>.'),
+ Q('emig','Comment appelle-t-on les nobles qui ont fui à l’étranger ?','les émigrés',['les sans-culottes','les Girondins','les Chouans'],'Les <b>émigrés</b> sont les nobles qui ont fui à l’étranger. Louis XVI veut les rejoindre.'),
+ Q('guil','Quand Louis XVI est-il guillotiné ?','le 21 janvier 1793',['le 14 juillet 1789','le 21 juin 1791','le 9 novembre 1799'],'Arrêté en août 1792, jugé pour <b>trahison</b>, Louis XVI est guillotiné le <b>21 janvier 1793</b>.',{after:frise({ev:1793+0.7/12,label:'21 janvier 1793'})}),
+ Q('trah','Pour quel motif Louis XVI est-il jugé ?','trahison',['vol','mensonge','paresse'],'Louis XVI est jugé pour <b>trahison</b> : il est accusé d’avoir soutenu les ennemis de la France.'),
+ Q('marse','À quelle occasion la Marseillaise est-elle écrite ?','la guerre de 1792',['le sacre du roi','la fête de Noël','le Serment du Jeu de Paume'],'La <b>Marseillaise</b> est écrite à l’occasion de la <b>guerre de 1792</b>, par <b>Rouget de Lisle</b>.'),
+ Q('rdl','Qui a écrit la Marseillaise ?','Rouget de Lisle',['Robespierre','Danton','Napoléon Bonaparte'],'La Marseillaise a été écrite par <b>Rouget de Lisle</b> en 1792.'),
+ Q('pd','Face aux défaites, l’Assemblée déclare…','« la Patrie en danger »',['« la paix pour toujours »','« vive le roi »','« la fin de la guerre »'],'L’Assemblée déclare « <b>la Patrie en danger</b> » : 300 000 volontaires rejoignent l’armée.'),
+ Q('300','Combien de volontaires rejoignent l’armée en 1792 ?','300 000',['3 000','30 000','3 millions'],'<b>300 000 volontaires</b> rallient l’armée de la France révolutionnaire.'),
+ Q('conv','Quelle nouvelle assemblée, élue au suffrage universel, proclame la première République ?','la Convention',['l’Assemblée législative','les États généraux','le Directoire'],'La <b>Convention</b>, élue au suffrage universel, proclame la <b>première République</b> en septembre 1792.'),
+ Q('cal','Le 22 septembre 1792 est le premier jour…','du calendrier républicain',['de la Terreur','de l’Empire','des États généraux'],'Le <b>22 septembre 1792</b> est le premier jour du <b>calendrier républicain</b> (ou calendrier révolutionnaire).'),
+ Q('mg','La Convention est divisée entre…','les Montagnards et les Girondins',['les nobles et le clergé','les Chouans et les émigrés','les Français et les Anglais'],'La Convention est divisée entre les <b>Montagnards</b>, qui veulent se débarrasser des monarchistes, et les <b>Girondins</b>, moins violents. Les Montagnards évincent (écartent) les Girondins.',{one:true}),
+ Q('plusv','Qui sont les plus violents à la Convention ?','les Montagnards',['les Girondins','les Chouans','les émigrés'],'Les <b>Montagnards</b> veulent se débarrasser des monarchistes. Les Girondins sont moins violents.'),
+ Q('chou','Comment appelle-t-on les révoltés de l’ouest de la France (Bretagne, Vendée), restés fidèles au roi ?','les Chouans',['les sans-culottes','les Montagnards','les Girondins'],'Ce sont les <b>Chouans</b>. Ils refusent d’aller faire la guerre et rejettent la République et la déchristianisation. Leur révolte est écrasée dans le sang.',{one:true}),
+ Q('dech','La déchristianisation, c’est…','empêcher les gens de pratiquer la religion chrétienne',['construire de nouvelles églises','élire les prêtres','fêter Noël'],'<b>Déchristianisation</b> : fait d’empêcher les gens de pratiquer la religion chrétienne, au besoin par la force.',{one:true}),
+ Q('csp','Qu’est-ce que la Convention met en place pour faire face à la situation ?','le Comité de salut public',['le Directoire','les États généraux','la Bastille'],'La Convention met en place le <b>Comité de salut public</b>, composé d’une douzaine d’hommes dont <b>Robespierre</b> et <b>Saint-Just</b>.'),
+ Q('susp','Que fait le Comité de salut public pendant la Terreur ?','il pourchasse et guillotine les suspects',['il libère tous les prisonniers','il rend le pouvoir au roi','il supprime l’armée'],'Il pourchasse les <b>suspects</b> (nobles, prêtres et opposants à la Révolution) et les guillotine après un procès sommaire.',{one:true}),
+ Q('ter','La Terreur, c’est…','des mesures violentes prises pour sauver la Révolution',['une grande fête révolutionnaire','la peur des paysans en 1789','le nom du calendrier républicain'],'<b>La Terreur</b> : nom donné aux violentes mesures politiques, économiques et militaires prises pour sauver la Révolution. Le pouvoir est exercé par le Comité de salut public qui utilise la force et la répression.',{one:true}),
+ Q('terd','Quelles sont les dates de la Terreur ?','1793 – 1794',['1789 – 1790','1795 – 1799','1791 – 1792'],'La Terreur dure de <b>1793 à 1794</b>.',{after:frise({per:[1793+4/12,1794+7/12,'red'],label:'La Terreur'})})
+];
+
+/* ---------- Ch. 4 : la fin de la Révolution ---------- */
+const CH4=[
+ Q('rob','Comment finit Robespierre ?','il est guillotiné en été 1794',['il devient roi','il part en Amérique','il devient directeur'],'Robespierre et ses alliés sont <b>guillotinés</b> à leur tour, en <b>été 1794</b> (thermidor an II).',{one:true}),
+ Q('dir','La Constitution de 1795 confie le pouvoir à cinq directeurs. Ce régime s’appelle…','le Directoire',['la Terreur','la monarchie absolue','la Convention'],'Le pouvoir est confié à <b>cinq directeurs</b> pour éviter une dictature : c’est le <b>Directoire</b>.'),
+ Q('5','À combien de directeurs le Directoire confie-t-il le pouvoir ?','5',['1','3','12'],'La Constitution de 1795 confie le pouvoir à <b>cinq directeurs</b>, pour éviter une dictature.'),
+ Q('pq5','Pourquoi confier le pouvoir à plusieurs directeurs ?','pour éviter une dictature',['pour aller plus vite','pour faire plaisir au roi','parce qu’il y a cinq départements'],'Plusieurs directeurs plutôt qu’un seul chef : c’est pour <b>éviter une dictature</b>.',{one:true}),
+ Q('bona','Le 18 brumaire an VIII (9 novembre 1799), qui prend le pouvoir lors d’un coup d’État ?','le général Napoléon Bonaparte',['Robespierre','Louis XVI','Danton'],'Le <b>18 brumaire an VIII</b> (9 novembre 1799), le <b>général Napoléon Bonaparte</b> prend le pouvoir.',{after:frise({ev:1799+10.3/12,label:'9 novembre 1799 : coup d’État'})}),
+ Q('cde','Un coup d’État, c’est…','le renversement d’un régime politique par la force',['une élection','une fête nationale','un impôt sur le pain'],'<b>Coup d’État</b> : renversement d’un régime politique par la force.',{one:true}),
+ Q('dep','En 1790, la France est divisée en…','départements',['royaumes','provinces','colonies'],'En 1790, la France est divisée en <b>départements</b> (83).'),
+ Q('metre','En 1795, quelle unité de mesure officielle la France choisit-elle ?','le mètre',['le pied','le pouce','la toise'],'En 1795, la France choisit le <b>mètre</b>. Avant, on mesurait par rapport au corps humain : le pied, le pouce, la toise…'),
+ Q('avant','Avant 1795, comment se faisaient les mesures ?','par rapport au corps humain (le pied, le pouce…)',['avec le mètre','avec des ordinateurs','avec le kilogramme'],'Avant, les mesures se faisaient par rapport à l’<b>être humain</b> : le pied, le pouce, la toise…',{one:true}),
+ Q('grave','Comment s’appelait au début le kilogramme ?','le grave',['le gramme','la livre','le litre'],'Le « <b>grave</b> » est le nom original du kilogramme : la masse d’un <b>décimètre cube d’eau</b>.'),
+ Q('m3','Un mètre cube (1 m³), c’est…','un cube d’un mètre de côté',['un carré d’un mètre de côté','un litre d’eau','une règle d’un mètre'],'<b>1 mètre cube</b> correspond à un cube d’un mètre de côté.'),
+ Q('etal','Où sont déposés les étalons du mètre et du grave ?','aux Archives nationales de France',['à la Bastille','au château de Versailles','à la tour Eiffel'],'Les <b>étalons</b> en platine du mètre et du grave sont déposés aux <b>Archives nationales de France</b>.',{one:true}),
+ Q('unif','L’unification des poids et mesures facilite…','le commerce et la diffusion des sciences',['les guerres','la Terreur','les impôts du roi'],'Cette unification facilite le <b>commerce</b> et la diffusion des <b>sciences</b>.',{one:true}),
+ Q('maire','Après la Révolution, qui enregistre les naissances, les mariages et les décès ?','le maire de chaque commune',['le curé','le roi','le général'],'L’état civil est <b>laïcisé</b> : ce n’est plus le curé mais le <b>maire</b> de chaque commune qui enregistre les naissances, les mariages et les décès.',{one:true}),
+ Q('hymne','La Marseillaise est toujours notre…','hymne national',['drapeau','devise','constitution'],'La Marseillaise est toujours notre <b>hymne national</b>.'),
+ Q('drap','Le drapeau tricolore a été créé en…','1789',['1792','1799','1806'],'Le drapeau <b>tricolore</b> a été créé en <b>1789</b>.'),
+ Q('blanc','Dans le drapeau tricolore, le blanc était la couleur…','du roi',['de Paris','de la République','de l’Église'],'<b>Blanc</b> : la couleur du roi. <b>Bleu et rouge</b> : les couleurs de Paris.'),
+ Q('br','Le bleu et le rouge du drapeau sont les couleurs…','de Paris',['du roi','de l’Autriche','de la mer et du feu'],'<b>Bleu et rouge</b> : les couleurs de Paris. <b>Blanc</b> : la couleur du roi.'),
+ Q('ddhc2','Où figure toujours la Déclaration des droits de l’homme et du citoyen ?','dans notre Constitution',['dans le calendrier républicain','sur le drapeau','dans la Marseillaise'],'Elle figure toujours dans notre <b>Constitution</b> et a inspiré beaucoup de constitutions étrangères.'),
+ Q('calab','En quelle année le calendrier républicain est-il abandonné ?','1806',['1792','1795','1799'],'Le calendrier républicain est abandonné en <b>1806</b>.')
+];
+
+/* ---------- Les hommes de la Révolution ---------- */
+const MEN=['Danton','Marat','Saint-Just','Robespierre'];
+const HQ=(key,prompt,ans,expl)=>Q(key,prompt,ans,MEN.filter(m=>m!==ans),expl);
+const HOM=[
+ HQ('inc','Quel révolutionnaire était surnommé « l’Incorruptible » ?','Robespierre','<b>Robespierre</b>, avocat du tiers état, est surnommé « l’<b>Incorruptible</b> ».'),
+ HQ('arch','Quel révolutionnaire était surnommé « l’archange de la Terreur » ?','Saint-Just','<b>Saint-Just</b> est surnommé « l’<b>archange de la Terreur</b> ».'),
+ HQ('journ','Quel révolutionnaire était médecin, scientifique et journaliste ?','Marat','<b>Marat</b> : médecin, scientifique et journaliste. Il encourage la Révolution grâce à son journal.'),
+ HQ('ass','Quel révolutionnaire a été assassiné en 1793 ?','Marat','<b>Marat</b> a été <b>assassiné</b> en 1793. Danton, Saint-Just et Robespierre ont été guillotinés en 1794.'),
+ HQ('min','Quel révolutionnaire a été ministre de la Justice ?','Danton','<b>Danton</b>, avocat du tiers état, a été <b>ministre de la Justice</b>.'),
+ HQ('mod','Quel Montagnard était plus modéré que Robespierre ?','Danton','<b>Danton</b> était Montagnard, mais <b>plus modéré</b> que Robespierre. Il a été guillotiné en 1794.'),
+ HQ('jeune','Qui était le plus jeune député élu de la Convention ?','Saint-Just','<b>Saint-Just</b> était le <b>plus jeune député</b> élu de la Convention.'),
+ HQ('noble','Lequel venait de la petite noblesse ?','Saint-Just','<b>Saint-Just</b> venait de la <b>petite noblesse</b>. Danton, Marat et Robespierre venaient du tiers état.'),
+ HQ('pauv','Quel révolutionnaire défendait les pauvres dans son journal ?','Marat','<b>Marat</b>, contre le roi et l’aristocratie, défendait les <b>pauvres</b>.'),
+ HQ('csp','Quel révolutionnaire, responsable du Comité de salut public, installe la Terreur ?','Robespierre','<b>Robespierre</b> installe la <b>Terreur</b>. Il est responsable du <b>Comité de salut public</b>.'),
+ HQ('dev','Quel révolutionnaire a créé la devise « Liberté, Égalité, Fraternité » ?','Robespierre','<b>Robespierre</b> a créé la devise « <b>Liberté, Égalité, Fraternité</b> ».'),
+ HQ('1789','Lequel a été député dès 1789, puis à la Convention ?','Robespierre','<b>Robespierre</b> a été député <b>dès 1789</b>, puis à la <b>Convention</b>.'),
+ HQ('roi','Lequel voulait faire mourir le roi, lors d’un procès très important ?','Saint-Just','<b>Saint-Just</b>, très proche des idées de Robespierre, voulait faire mourir le roi.'),
+ Q('dev2','Quelle est la devise créée par Robespierre ?','Liberté, Égalité, Fraternité',['Travail, Famille, Patrie','Un pour tous, tous pour un','Dieu et mon droit'],'La devise « <b>Liberté, Égalité, Fraternité</b> » est toujours celle de la France.'),
+ Q('mort','Comment sont morts Danton, Saint-Just et Robespierre ?','guillotinés en 1794',['assassinés en 1793','exilés en Amérique','morts de vieillesse'],'Danton, Saint-Just et Robespierre ont été <b>guillotinés en 1794</b>. Marat a été assassiné en 1793.'),
+ Q('parti','Danton, Marat, Saint-Just et Robespierre étaient tous…','Montagnards',['Girondins','Chouans','émigrés'],'Ils étaient tous <b>Montagnards</b>.')
+];
+
+/* ---------- Leçons ---------- */
+const TOP={
+ ch1:{c:'a',tag:'Chapitre 1',title:'1789, le début de la Révolution',desc:'États généraux, Jeu de Paume, Bastille, 4 août, Déclaration des droits',gen:CH1,grp:'La Révolution française'},
+ ass:{c:'b',tag:'Fiche 2',title:'Le temps des Assemblées',desc:'Constituante, Législative, Varennes, Tuileries, Valmy, sans-culottes',gen:ASS,grp:'La Révolution française'},
+ ch3:{c:'c',tag:'Chapitre 3',title:'De la monarchie constitutionnelle à la Terreur',desc:'La fuite du roi, la République, Montagnards, Chouans, la Terreur',gen:CH3,grp:'La Révolution française'},
+ ch4:{c:'d',tag:'Chapitre 4',title:'La fin de la Révolution',desc:'Le Directoire, Bonaparte, le mètre, le drapeau, la Marseillaise',gen:CH4,grp:'La Révolution française'},
+ hom:{c:'e',tag:'Fiche 3',title:'Les hommes de la Révolution',desc:'Danton, Marat, Saint-Just, Robespierre',gen:HOM,grp:'La Révolution française'},
+ fri:{c:'f',tag:'Frise',title:'Chronologie de la Révolution',desc:'Les dates sur la frise, les régimes politiques, la Terreur',gen:FRISE,grp:'La Révolution française'},
+ custom:{c:'mix',tag:'Mon quiz',title:'Mon quiz'}};
+const LESSONS=Object.keys(TOP).filter(k=>TOP[k].grp);
+const LENS=[5,10,15,20,30];
+let SEL=LESSONS.slice(),LEN=20;try{const v=JSON.parse(localStorage.getItem('histSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||20}}catch(e){}
+const saveSel=()=>{try{localStorage.setItem('histSophia.sel',JSON.stringify({sel:SEL,len:LEN}))}catch(e){}};
+
+const N=10;
+const PRAISE=['Bravo !','Très bien !','Super !','Génial !','Excellent !','Parfait !','Bien joué !','Championne !'];
+const SUBS=['Tu as tout compris.','Continue comme ça !','Quelle mémoire !','C’est exactement ça.','Tu progresses, Sophia !','Rien ne t’arrête !'];
+let BEST={};try{BEST=JSON.parse(localStorage.getItem('histSophia.best')||'{}')}catch(e){}
+let SOUND=true;try{SOUND=localStorage.getItem('histSophia.sound')!=='off'}catch(e){}
+let S=null,actx=null;
+
+function chime(ok){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[300,240];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;const t=actx.currentTime+i*.12;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+function build(topic){const out=[],seen=new Set();let order;
+  if(topic==='custom'){order=[];while(order.length<LEN)order.push(...shuffle(SEL));order=shuffle(order.slice(0,LEN))}
+  else order=Array(N).fill(topic);
+  for(const t of order){let q,tries=0;do{q=pick(TOP[t].gen)();tries++}while(seen.has(t+q.key)&&tries<40);seen.add(t+q.key);q.topic=t;out.push(q)}
+  return out}
+
+function header(){return `<header><div><h1>L’histoire <span>de Sophia</span></h1><p class="sub">Révisions de CM2 · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</p></div>
+  <button class="ghost" id="snd" aria-pressed="${SOUND}">Son : ${SOUND?'oui':'non'}</button></header>`}
+function bindSound(){$('#snd').onclick=()=>{SOUND=!SOUND;try{localStorage.setItem('histSophia.sound',SOUND?'on':'off')}catch(e){}$('#snd').textContent='Son : '+(SOUND?'oui':'non');$('#snd').setAttribute('aria-pressed',SOUND)}}
+
+const card=k=>{const t=TOP[k],on=SEL.includes(k);return `<article class="lesson${on?' on':''}" style="--t:var(--c-${t.c})">
+  <div class="ltop"><span class="tag">${t.tag}</span><label class="pick"><input type="checkbox" id="sel-${k}" data-k="${k}" ${on?'checked':''}> Dans mon quiz</label></div>
+  <h3>${t.title}</h3><p>${t.desc}</p>
+  <div class="lrow"><span class="best">${BEST[k]!=null?`Meilleur score : <b>${BEST[k]}/${N}</b>`:'Pas encore essayé'}</span><button class="play" data-play="${k}">Quiz · 10 questions</button></div></article>`};
+function home(){S=null;const groups=[...new Set(LESSONS.map(k=>TOP[k].grp))];
+  $('#app').innerHTML=header()+`<p class="hello">Salut Sophia ! Choisis une leçon à réviser.</p>
+  <p class="sub" style="margin:-12px 0 0">Chaque leçon a son quiz de 10 questions. Coche « Dans mon quiz » pour mélanger plusieurs leçons et choisis le nombre de questions en bas.</p>`+
+  `<div class="hero">${frise({per:[1793+4/12,1794+7/12,'red'],label:'1789 – 1799 : la Révolution française'})}</div>`+
+  groups.map(g=>{const ks=LESSONS.filter(k=>TOP[k].grp===g);return `<section class="grp"><div class="ghead"><h2>${g}</h2><button class="ghost all" data-g="${g}">Tout cocher</button></div><div class="grid">${ks.map(card).join('')}</div></section>`}).join('')+
+  `<div class="mybar" id="mybar"></div>`;
+  bindSound();
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>start(b.dataset.play));
+  document.querySelectorAll('.pick input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;SEL=c.checked?[...new Set([...SEL,k])]:SEL.filter(x=>x!==k);c.closest('.lesson').classList.toggle('on',c.checked);saveSel();bar()});
+  document.querySelectorAll('.all').forEach(b=>b.onclick=()=>{const ks=LESSONS.filter(k=>TOP[k].grp===b.dataset.g);const allOn=ks.every(k=>SEL.includes(k));
+    SEL=allOn?SEL.filter(k=>!ks.includes(k)):[...new Set([...SEL,...ks])];ks.forEach(k=>{const c=$('#sel-'+k);c.checked=!allOn;c.closest('.lesson').classList.toggle('on',!allOn)});saveSel();bar()});
+  bar();window.scrollTo(0,0)}
+function bar(){const n=SEL.length,el=$('#mybar');
+  el.innerHTML=`<div class="mytxt"><b>Mon quiz</b><span>${n?`${n} leçon${n>1?'s':''} : ${LESSONS.filter(k=>SEL.includes(k)).map(k=>TOP[k].tag).join(', ')}`:'Coche des leçons pour composer ton quiz'}</span></div>
+   <div class="lens">${LENS.map(l=>`<button class="len${l===LEN?' on':''}" data-l="${l}" aria-pressed="${l===LEN}">${l}</button>`).join('')}<span>questions</span></div>
+   <button class="btn" id="go" ${n?'':'disabled'}>Lancer</button>`;
+  el.querySelectorAll('.len').forEach(b=>b.onclick=()=>{LEN=+b.dataset.l;saveSel();bar()});
+  $('#go').onclick=()=>{if(SEL.length)start('custom')}}
+
+function start(topic){S={topic,qs:build(topic),i:0,score:0,streak:0,res:[],errors:[]};quizShell();showQ()}
+function quizShell(){$('#app').innerHTML=header()+`<div class="bar" style="--t:var(--c-${TOP[S.topic].c})"><button class="ghost" id="back">← Leçons</button><div class="dots" id="dots"></div><div class="score" id="sc">0 / ${S.qs.length}</div></div><div class="qcard" id="card"></div>`;
+  bindSound();$('#back').onclick=home}
+function dots(){$('#dots').innerHTML=S.qs.map((_,k)=>`<span class="dot ${S.res[k]===true?'ok':S.res[k]===false?'ko':k===S.i?'now':''}"></span>`).join('');$('#sc').textContent=`${S.score} / ${S.qs.length}`}
+
+function showQ(){const q=S.qs[S.i];S.locked=false;dots();const c=$('#card');c.classList.remove('end');c.style.setProperty('--t',`var(--c-${TOP[q.topic].c})`);
+  let h=`<div class="qhead"><span class="tag">${TOP[q.topic].tag}</span><span>Question ${S.i+1} sur ${S.qs.length}</span></div><h2 class="prompt">${q.prompt}</h2>`;
+  if(q.visual)h+=`<div class="visual">${q.visual}</div>`;
+  const one=q.one||q.options.some(o=>String(o).length>16);
+  h+=`<div class="opts${one?' one':''}">`+q.options.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'</div>';
+  h+=`<div class="fb" id="fb" hidden></div>`;c.innerHTML=h;
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
+  c.scrollIntoView({block:'nearest'})}
+
+function answer(btn){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok=btn.textContent===String(q.answer);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===String(q.answer))b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+  feedback(ok)}
+
+function feedback(ok){const q=S.qs[S.i];S.res[S.i]=ok;chime(ok);
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.errors.push(q)}
+  const fb=$('#fb');let h;
+  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>${q.after?`<div class="explain">${q.after}</div>`:''}`}
+  else h=`<div class="stamp bad">Presque !</div><p class="note bad">La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}${q.after||''}</div>`;
+  const last=S.i===S.qs.length-1;h+=`<button class="btn wide" id="next">${last?'Voir mon score':'Question suivante →'}</button>`;
+  fb.innerHTML=h;fb.hidden=false;dots();$('#next').onclick=()=>{if(last)end();else{S.i++;showQ()}};
+  try{$('#next').focus({preventScroll:true})}catch(e){}fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+function end(){const s=S.score,k=S.topic,T=S.qs.length,r=s/T;if(k!=='custom'&&(BEST[k]==null||s>BEST[k])){BEST[k]=s;try{localStorage.setItem('histSophia.best',JSON.stringify(BEST))}catch(e){}}
+  const stars=s===T?3:r>=.8?2:r>=.5?1:0;
+  const msg=s===T?'Parfait ! Tu es une championne d’histoire !':r>=.8?'Excellent travail, bravo Sophia !':r>=.6?'Très bien ! Encore un petit effort.':'Continue, tu vas y arriver ! Relis la leçon et réessaie.';
+  const strip=x=>String(x).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+  const rev=S.errors.length?`<div class="review"><h3>À revoir</h3><ul>${S.errors.map(q=>`<li>${strip(q.prompt)} → <b>${q.answer}</b></li>`).join('')}</ul></div>`:'';
+  const c=$('#card');c.classList.add('end');c.innerHTML=`<div class="stars" aria-label="${stars} étoiles sur 3">${[0,1,2].map(i=>`<span class="${i<stars?'on':'off'}">★</span>`).join('')}</div>
+   <p class="final">${s} / ${T}</p><div class="stamp ${r>=.6?'good':'bad'}">${r>=.6?pick(PRAISE):'Courage !'}</div><p class="note ${r>=.6?'good':'bad'}">${msg}</p>${rev}
+   <div class="row"><button class="btn" id="again">Rejouer</button><button class="ghost" id="home">Choisir une autre leçon</button></div>`;
+  dots();$('#again').onclick=()=>start(k);$('#home').onclick=home;window.scrollTo({top:0,behavior:'smooth'})}
+
+home();
+}
+</script>
+</body></html>

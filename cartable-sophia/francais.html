@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le français de Sophia</title>
+<meta name="claude:search" content="Application de révision de français pour le CM2, sur une page de cahier à grands carreaux. On choisit une leçon de conjugaison et on répond à un quiz de 10 questions, à choix multiples ou en écrivant le verbe, avec correction et tableau de conjugaison. Leçons sur le passé simple : 1er et 2e groupe, 3e groupe et verbes particuliers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@600;700&family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{
+  --paper:#fbfcff; --line:rgba(82,112,210,.13); --line-strong:rgba(82,112,210,.24); --margin:rgba(226,72,77,.45);
+  --ink:#1d2b64; --muted:#56628c; --card:#ffffff; --border:#d3daef; --soft:#eef2fc;
+  --good:#17894a; --good-bg:#e2f5e9; --bad:#cf2f2f; --bad-bg:#fde8e8;
+  --c-geo:#2f6fe0; --c-monde:#b5541c; --c-fr:#0d8fa0; --c-mix:#c2338a;
+  --b1:#7fb2ef; --b2:#79c98f; --b3:#f2d055; --b4:#f29a7f;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;
+  --f-body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --f-pen:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--line) 31px 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap>*+*{margin-top:0}</style>
+</head><body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:800;font-size:34px;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--c-mix)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ghost{background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c-geo);outline-offset:2px}
+.hello{font-family:var(--f-pen);font-size:30px;line-height:1.1;margin:0;color:var(--c-mix)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lesson{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px 16px 16px;color:var(--ink)}
+.lesson.on{border-color:var(--t);box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 25%,transparent)}
+.lesson h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.2;color:var(--t)}
+.lesson p{margin:0;color:var(--muted);font-size:15px}
+.best{font-size:14px;color:var(--muted)}
+.best b{color:var(--good)}
+.tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(120,130,170,.15);background:color-mix(in srgb,var(--t) 14%,transparent);color:var(--t)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:6px}
+.ltop,.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.lrow{margin-top:auto;padding-top:6px}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.pick input{width:20px;height:20px;accent-color:var(--t);cursor:pointer}
+.play{font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff;background:var(--t);border:none;border-radius:10px;padding:10px 14px;cursor:pointer}
+.mybar{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:12px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));background:var(--card);border-top:2px solid var(--c-mix);display:flex;align-items:center;gap:12px;flex-wrap:wrap;--t:var(--c-mix)}
+.mytxt{display:flex;flex-direction:column;flex:1 1 200px;min-width:0;font-size:14px;color:var(--muted)}
+.mytxt b{font-family:var(--f-display);font-size:18px;color:var(--c-mix)}
+.lens{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.len{font:inherit;font-weight:700;font-size:15px;min-width:42px;padding:6px 8px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+.len.on{background:var(--c-mix);border-color:var(--c-mix);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--card)}
+.dot.now{border-color:var(--t)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.score{font-family:var(--f-display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.prompt{margin:0;font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+.prompt b{color:var(--t)}
+.visual{display:flex;justify-content:center;overflow-x:auto}
+.visual svg,.explain svg{max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:14px 12px;min-height:58px;cursor:pointer;transition:transform .1s,border-color .15s;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--t);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt.dim{opacity:.5}
+.btn{font-family:var(--f-display);font-weight:800;font-size:18px;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--t)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+.fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stamp{font-family:var(--f-pen);font-weight:700;font-size:40px;line-height:1;padding:4px 16px 6px;border:3px solid currentColor;border-radius:12px;transform:rotate(-4deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.good{color:var(--good)}.stamp.bad{color:var(--bad)}
+.note{margin:0;font-family:var(--f-pen);font-size:25px;line-height:1.15}
+.note.good{color:var(--good)}.note.bad{color:var(--bad)}
+.explain{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+@keyframes stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.end{text-align:center;align-items:center}
+.stars{font-size:54px;letter-spacing:6px;line-height:1}
+.stars .on{color:#f5b301}.stars .off{color:var(--border)}
+.final{font-family:var(--f-display);font-weight:800;font-size:44px;margin:0;font-variant-numeric:tabular-nums}
+.review{text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.review h3{margin:0;font-family:var(--f-display);font-size:18px}
+.review ul{margin:0;padding-left:20px}.review li{margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+svg .ax{stroke:var(--ink);stroke-width:2}
+svg .gl{stroke:var(--muted);stroke-width:.6;opacity:.5}
+svg .yl{fill:var(--muted);font:400 12px var(--f-body);text-anchor:end}
+svg .xl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .vl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .tt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+@media (max-width:420px){.opt{font-size:17px}.prompt{font-size:19px}}
+.txtform{display:flex;gap:10px;flex-wrap:wrap}
+.txtform input{flex:1 1 180px;min-width:0;font-family:var(--f-display);font-weight:800;font-size:26px;text-align:center;color:var(--ink);background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:8px 12px}
+.txtform input.right{border-color:var(--good);color:var(--good);background:var(--good-bg)}
+.txtform input.wrong{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.ak{font:inherit;font-weight:700;font-size:20px;min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+:root{--c-a:#7c4ddb;--c-b:#e07a10;--c-c:#1f9a62}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-a:#ad8bff;--c-b:#ffa64d;--c-c:#4fd093}}
+:root[data-theme="dark"]{--c-a:#ad8bff;--c-b:#ffa64d;--c-c:#4fd093}
+</style>
+
+<div class="wrap" id="app"></div>
+<p style="text-align:center;margin:0 0 32px"><a href="index.html" style="color:var(--muted)">← Le cartable de Sophia</a></p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function opts(correct,distr,n=4){const o=[correct];for(const d of distr){if(d!=null&&!o.includes(d))o.push(d);if(o.length>=n)break}return shuffle(o)}
+
+/* ---------- Conjugaisons ---------- */
+const E1=['ai','as','a','âmes','âtes','èrent'],E2=['is','is','it','îmes','îtes','irent'],EU=['us','us','ut','ûmes','ûtes','urent'],EIN=['ins','ins','int','înmes','întes','inrent'];
+const mk=(st,E)=>E.map(e=>st+e);
+function g1(v){const st=v.slice(0,-2);if(v.endsWith('cer'))return E1.map((e,i)=>(i<5?st.slice(0,-1)+'ç':st)+e);if(v.endsWith('ger'))return E1.map((e,i)=>(i<5?st+'e':st)+e);return mk(st,E1)}
+const V={};
+for(const v of ['chanter','parler','marcher','jouer','danser','regarder','arriver','tomber','demander','aimer','commencer','lancer','avancer','manger','nager','ranger','voyager'])V[v]=g1(v);
+for(const v of ['finir','choisir','grandir','réussir','remplir','obéir','rougir','bâtir'])V[v]=mk(v.slice(0,-2),E2);
+V['être']=['fus','fus','fut','fûmes','fûtes','furent'];V['avoir']=['eus','eus','eut','eûmes','eûtes','eurent'];V['aller']=g1('aller');
+V['faire']=mk('f',E2);
+for(const v of ['partir','dormir','sortir','entendre','répondre','attendre','perdre','descendre','vendre'])V[v]=mk(v.slice(0,-2),E2);
+V['dire']=mk('d',E2);
+for(const [v,s] of [['vouloir','voul'],['pouvoir','p'],['savoir','s'],['devoir','d'],['courir','cour']])V[v]=mk(s,EU);
+for(const [v,s] of [['venir','v'],['tenir','t'],['devenir','dev'],['revenir','rev'],['soutenir','sout'],['retenir','ret']])V[v]=mk(s,EIN);
+V['voir']=mk('v',E2);V['prendre']=mk('pr',E2);V['peindre']=mk('peign',E2);V['écrire']=mk('écriv',E2);V['naître']=mk('naqu',E2);V['mettre']=mk('m',E2);
+const G1=['chanter','parler','marcher','jouer','danser','regarder','arriver','tomber','demander','aimer'],GCG=['commencer','lancer','avancer','manger','nager','ranger','voyager'],G2=['finir','choisir','grandir','réussir','remplir','obéir','rougir','bâtir'];
+const G3A=['partir','dormir','sortir','entendre','répondre','attendre','perdre','descendre','vendre','dire','faire'],G3U=['vouloir','pouvoir','savoir','devoir'],G3I=['venir','tenir','devenir','revenir','soutenir','retenir'];
+const PART=['aller','venir','voir','prendre','courir'];
+
+const PR=[['je'],['tu'],['il','elle','on'],['nous'],['vous'],['ils','elles']];
+const voy=w=>/^[aeéèêiîouh]/i.test(w);
+const subj=(p,f)=>{const s=pick(PR[p]);return s==='je'&&voy(f)?'j’':s+' '};
+const noHat=f=>f.replace('â','a').replace('î','i').replace('û','u').replace('ê','e');
+function forms(v,p){const T=V[v],f=T[p];const d=[];
+  if(/[âîû]/.test(f))d.push(noHat(f));
+  T.forEach((x,i)=>{if(i!==p&&x!==f)d.push(x)});
+  return shuffle(d)}
+function conjMC(v,p){p=p==null?rnd(0,5):p;const f=V[v][p],s=subj(p,f);const d=forms(v,p);const keep=d.filter(x=>x===noHat(f));
+  return{key:'m'+v+p,prompt:`Conjugue <b>${v}</b> au passé simple :<br>${s}___`,type:'mc',options:opts(f,[...keep,...shuffle(d.filter(x=>x!==noHat(f)))]),answer:f,explain:tableOf(v)}}
+function conjTyp(v,p){p=p==null?rnd(0,5):p;const f=V[v][p],s=subj(p,f);
+  return{key:'t'+v+p,prompt:`Écris <b>${v}</b> au passé simple :<br>${s}___`,type:'txt',answer:f,explain:tableOf(v)}}
+function tableOf(v){const T=V[v];return `<b>${v}</b> au passé simple :<br>`+['je','tu','il','nous','vous','ils'].map((s,i)=>`${s==='je'&&voy(T[0])?'j’':s+' '}${T[i]}`).join(' · ')}
+
+const T1='1<sup>er</sup> groupe et aller : -ai, -as, -a, -âmes, -âtes, -èrent.';
+const T2='2<sup>e</sup> groupe : -is, -is, -it, -îmes, -îtes, -irent.';
+const ENDS=['-ai, -as, -a, -âmes, -âtes, -èrent','-is, -is, -it, -îmes, -îtes, -irent','-us, -us, -ut, -ûmes, -ûtes, -urent','-ins, -ins, -int, -înmes, -întes, -inrent'];
+
+/* ---------- C3 : 1er et 2e groupe, être et avoir ---------- */
+const L1=[
+ ()=>conjTyp(pick(G1)),()=>conjTyp(pick(G2)),()=>conjMC(pick(G1)),()=>conjMC(pick(G2)),
+ ()=>conjMC(pick(['être','avoir'])),()=>conjMC(pick(['être','avoir'])),
+ ()=>{const v=pick(GCG),p=pick([0,1,2,3,4]);const f=V[v][p],s=subj(p,f);const c=v.endsWith('cer');
+   const wrong=c?f.replace('ç','c'):f.replace(/ge(?=a|â)/,'g');
+   return{key:'cg'+v+p,prompt:`Conjugue <b>${v}</b> au passé simple :<br>${s}___`,type:'mc',options:opts(f,shuffle([wrong,noHat(wrong),V[v][5],noHat(f)])),answer:f,explain:(c?'Les verbes en <b>-cer</b> prennent un <b>ç</b> devant un a.':'Les verbes en <b>-ger</b> prennent un <b>e</b> après le g devant un a.')+'<br>'+tableOf(v)}},
+ ()=>({key:'e1',prompt:'Quelles sont les terminaisons du passé simple des verbes du <b>1<sup>er</sup> groupe</b> ?',type:'mc',one:true,options:shuffle(ENDS),answer:ENDS[0],explain:T1}),
+ ()=>({key:'e2',prompt:'Quelles sont les terminaisons du passé simple des verbes du <b>2<sup>e</sup> groupe</b> ?',type:'mc',one:true,options:shuffle(ENDS),answer:ENDS[1],explain:T2}),
+ ()=>({key:'us',prompt:'Le passé simple est surtout utilisé…',type:'mc',one:true,options:shuffle(['à l’écrit, dans le récit','à l’oral, entre copains','pour parler du futur','pour donner un ordre']),answer:'à l’écrit, dans le récit',explain:'Le passé simple sert à raconter un évènement passé. Il s’emploie <b>surtout à l’écrit, dans le récit</b>.'}),
+ ()=>({key:'ac',prompt:'Le passé simple exprime des actions passées…',type:'mc',one:true,options:shuffle(['limitées dans le temps (qui ne durent pas)','qui durent longtemps','qui se passeront demain','qui se passent maintenant']),answer:'limitées dans le temps (qui ne durent pas)',explain:'Le passé simple exprime des actions passées <b>limitées</b> (qui ne durent pas), contrairement à l’<b>imparfait</b> (actions qui durent).'}),
+ ()=>{const ex=pick([['Nous lisions lorsque le téléphone sonna.','sonna','lisions'],['Il dormait quand l’orage éclata.','éclata','dormait'],['Je marchais dans la rue quand je tombai.','tombai','marchais'],['Les enfants jouaient lorsque la cloche sonna.','sonna','jouaient']]);
+   return{key:'ex'+ex[1],prompt:`« ${ex[0]} »<br>Quel verbe est au <b>passé simple</b> (action courte) ?`,type:'mc',options:shuffle([ex[1],ex[2]]),answer:ex[1],explain:`<b>${ex[2]}</b> : action qui dure (imparfait). <b>${ex[1]}</b> : action courte (passé simple).`}},
+ ()=>{const p=rnd(0,5),v=pick(G1.filter(x=>!voy(x))),e=E1[p];return{key:'te'+p,prompt:`Quelle est la bonne terminaison ?<br>${PR[p][0]==='je'?'je':PR[p][0]} ${v.slice(0,-2)}___ (${v})`,type:'mc',options:opts(e,shuffle(E1.concat(E2))),answer:e,explain:T1}}
+];
+
+/* ---------- C3 : 3e groupe ---------- */
+const L2=[
+ ()=>conjMC(pick(['faire','partir','vouloir','pouvoir','tenir'])),()=>conjMC(pick(['faire','partir','vouloir','pouvoir','tenir'])),
+ ()=>conjTyp(pick(G3A)),()=>conjMC(pick(G3A)),()=>conjMC(pick(G3U)),()=>conjMC(pick(G3I)),
+ ()=>({key:'eir',prompt:'Les verbes du 3<sup>e</sup> groupe en <b>-ir</b> et en <b>-dre</b> (partir, entendre…) ont pour terminaisons…',type:'mc',one:true,options:shuffle(ENDS),answer:ENDS[1],explain:'Partir, entendre, dire… : <b>-is, -is, -it, -îmes, -îtes, -irent</b>. Ex. : j’entendis, je dis.'}),
+ ()=>({key:'eoir',prompt:'Les verbes en <b>-oir</b> (vouloir, pouvoir…) ont pour terminaisons…',type:'mc',one:true,options:shuffle(ENDS),answer:ENDS[2],explain:'Vouloir, pouvoir… : <b>-us, -us, -ut, -ûmes, -ûtes, -urent</b>. Ex. : je voulus, il put.'}),
+ ()=>({key:'ein',prompt:'Les verbes comme <b>venir</b> et <b>tenir</b> (soutenir, devenir…) ont pour terminaisons…',type:'mc',one:true,options:shuffle(ENDS),answer:ENDS[3],explain:'Venir, tenir, devenir, soutenir… : <b>-ins, -ins, -int, -înmes, -întes, -inrent</b>. Ex. : je tins, ils devinrent.'}),
+ ()=>{const v=pick(['entendre','répondre','attendre','perdre']),p=rnd(0,5),f=V[v][p],s=subj(p,f);const st=v.slice(0,-2);const bad=[st+EU[p],st+E1[p],v.slice(0,-1)+E2[p].slice(1)];
+   return{key:'dre'+v+p,prompt:`Conjugue <b>${v}</b> au passé simple :<br>${s}___`,type:'mc',options:opts(f,shuffle(bad)),answer:f,explain:tableOf(v)}}
+];
+
+/* ---------- C3 : verbes particuliers ---------- */
+const RAD=[['prendre','tu','pris',['prenis','prendis','prenus']],['peindre','il','peignit',['peindit','peinda','peignut']],['écrire','nous','écrivîmes',['écrîmes','écrirâmes','écrivâmes']],
+ ['s’asseoir','vous vous','assîtes',['asseyâtes','assoyâtes','assûtes']],['naître','elles','naquirent',['naîtirent','naissèrent','nairent']],['mettre','je','mis',['mettis','mettai','metus']]];
+const L3=[
+ ()=>conjMC(pick(PART)),()=>conjMC(pick(PART)),()=>conjMC(pick(PART)),()=>conjTyp(pick(PART)),
+ ()=>{const r=pick(RAD);return{key:'r'+r[0],prompt:`Pour certains verbes, il faut modifier le radical.<br>Conjugue <b>${r[0]}</b> au passé simple : ${r[1]} ___`,type:'mc',options:opts(r[2],r[3]),answer:r[2],explain:'Prendre : tu <b>pris</b> · peindre : il <b>peignit</b> · écrire : nous <b>écrivîmes</b> · s’asseoir : vous vous <b>assîtes</b> · naître : elles <b>naquirent</b> · mettre : je <b>mis</b>.'}},
+ ()=>{const r=pick(RAD);return{key:'r'+r[0],prompt:`Pour certains verbes, il faut modifier le radical.<br>Conjugue <b>${r[0]}</b> au passé simple : ${r[1]} ___`,type:'mc',options:opts(r[2],r[3]),answer:r[2],explain:'Prendre : tu <b>pris</b> · peindre : il <b>peignit</b> · écrire : nous <b>écrivîmes</b> · s’asseoir : vous vous <b>assîtes</b> · naître : elles <b>naquirent</b> · mettre : je <b>mis</b>.'}},
+ ()=>({key:'al',prompt:'Le verbe <b>aller</b> est du 3<sup>e</sup> groupe. Au passé simple, il se conjugue…',type:'mc',one:true,options:shuffle(['avec les terminaisons du 1er groupe','avec les terminaisons du 2e groupe','avec -us, -us, -ut…','avec -ins, -ins, -int…']),answer:'avec les terminaisons du 1er groupe',explain:'Aller se conjugue avec les terminaisons du <b>1<sup>er</sup> groupe</b> : j’allai, tu allas, il alla, nous allâmes, vous allâtes, ils allèrent.'}),
+ ()=>{const p=pick([3,4,5]);const f=V['voir'][p],s=subj(p,f);return{key:'vv'+p,prompt:`Attention à ne pas confondre ! Conjugue <b>voir</b> au passé simple :<br>${s}___`,type:'mc',options:opts(f,[V['venir'][p],noHat(f),V['voir'][p].replace(/^v/,'vu')]),answer:f,explain:tableOf('voir')+'<br>'+tableOf('venir')}}
+];
+
+/* ---------- Leçons ---------- */
+const TOP={
+ c1:{c:'a',tag:'C3',title:'Passé simple : 1er et 2e groupe',desc:'Chanter, finir, être, avoir, les verbes en -cer et -ger',gen:L1,grp:'Conjugaison'},
+ c2:{c:'b',tag:'C3',title:'Passé simple : 3e groupe',desc:'Faire, partir, vouloir, pouvoir, tenir, venir…',gen:L2,grp:'Conjugaison'},
+ c3:{c:'c',tag:'C3',title:'Passé simple : verbes particuliers',desc:'Aller, venir, voir, prendre, courir et les radicaux qui changent',gen:L3,grp:'Conjugaison'},
+ custom:{c:'mix',tag:'Mon quiz',title:'Mon quiz'}};
+const LESSONS=Object.keys(TOP).filter(k=>TOP[k].grp);
+const LENS=[5,10,15,20,30];
+let SEL=['c1','c2','c3'],LEN=20;try{const v=JSON.parse(localStorage.getItem('frSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||20}}catch(e){}
+const saveSel=()=>{try{localStorage.setItem('frSophia.sel',JSON.stringify({sel:SEL,len:LEN}))}catch(e){}};
+
+const N=10;
+const PRAISE=['Bravo !','Très bien !','Super !','Génial !','Excellent !','Parfait !','Bien joué !','Championne !'];
+const SUBS=['Tu as tout compris.','Continue comme ça !','Quel cerveau !','C’est exactement ça.','Tu progresses, Sophia !','Rien ne t’arrête !'];
+let BEST={};try{BEST=JSON.parse(localStorage.getItem('frSophia.best')||'{}')}catch(e){}
+let SOUND=true;try{SOUND=localStorage.getItem('frSophia.sound')!=='off'}catch(e){}
+let S=null,actx=null;
+
+function chime(ok){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[300,240];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;const t=actx.currentTime+i*.12;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+function build(topic){const out=[],seen=new Set();let order;
+  if(topic==='custom'){order=[];while(order.length<LEN)order.push(...shuffle(SEL));order=shuffle(order.slice(0,LEN))}
+  else order=Array(N).fill(topic);
+  for(const t of order){let q,tries=0;do{q=pick(TOP[t].gen)();tries++}while(seen.has(t+q.key)&&tries<40);seen.add(t+q.key);q.topic=t;out.push(q)}
+  return out}
+
+function header(){return `<header><div><h1>Le français <span>de Sophia</span></h1><p class="sub">Révisions de CM2 · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</p></div>
+  <button class="ghost" id="snd" aria-pressed="${SOUND}">Son : ${SOUND?'oui':'non'}</button></header>`}
+function bindSound(){$('#snd').onclick=()=>{SOUND=!SOUND;try{localStorage.setItem('frSophia.sound',SOUND?'on':'off')}catch(e){}$('#snd').textContent='Son : '+(SOUND?'oui':'non');$('#snd').setAttribute('aria-pressed',SOUND)}}
+
+const card=k=>{const t=TOP[k],on=SEL.includes(k);return `<article class="lesson${on?' on':''}" style="--t:var(--c-${t.c})">
+  <div class="ltop"><span class="tag">${t.tag}</span><label class="pick"><input type="checkbox" id="sel-${k}" data-k="${k}" ${on?'checked':''}> Dans mon quiz</label></div>
+  <h3>${t.title}</h3><p>${t.desc}</p>
+  <div class="lrow"><span class="best">${BEST[k]!=null?`Meilleur score : <b>${BEST[k]}/${N}</b>`:'Pas encore essayé'}</span><button class="play" data-play="${k}">Quiz · 10 questions</button></div></article>`};
+function home(){S=null;const groups=[...new Set(LESSONS.map(k=>TOP[k].grp))];
+  $('#app').innerHTML=header()+`<p class="hello">Salut Sophia ! Choisis une leçon à réviser.</p>
+  <p class="sub" style="margin:-12px 0 0">Chaque leçon a son quiz de 10 questions. Coche « Dans mon quiz » pour mélanger plusieurs leçons et choisis le nombre de questions en bas.</p>`+
+  groups.map(g=>{const ks=LESSONS.filter(k=>TOP[k].grp===g);return `<section class="grp"><div class="ghead"><h2>${g}</h2></div><div class="grid">${ks.map(card).join('')}</div></section>`}).join('')+
+  `<div class="mybar" id="mybar"></div>`;
+  bindSound();
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>start(b.dataset.play));
+  document.querySelectorAll('.pick input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;SEL=c.checked?[...new Set([...SEL,k])]:SEL.filter(x=>x!==k);c.closest('.lesson').classList.toggle('on',c.checked);saveSel();bar()});
+  bar();window.scrollTo(0,0)}
+function bar(){const n=SEL.length,el=$('#mybar');
+  el.innerHTML=`<div class="mytxt"><b>Mon quiz</b><span>${n?`${n} leçon${n>1?'s':''} : ${LESSONS.filter(k=>SEL.includes(k)).map(k=>TOP[k].title.replace('Passé simple : ','')).join(', ')}`:'Coche des leçons pour composer ton quiz'}</span></div>
+   <div class="lens">${LENS.map(l=>`<button class="len${l===LEN?' on':''}" data-l="${l}" aria-pressed="${l===LEN}">${l}</button>`).join('')}<span>questions</span></div>
+   <button class="btn" id="go" ${n?'':'disabled'}>Lancer</button>`;
+  el.querySelectorAll('.len').forEach(b=>b.onclick=()=>{LEN=+b.dataset.l;saveSel();bar()});
+  $('#go').onclick=()=>{if(SEL.length)start('custom')}}
+
+function start(topic){S={topic,qs:build(topic),i:0,score:0,streak:0,res:[],errors:[]};quizShell();showQ()}
+function quizShell(){$('#app').innerHTML=header()+`<div class="bar" style="--t:var(--c-${TOP[S.topic].c})"><button class="ghost" id="back">← Leçons</button><div class="dots" id="dots"></div><div class="score" id="sc">0 / ${S.qs.length}</div></div><div class="qcard" id="card"></div>`;
+  bindSound();$('#back').onclick=home}
+function dots(){$('#dots').innerHTML=S.qs.map((_,k)=>`<span class="dot ${S.res[k]===true?'ok':S.res[k]===false?'ko':k===S.i?'now':''}"></span>`).join('');$('#sc').textContent=`${S.score} / ${S.qs.length}`}
+
+const ACC=['â','ê','î','û','ç','é','è'];
+function showQ(){const q=S.qs[S.i];S.locked=false;dots();const c=$('#card');c.classList.remove('end');c.style.setProperty('--t',`var(--c-${TOP[q.topic].c})`);
+  let h=`<div class="qhead"><span class="tag">${TOP[q.topic].title.replace('Passé simple : ','')}</span><span>Question ${S.i+1} sur ${S.qs.length}</span></div><h2 class="prompt">${q.prompt}</h2>`;
+  if(q.type==='mc'){const one=q.one||q.options.some(o=>String(o).length>16);h+=`<div class="opts${one?' one':''}">`+q.options.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'</div>'}
+  else h+=`<form class="txtform" id="tf"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse" placeholder="Écris ici"><button class="btn" type="submit">Valider</button></form><div class="acc">${ACC.map(a=>`<button type="button" class="ak" data-a="${a}">${a}</button>`).join('')}</div>`;
+  h+=`<div class="fb" id="fb" hidden></div>`;c.innerHTML=h;
+  if(q.type==='mc')c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerMC(b));
+  else{const inp=$('#ans');c.querySelectorAll('.ak').forEach(b=>b.onclick=()=>{if(inp.disabled)return;const s=(inp.selectionStart!=null?inp.selectionStart:inp.value.length),e=(inp.selectionEnd!=null?inp.selectionEnd:s);inp.value=inp.value.slice(0,s)+b.dataset.a+inp.value.slice(e);inp.focus();inp.setSelectionRange(s+1,s+1)});
+    $('#tf').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;answerTxt(v)};setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50)}
+  c.scrollIntoView({block:'nearest'})}
+
+function answerMC(btn){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok=btn.textContent===String(q.answer);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===String(q.answer))b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+  feedback(ok)}
+const norm=s=>s.toLowerCase().replace(/[’']/g,'’').replace(/\s+/g,' ').trim();
+function answerTxt(v){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok=norm(v)===norm(q.answer);const inp=$('#ans');inp.disabled=true;inp.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
+  if(!ok&&noHat(norm(v))===noHat(norm(q.answer)))q.hint='Presque ! Attention à l’accent circonflexe.';feedback(ok)}
+
+function feedback(ok){const q=S.qs[S.i];S.res[S.i]=ok;chime(ok);
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.errors.push(q)}
+  const fb=$('#fb');let h;
+  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>`}
+  else h=`<div class="stamp bad">Presque !</div><p class="note bad">${q.hint?q.hint+'<br>':''}La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}</div>`;
+  const last=S.i===S.qs.length-1;h+=`<button class="btn wide" id="next">${last?'Voir mon score':'Question suivante →'}</button>`;
+  fb.innerHTML=h;fb.hidden=false;dots();$('#next').onclick=()=>{if(last)end();else{S.i++;showQ()}};
+  try{$('#next').focus({preventScroll:true})}catch(e){}fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+function end(){const s=S.score,k=S.topic,T=S.qs.length,r=s/T;if(k!=='custom'&&(BEST[k]==null||s>BEST[k])){BEST[k]=s;try{localStorage.setItem('frSophia.best',JSON.stringify(BEST))}catch(e){}}
+  const stars=s===T?3:r>=.8?2:r>=.5?1:0;
+  const msg=s===T?'Parfait ! Tu es une championne de conjugaison !':r>=.8?'Excellent travail, bravo Sophia !':r>=.6?'Très bien ! Encore un petit effort.':'Continue, tu vas y arriver ! Relis la leçon et réessaie.';
+  const strip=x=>String(x).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+  const rev=S.errors.length?`<div class="review"><h3>À revoir</h3><ul>${S.errors.map(q=>`<li>${strip(q.prompt)} → <b>${q.answer}</b></li>`).join('')}</ul></div>`:'';
+  const c=$('#card');c.classList.add('end');c.innerHTML=`<div class="stars" aria-label="${stars} étoiles sur 3">${[0,1,2].map(i=>`<span class="${i<stars?'on':'off'}">★</span>`).join('')}</div>
+   <p class="final">${s} / ${T}</p><div class="stamp ${r>=.6?'good':'bad'}">${r>=.6?pick(PRAISE):'Courage !'}</div><p class="note ${r>=.6?'good':'bad'}">${msg}</p>${rev}
+   <div class="row"><button class="btn" id="again">Rejouer</button><button class="ghost" id="home">Choisir une autre leçon</button></div>`;
+  dots();$('#again').onclick=()=>start(k);$('#home').onclick=home;window.scrollTo({top:0,behavior:'smooth'})}
+
+home();
+}
+</script>
+</body></html>
