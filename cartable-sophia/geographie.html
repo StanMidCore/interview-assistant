@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La géographie de Sophia</title>
-<meta name="claude:search" content="Application de révision de géographie pour le CM2, sur une page de cahier à grands carreaux. On choisit une leçon et on répond à un quiz de 10 questions à choix multiples, avec correction et explication, ou on compose son propre quiz en mélangeant les leçons. Leçons : aller à l'école ailleurs dans le monde, aller à l'école en France, l'espace proche et le graphique en barres.">
+<meta name="claude:search" content="Application de révision de géographie pour le CM2, sur une page de cahier à grands carreaux. On choisit une leçon et on répond à un quiz de 10 questions à choix multiples, avec correction et explication, ou on compose son propre quiz en mélangeant les leçons. Leçons : aller à l'école ailleurs dans le monde et en France, lire un graphique (en barres, circulaire, évolutif) et se repérer dans le monde (continents et océans sur un planisphère).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@600;700&family=Grandstander:wght@600;800&display=swap">
 <style>
@@ -36,7 +36,7 @@ body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f
     repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px),
     repeating-linear-gradient(to right, transparent 0 31px, var(--line) 31px 32px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.wrap>*+*{margin-top:0}</style>
+</style>
 </head><body>
 <style>
 .wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
@@ -115,6 +115,17 @@ svg .yl{fill:var(--muted);font:400 12px var(--f-body);text-anchor:end}
 svg .xl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
 svg .vl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
 svg .tt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+svg .lg{fill:var(--ink);font:700 11.5px var(--f-body)}
+svg .src{fill:var(--muted);font:400 10px var(--f-body);text-anchor:middle}
+svg .sea{fill:#cfe2f7}
+svg .pl{fill:#f3e3a8;stroke:var(--ink);stroke-width:.8}
+svg .hc{fill:#f08c8c;stroke:var(--ink);stroke-width:.8}
+svg .hlc{fill:var(--bad);stroke:#fff;stroke-width:2}
+svg .ml{fill:#1d2b64;font:700 9px var(--f-body);text-anchor:middle}
+svg .mo{fill:#2f6fe0;font:italic 700 8px var(--f-body);text-anchor:middle}
+:root{--c-gr:#7c4ddb;--c-m9:#1f9a62}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-gr:#ad8bff;--c-m9:#4fd093}}
+:root[data-theme="dark"]{--c-gr:#ad8bff;--c-m9:#4fd093}
 @media (max-width:420px){.opt{font-size:17px}.prompt{font-size:19px}}
 </style>
 
@@ -181,14 +192,99 @@ const FRANCE=[
  ()=>{const v=chartVals(),m=v.indexOf(Math.min(...v));return{key:'min',prompt:'Regarde le graphique. Quel mode de déplacement est le <b>moins</b> utilisé ?',visual:chart(v,CT),type:'mc',options:MODES.slice(),answer:MODES[m],explain:`La barre la plus basse est celle de « ${MODES[m]} » (${v[m]} élèves).`}}
 ];
 
+/* ---------- Lire un graphique ---------- */
+function donut(hl){const D=[['Voiture',65,'#e07a7a'],['Deux-roues motorisés',2,'#7fb2ef'],['Vélo',3,'#7c4ddb'],['Transports collectifs',7,'#f2a65a'],['Marche',23,'#79c98f']];
+  const cx=82,cy=105,R=72,r=40;let a=-Math.PI/2+0.0001,s=`<svg width="360" height="215" viewBox="0 0 360 215" role="img" aria-label="Graphique circulaire"><text class="tt" x="180" y="16">Répartition des modes de déplacement en ville</text>`;
+  D.forEach(([n,v,c],i)=>{const b=a+v/100*2*Math.PI,lg=v>50?1:0,P=(t,rr)=>`${(cx+rr*Math.cos(t)).toFixed(1)},${(cy+rr*Math.sin(t)).toFixed(1)}`;
+    s+=`<path d="M${P(a,R)} A${R},${R} 0 ${lg} 1 ${P(b,R)} L${P(b,r)} A${r},${r} 0 ${lg} 0 ${P(a,r)}Z" fill="${c}" stroke="var(--card)" stroke-width="1.5"${hl!=null&&hl!==i?' opacity=".35"':''}/>`;a=b;
+    s+=`<rect x="168" y="${38+i*30}" width="14" height="14" rx="3" fill="${c}"/><text class="lg" x="187" y="${50+i*30}">${n} ${v} %</text>`});
+  return s+`<text class="src" x="180" y="208">Source : SDES – ministère de la Transition écologique (2020)</text></svg>`}
+function bars5(){const M=[['À pied',20],['Vélo',2],['Voiture',0],['Bus/car',0],['Tramway',3]],W=340,L=34,B=190,T=40,sc=(B-T)/20,bw=40,gap=(W-L-10-5*bw)/5;
+  let s=`<svg width="${W}" height="225" viewBox="0 0 ${W} 225" role="img" aria-label="Graphique en barres"><text class="tt" x="${W/2}" y="18">Comment la classe vient à l’école</text>`;
+  for(let v=0;v<=20;v+=5){const y=B-v*sc;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-6}" y2="${y}"/><text class="yl" x="${L-6}" y="${y+4}">${v}</text>`}
+  M.forEach(([n,v],i)=>{const x=L+gap/2+i*(bw+gap);if(v)s+=`<rect x="${x}" y="${B-v*sc}" width="${bw}" height="${v*sc}" rx="3" fill="${FILL[i%4]}" stroke="var(--ink)" stroke-width="1.2"/>`;s+=`<text class="xl" x="${x+bw/2}" y="${B+18}" style="font-size:11px">${n}</text>`});
+  return s+`<line class="ax" x1="${L}" y1="${T-6}" x2="${L}" y2="${B}"/><line class="ax" x1="${L}" y1="${B}" x2="${W-6}" y2="${B}"/></svg>`}
+function courbe(){const V=[12,14,13,17,19,22],W=340,L=34,B=180,T=40;let s=`<svg width="${W}" height="210" viewBox="0 0 ${W} 210" role="img" aria-label="Graphique évolutif"><text class="tt" x="${W/2}" y="18">Exemple : élèves venant à vélo (2020-2025)</text>`;
+  for(let v=10;v<=25;v+=5){const y=B-(v-10)*(B-T)/15;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-6}" y2="${y}"/><text class="yl" x="${L-6}" y="${y+4}">${v}</text>`}
+  const pts=V.map((v,i)=>[L+20+i*52,B-(v-10)*(B-T)/15]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--c-geo)" stroke-width="3"/>`;
+  pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--c-geo)"/><text class="xl" x="${p[0]}" y="${B+18}" style="font-size:11px">${2020+i}</text>`});
+  return s+`<line class="ax" x1="${L}" y1="${T-6}" x2="${L}" y2="${B}"/><line class="ax" x1="${L}" y1="${B}" x2="${W-6}" y2="${B}"/></svg>`}
+const GT=['le graphique en barres','le graphique circulaire','le graphique évolutif','le planisphère'];
+const GTX='Le <b>graphique évolutif</b> montre une <b>évolution</b> (une courbe dans le temps). Le <b>graphique en barres</b> permet de <b>comparer</b>. Le <b>graphique circulaire</b> représente une <b>répartition</b> (les parts d’un tout).';
+const DOUX='<b>Transport doux</b> : mode de déplacement qui n’a pas besoin de moteur (la marche, le vélo). Il n’émet ni polluant ni gaz à effet de serre. On parle aussi de mobilité douce ou active.';
+const GRAPH=[
+ ()=>({key:'gu',prompt:'Pour représenter des données, le géographe utilise souvent…',type:'mc',options:shuffle(['un graphique','un roman','une rose des vents','un dictionnaire']),answer:'un graphique',explain:'Pour représenter des données, le géographe utilise souvent un <b>graphique</b>.'}),
+ ()=>{const [v,t]=pick([[donut(),'le graphique circulaire'],[bars5(),'le graphique en barres'],[courbe(),'le graphique évolutif']]);return{key:'ty'+t,prompt:'Quel est ce type de graphique ?',visual:v,type:'mc',one:true,options:shuffle(GT),answer:t,explain:GTX}},
+ ()=>{const [v,t]=pick([[donut(),'le graphique circulaire'],[bars5(),'le graphique en barres'],[courbe(),'le graphique évolutif']]);return{key:'ty2'+t,prompt:'Quel est ce type de graphique ?',visual:v,type:'mc',one:true,options:shuffle(GT),answer:t,explain:GTX}},
+ ()=>{const f=pick([['montrer une évolution','le graphique évolutif'],['représenter une répartition','le graphique circulaire'],['comparer des quantités','le graphique en barres']]);return{key:'us'+f[1],prompt:`Pour <b>${f[0]}</b>, j’utilise…`,type:'mc',one:true,options:shuffle(GT.slice(0,3)),answer:f[1],explain:GTX}},
+ ()=>({key:'pres',prompt:'Pour présenter un graphique de manière complète, il faut repérer…',type:'mc',one:true,options:shuffle(['son titre, les données (nature et unités), la source et l’année','seulement ses couleurs','le nom de l’élève qui l’a fait','le nombre de barres']),answer:'son titre, les données (nature et unités), la source et l’année',explain:'Il faut repérer son <b>titre</b>, les <b>données</b> utilisées (nature et unités), la <b>source</b> et l’<b>année</b> des informations.'}),
+ ()=>({key:'src',prompt:'Regarde le graphique. Quelle est la <b>source</b> des données ?',visual:donut(),type:'mc',one:true,options:shuffle(['le SDES, ministère de la Transition écologique','Répartition des modes de déplacement en ville','la voiture','les élèves de la classe']),answer:'le SDES, ministère de la Transition écologique',explain:'La source est écrite en bas : <b>SDES – ministère de la Transition écologique et solidaire (2020)</b>. « Répartition des modes de déplacement en ville » est le <b>titre</b>.'}),
+ ()=>({key:'tit',prompt:'Regarde le graphique. Quel est son <b>titre</b> ?',visual:donut(),type:'mc',one:true,options:shuffle(['Répartition des modes de déplacement en ville','SDES – ministère de la Transition écologique','Voiture 65 %','2020']),answer:'Répartition des modes de déplacement en ville',explain:'Le titre est écrit en haut : <b>Répartition des modes de déplacement en ville</b>.'}),
+ ()=>({key:'voit',prompt:'En ville, quelle part des déplacements se fait en voiture ?',visual:donut(0),type:'mc',options:shuffle(['65 %','23 %','7 %','3 %']),answer:'65 %',explain:'La voiture représente <b>65 %</b> des déplacements en ville : c’est le mode le plus utilisé.'}),
+ ()=>{const m=pick([['Marche','23 %',4,'la marche'],['Transports collectifs','7 %',3,'les transports collectifs'],['Vélo','3 %',2,'le vélo'],['Deux-roues motorisés','2 %',1,'les deux-roues motorisés']]);return{key:'p'+m[0],prompt:`Quelle part des déplacements en ville représente « <b>${m[0]}</b> » ?`,visual:donut(m[2]),type:'mc',options:opts(m[1],shuffle(['65 %','23 %','7 %','3 %','2 %'])),answer:m[1],explain:`${m[0]} : <b>${m[1]}</b> des déplacements en ville.`}},
+ ()=>({key:'doux',prompt:'Un transport doux, c’est…',type:'mc',one:true,options:shuffle(['un mode de déplacement sans moteur, qui ne pollue pas','un transport très confortable','un transport qui roule lentement','un transport en commun']),answer:'un mode de déplacement sans moteur, qui ne pollue pas',explain:DOUX}),
+ ()=>{const d=pick(['la marche','le vélo']);return{key:'qd'+d,prompt:'Lequel est un <b>transport doux</b> ?',type:'mc',options:opts(d,shuffle(['la voiture','les deux-roues motorisés','le bus'])),answer:d,explain:DOUX}},
+ ()=>({key:'p26',prompt:'Les transports doux (marche 23 % + vélo 3 %) représentent quelle part des déplacements en ville ?',visual:donut(),type:'mc',options:shuffle(['26 %','23 %','65 %','30 %']),answer:'26 %',explain:'Marche + vélo : 23 % + 3 % = <b>26 %</b>.'}),
+ ()=>({key:'3km',prompt:'En ville, quelle part des trajets faits en voiture font moins de 3 km ?',type:'mc',options:shuffle(['40 %','4 %','65 %','100 %']),answer:'40 %',explain:'En ville, <b>40 %</b> des trajets quotidiens en voiture font moins de 3 km : la voiture n’est pas le mode le mieux adapté.'}),
+ ()=>({key:'poll',prompt:'Pourquoi un petit trajet en voiture pollue-t-il plus ?',type:'mc',one:true,options:shuffle(['le moteur froid consomme plus et il y a beaucoup d’arrêts','la voiture roule trop vite','les routes sont trop larges','il y a trop de vélos']),answer:'le moteur froid consomme plus et il y a beaucoup d’arrêts',explain:'Ces petits trajets sont <b>2 fois plus polluants</b> : le moteur froid consomme plus de carburant, et il y a beaucoup d’arrêts et de redémarrages.'}),
+ ()=>({key:'2x',prompt:'Un petit trajet en voiture en ville est… plus polluant qu’un trajet de plus grande distance.',type:'mc',options:shuffle(['2 fois','10 fois','100 fois','3 fois moins']),answer:'2 fois',explain:'Ces trajets de moins de 3 km sont <b>2 fois plus polluants</b>.'}),
+ ()=>{const q=pick([['Quel mode de déplacement est le plus utilisé par les élèves de la classe ?','À pied'],['Combien d’élèves viennent à pied ?','20'],['Combien d’élèves viennent en tramway ?','3'],['Combien d’élèves viennent à vélo ?','2']]);const o=q[1].length<3?shuffle(['20','3','2','0']):shuffle(['À pied','Vélo','Tramway','Voiture']);
+   return{key:'cl'+q[1],prompt:'Regarde le graphique de la classe. '+q[0],visual:bars5(),type:'mc',options:o,answer:q[1],explain:'Dans la classe : 20 élèves à pied, 2 à vélo, 3 en tramway, 0 en voiture et 0 en bus ou car.'}},
+ ()=>({key:'clmin',prompt:'Regarde le graphique de la classe. Quels modes de déplacement sont les <b>moins</b> utilisés ?',visual:bars5(),type:'mc',one:true,options:shuffle(['la voiture et le bus','la marche et le vélo','le tramway','le vélo et le tramway']),answer:'la voiture et le bus',explain:'Personne ne vient en <b>voiture</b> ni en <b>bus</b> (0 élève) : il n’y a pas de barre.'}),
+ ()=>({key:'mieux',prompt:'En géographie, pourquoi un graphique en barres est-il parfois plus pratique qu’un tableau ?',type:'mc',one:true,options:shuffle(['il est plus lisible et fait ressortir les valeurs importantes','il est plus joli','il fait plus sérieux','il prend moins de place']),answer:'il est plus lisible et fait ressortir les valeurs importantes',explain:'Le graphique en barres est <b>plus lisible</b> et <b>fait ressortir les valeurs importantes</b>.'})
+];
+
+/* ---------- Géo 9 : se repérer dans le monde ---------- */
+const PJ=p=>p.map(([lo,la])=>`${lo+180},${90-la}`).join(' ');
+const LANDS={
+ 'l’Amérique':[[[-165,66],[-140,70],[-95,72],[-75,62],[-60,50],[-80,30],[-97,18],[-80,9],[-105,22],[-118,33],[-125,48],[-150,60]],[[-80,10],[-60,10],[-35,-6],[-40,-22],[-58,-38],[-70,-55],[-75,-40],[-70,-15],[-81,-4]]],
+ 'l’Europe':[[[-10,36],[-9,44],[-4,48],[5,52],[10,55],[5,60],[15,70],[30,70],[42,66],[45,46],[28,41],[20,40],[15,38],[5,43],[-2,37]]],
+ 'l’Afrique':[[[-17,21],[-10,35],[10,37],[32,31],[43,12],[51,12],[40,-15],[32,-28],[20,-35],[12,-18],[9,4],[-8,5],[-17,14]]],
+ 'l’Asie':[[[45,46],[42,66],[30,70],[70,75],[110,77],[140,72],[178,68],[160,60],[140,52],[130,40],[122,30],[108,20],[105,10],[100,2],[95,15],[80,8],[72,20],[58,25],[50,30],[45,14],[35,30],[28,41]]],
+ 'l’Océanie':[[[114,-22],[130,-12],[142,-11],[153,-25],[148,-38],[135,-34],[115,-34]],[[172,-35],[178,-38],[168,-46]]],
+ 'l’Antarctique':[[[-180,-70],[-120,-73],[-60,-65],[0,-70],[60,-67],[120,-66],[180,-70],[180,-90],[-180,-90]]]};
+const LPOS={'l’Amérique':[[-100,48],[-60,-18]],'l’Europe':[[18,57]],'l’Afrique':[[18,5]],'l’Asie':[[95,52]],'l’Océanie':[[134,-26]],'l’Antarctique':[[0,-80]]};
+const CONTS=Object.keys(LANDS);
+const OCEANS=['l’océan Pacifique','l’océan Atlantique','l’océan Indien','l’océan Arctique','l’océan Antarctique'];
+const OPOS={'l’océan Pacifique':[-140,5],'l’océan Atlantique':[-35,22],'l’océan Indien':[75,-22],'l’océan Arctique':[10,84],'l’océan Antarctique':[-30,-58]};
+const ONAME={'l’océan Pacifique':'Pacifique','l’océan Atlantique':'Atlantique','l’océan Indien':'Indien','l’océan Arctique':'Arctique','l’océan Antarctique':'Antarctique'};
+const capC=t=>t.replace(/^l’/,'').replace(/^./,c=>c.toUpperCase());
+function planis(hlC,hlO,labels){let s=`<svg width="360" height="180" viewBox="0 0 360 180" role="img" aria-label="Planisphère"><rect class="sea" x="0" y="0" width="360" height="180" rx="4"/>`;
+  s+=`<polygon class="pl" points="${PJ([[-50,82],[-22,78],[-40,62],[-55,70]])}"/>`;
+  for(const c of CONTS)for(const p of LANDS[c])s+=`<polygon class="${c===hlC?'hc':'pl'}" points="${PJ(p)}"/>`;
+  if(hlO){const [lo,la]=OPOS[hlO];s+=`<circle class="hlc" cx="${lo+180}" cy="${90-la}" r="7"/>`}
+  if(labels){const T=(lo,la,t,cls)=>`<text class="${cls}" x="${lo+180}" y="${93-la}">${t}</text>`;
+    for(const c of CONTS)for(const p of LPOS[c])s+=T(p[0],p[1],capC(c),'ml');
+    for(const o of OCEANS){const [lo,la]=OPOS[o];s+=T(lo,la-(o===hlO?11:0),ONAME[o],'mo')}}
+  return s+'</svg>'}
+const CLIST='Les 6 continents : l’Amérique, l’Europe, l’Afrique, l’Asie, l’Océanie et l’Antarctique.';
+const OLIST='Les 5 océans : Pacifique, Atlantique, Indien, Arctique (au nord) et Antarctique (au sud).';
+const contQ=()=>{const c=pick(CONTS);return{key:'c'+c,prompt:'Quel continent est colorié en rouge ?',visual:planis(c,null,false),type:'mc',options:shuffle(CONTS),answer:c,explain:CLIST,after:planis(c,null,true)}};
+const oceanQ=()=>{const o=pick(OCEANS);return{key:'o'+o,prompt:'Quel océan est marqué par le point rouge ?',visual:planis(null,o,false),type:'mc',one:true,options:shuffle(OCEANS),answer:o,explain:OLIST,after:planis(null,o,true)}};
+const MONDE9=[
+ contQ,contQ,contQ,oceanQ,oceanQ,oceanQ,
+ ()=>({key:'cart',prompt:'Pour se repérer dans le monde, les hommes utilisent des cartes. Une carte est…',type:'mc',one:true,options:shuffle(['une représentation plane (à plat) de la surface de la Terre','une photo prise depuis la Lune','une boule qui représente la Terre','un tableau de chiffres']),answer:'une représentation plane (à plat) de la surface de la Terre',explain:'Les cartes sont des <b>représentations planes</b> de la surface de la Terre.'}),
+ ()=>({key:'def',prompt:'Pourquoi les cartes du monde comportent-elles des déformations ?',type:'mc',one:true,options:shuffle(['parce que la Terre est une sphère et qu’on la met à plat','parce que les cartographes se trompent','parce que les continents bougent chaque jour','parce que la carte est trop petite']),answer:'parce que la Terre est une sphère et qu’on la met à plat',explain:'Notre planète est une <b>sphère</b> : quand on la représente à plat, il y a forcément des <b>déformations</b>.'}),
+ ()=>({key:'sph',prompt:'Quelle est la forme de notre planète ?',type:'mc',options:shuffle(['une sphère','un carré','un disque plat','un triangle']),answer:'une sphère',explain:'Notre planète est une <b>sphère</b>.'}),
+ ()=>({key:'n6',prompt:'Combien y a-t-il de continents sur Terre ?',type:'mc',options:shuffle(['6','5','7','4']),answer:'6',explain:CLIST}),
+ ()=>({key:'n5',prompt:'Combien y a-t-il d’océans sur Terre ?',type:'mc',options:shuffle(['5','6','3','7']),answer:'5',explain:OLIST}),
+ ()=>({key:'pl',prompt:'Comment s’appelle la carte qui montre le monde entier à plat ?',type:'mc',options:shuffle(['un planisphère','un globe','un plan de ville','une boussole']),answer:'un planisphère',explain:'Le <b>planisphère</b> montre toute la surface de la Terre à plat. Il faut savoir y situer les continents et les océans.',after:planis(null,null,true)}),
+ ()=>{const b=pick([['l’Amérique et l’Europe','l’océan Atlantique'],['l’Afrique et l’Océanie','l’océan Indien'],['l’Asie et l’Amérique','l’océan Pacifique']]);
+   return{key:'e'+b[1],prompt:`Quel océan se trouve entre ${b[0]} ?`,type:'mc',one:true,options:shuffle(OCEANS.slice(0,4)),answer:b[1],explain:`Entre ${b[0]}, il y a <b>${b[1]}</b>.`,after:planis(null,b[1],true)}},
+ ()=>({key:'fr',prompt:'Sur quel continent se trouve la France ?',type:'mc',options:shuffle(CONTS),answer:'l’Europe',explain:'La France est en <b>Europe</b>.',after:planis('l’Europe',null,true)}),
+ ()=>({key:'aus',prompt:'Sur quel continent se trouve l’Australie ?',type:'mc',options:shuffle(CONTS),answer:'l’Océanie',explain:'L’Australie est en <b>Océanie</b>.',after:planis('l’Océanie',null,true)})
+];
+
 /* ---------- Leçons ---------- */
 const TOP={
  monde:{c:'monde',tag:'Géo 7',title:'Aller à l’école ailleurs dans le monde',desc:'Transports individuels ou collectifs, 63 millions d’enfants non scolarisés',gen:MONDE,grp:'Aller à l’école'},
  france:{c:'fr',tag:'Géo 8',title:'Aller à l’école en France',desc:'L’espace proche, les modes de déplacement, le graphique en barres',gen:FRANCE,grp:'Aller à l’école'},
+ graph:{c:'gr',tag:'Méthode',title:'Lire et comprendre un graphique',desc:'Graphique en barres, circulaire, évolutif, transports doux, la classe',gen:GRAPH,grp:'Aller à l’école'},
+ monde9:{c:'m9',tag:'Géo 9',title:'Se repérer dans le monde',desc:'Cartes et déformations, 6 continents, 5 océans sur le planisphère',gen:MONDE9,grp:'Se repérer dans le monde'},
  custom:{c:'mix',tag:'Mon quiz',title:'Mon quiz'}};
 const LESSONS=Object.keys(TOP).filter(k=>TOP[k].grp);
 const LENS=[5,10,15,20];
-let SEL=['monde','france'],LEN=10;try{const v=JSON.parse(localStorage.getItem('geoSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||10}}catch(e){}
+let SEL=['graph','monde9'],LEN=10;try{const v=JSON.parse(localStorage.getItem('geoSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||10}}catch(e){}
 const saveSel=()=>{try{localStorage.setItem('geoSophia.sel',JSON.stringify({sel:SEL,len:LEN}))}catch(e){}};
 
 const N=10;
@@ -253,8 +349,8 @@ function answer(btn){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok
 function feedback(ok){const q=S.qs[S.i];S.res[S.i]=ok;chime(ok);
   if(ok){S.score++;S.streak++}else{S.streak=0;S.errors.push(q)}
   const fb=$('#fb');let h;
-  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>`}
-  else h=`<div class="stamp bad">Presque !</div><p class="note bad">La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}</div>`;
+  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>${q.after?`<div class="explain">${q.after}</div>`:''}`}
+  else h=`<div class="stamp bad">Presque !</div><p class="note bad">La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}${q.after||''}</div>`;
   const last=S.i===S.qs.length-1;h+=`<button class="btn wide" id="next">${last?'Voir mon score':'Question suivante →'}</button>`;
   fb.innerHTML=h;fb.hidden=false;dots();$('#next').onclick=()=>{if(last)end();else{S.i++;showQ()}};
   try{$('#next').focus({preventScroll:true})}catch(e){}fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
