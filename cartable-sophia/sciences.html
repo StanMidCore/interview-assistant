@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les sciences de Sophia</title>
+<meta name="claude:search" content="Application de révision de sciences pour le CM2, sur une page de cahier à grands carreaux. On choisit une leçon et on répond à un quiz de 10 questions à choix multiples, avec correction et dessin d'une rivière avec ou sans barrage. Leçons : les poissons migrateurs, les espèces menacées, l'impact des barrages et les solutions (passe à poissons, rivière de contournement, effacement).">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Caveat:wght@600;700&family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{
+  --paper:#fbfcff; --line:rgba(82,112,210,.13); --line-strong:rgba(82,112,210,.24); --margin:rgba(226,72,77,.45);
+  --ink:#1d2b64; --muted:#56628c; --card:#ffffff; --border:#d3daef; --soft:#eef2fc;
+  --good:#17894a; --good-bg:#e2f5e9; --bad:#cf2f2f; --bad-bg:#fde8e8;
+  --c-geo:#2f6fe0; --c-monde:#b5541c; --c-fr:#0d8fa0; --c-mix:#c2338a;
+  --b1:#7fb2ef; --b2:#79c98f; --b3:#f2d055; --b4:#f29a7f;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;
+  --f-body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --f-pen:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a2c; --line:rgba(140,165,240,.07); --line-strong:rgba(140,165,240,.13); --margin:rgba(248,113,113,.35);
+  --ink:#e7ecff; --muted:#a3acd2; --card:#1d2440; --border:#323c66; --soft:#262f52;
+  --good:#5ad68b; --good-bg:#16372a; --bad:#ff8080; --bad-bg:#40202a;
+  --c-geo:#6d9cff; --c-monde:#f08a52; --c-fr:#3fcfe0; --c-mix:#f06bb8;
+  --b1:#4f86c9; --b2:#3f9d5c; --b3:#c9a72a; --b4:#c96a52; color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--line) 31px 32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:800;font-size:34px;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--c-mix)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ghost{background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c-geo);outline-offset:2px}
+.hello{font-family:var(--f-pen);font-size:30px;line-height:1.1;margin:0;color:var(--c-mix)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lesson{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px 16px 16px;color:var(--ink)}
+.lesson.on{border-color:var(--t);box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 25%,transparent)}
+.lesson h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1.2;color:var(--t)}
+.lesson p{margin:0;color:var(--muted);font-size:15px}
+.best{font-size:14px;color:var(--muted)}
+.best b{color:var(--good)}
+.tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(120,130,170,.15);background:color-mix(in srgb,var(--t) 14%,transparent);color:var(--t)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:6px}
+.ltop,.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.lrow{margin-top:auto;padding-top:6px}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.pick input{width:20px;height:20px;accent-color:var(--t);cursor:pointer}
+.play{font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff;background:var(--t);border:none;border-radius:10px;padding:10px 14px;cursor:pointer}
+.mybar{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:12px max(16px, env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));background:var(--card);border-top:2px solid var(--c-mix);display:flex;align-items:center;gap:12px;flex-wrap:wrap;--t:var(--c-mix)}
+.mytxt{display:flex;flex-direction:column;flex:1 1 200px;min-width:0;font-size:14px;color:var(--muted)}
+.mytxt b{font-family:var(--f-display);font-size:18px;color:var(--c-mix)}
+.lens{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.len{font:inherit;font-weight:700;font-size:15px;min-width:42px;padding:6px 8px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+.len.on{background:var(--c-mix);border-color:var(--c-mix);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--card)}
+.dot.now{border-color:var(--t)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.score{font-family:var(--f-display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.prompt{margin:0;font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+.prompt b{color:var(--t)}
+.visual{display:flex;justify-content:center;overflow-x:auto}
+.visual svg,.explain svg{max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:14px 12px;min-height:58px;cursor:pointer;transition:transform .1s,border-color .15s;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--t);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt.dim{opacity:.5}
+.btn{font-family:var(--f-display);font-weight:800;font-size:18px;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--t)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+.fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stamp{font-family:var(--f-pen);font-weight:700;font-size:40px;line-height:1;padding:4px 16px 6px;border:3px solid currentColor;border-radius:12px;transform:rotate(-4deg);animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.good{color:var(--good)}.stamp.bad{color:var(--bad)}
+.note{margin:0;font-family:var(--f-pen);font-size:25px;line-height:1.15}
+.note.good{color:var(--good)}.note.bad{color:var(--bad)}
+.explain{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+@keyframes stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.end{text-align:center;align-items:center}
+.stars{font-size:54px;letter-spacing:6px;line-height:1}
+.stars .on{color:#f5b301}.stars .off{color:var(--border)}
+.final{font-family:var(--f-display);font-weight:800;font-size:44px;margin:0;font-variant-numeric:tabular-nums}
+.review{text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.review h3{margin:0;font-family:var(--f-display);font-size:18px}
+.review ul{margin:0;padding-left:20px}.review li{margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+svg .ax{stroke:var(--ink);stroke-width:2}
+svg .gl{stroke:var(--muted);stroke-width:.6;opacity:.5}
+svg .yl{fill:var(--muted);font:400 12px var(--f-body);text-anchor:end}
+svg .xl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .vl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .tt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+svg .slope{fill:#e8dcc0;stroke:var(--ink);stroke-width:1.5}
+svg .water{fill:#8cc3ef;stroke:#2f6fe0;stroke-width:1.5}
+svg .dam{fill:#9aa3b5;stroke:var(--ink);stroke-width:1.5}
+svg .fish{fill:#e0553f}
+svg .mk{fill:var(--card);stroke:var(--bad);stroke-width:3}
+svg .mkt{fill:var(--bad);font:800 14px var(--f-body);text-anchor:middle}
+svg .rl{fill:var(--ink);font:700 12px var(--f-body);text-anchor:middle}
+svg .sed{fill:#a57a4a}
+@media (max-width:420px){.opt{font-size:17px}.prompt{font-size:19px}}
+.hero{display:flex;justify-content:center;background:var(--card);border:2px solid var(--border);border-radius:16px;padding:8px}
+.hero svg{max-width:100%;height:auto}
+.ghead .all{padding:4px 12px;font-size:13px}
+svg .fr{fill:none;stroke:var(--ink);stroke-width:2}
+svg .fra{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .frt{stroke:var(--ink);stroke-width:1}
+svg .fry{fill:var(--muted);font:700 11px var(--f-body);text-anchor:middle}
+svg .frl{fill:var(--ink);font:700 13px var(--f-body);text-anchor:middle}
+svg .per{fill:var(--c-geo);fill-opacity:0.45}
+svg .red{fill:var(--bad);fill-opacity:0.55}
+svg .evm{fill:var(--bad)}
+svg .evl{stroke:var(--bad);stroke-width:3}
+:root{--c-a:#2f6fe0;--c-b:#7c4ddb;--c-c:#cf2f2f;--c-d:#1f9a62;--c-e:#e07a10;--c-f:#0d8fa0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-a:#6d9cff;--c-b:#ad8bff;--c-c:#ff8080;--c-d:#4fd093;--c-e:#ffa64d;--c-f:#3fcfe0}}
+:root[data-theme="dark"]{--c-a:#6d9cff;--c-b:#ad8bff;--c-c:#ff8080;--c-d:#4fd093;--c-e:#ffa64d;--c-f:#3fcfe0}
+</style>
+
+<div class="wrap" id="app"></div>
+<p style="text-align:center;margin:0 0 32px"><a href="index.html" style="color:var(--muted)">← Le cartable de Sophia</a></p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function opts(correct,distr,n=4){const o=[correct];for(const d of distr){if(d!=null&&!o.includes(d))o.push(d);if(o.length>=n)break}return shuffle(o)}
+const Q=(key,prompt,answer,distr,explain,extra)=>()=>Object.assign({key,prompt,type:'mc',options:opts(answer,shuffle(distr)),answer,explain},extra||{});
+
+/* ---------- Dessin : une rivière, avec ou sans obstacle ---------- */
+function riv(o={}){let s=`<svg width="340" height="190" viewBox="0 0 340 190" role="img" aria-label="Coupe d’une rivière">`;
+  s+=`<polygon class="slope" points="20,40 320,150 320,165 20,165"/><path class="water" d="M20,34 C110,58 150,80 220,112 S300,140 320,146 L320,156 C290,150 240,132 200,118 S90,62 20,48Z"/>`;
+  if(o.dam)s+=`<rect class="dam" x="150" y="62" width="14" height="44" rx="2"/>`;
+  if(o.fish)s+=`<g transform="translate(${o.dam?195:150},${o.dam?108:82})"><ellipse class="fish" cx="0" cy="0" rx="12" ry="5"/><polygon class="fish" points="12,0 20,-6 20,6"/></g>`;
+  if(o.marks){s+=`<circle class="mk" cx="45" cy="40" r="11"/><text class="mkt" x="45" y="45">A</text><circle class="mk" cx="295" cy="142" r="11"/><text class="mkt" x="295" y="147">B</text>`}
+  if(o.labels)s+=`<text class="rl" x="22" y="22" style="text-anchor:start">Amont (vers la source)</text><text class="rl" x="318" y="182" style="text-anchor:end">Aval (vers la mer)</text>`;
+  if(o.sed&&o.dam)s+=`<ellipse class="sed" cx="125" cy="68" rx="22" ry="6"/><text class="rl" x="100" y="100" style="font-size:11px">sédiments</text>`;
+  return s+'</svg>'}
+const AMX='L’<b>amont</b>, c’est le haut de la rivière, du côté de la source. L’<b>aval</b>, c’est le bas, du côté où la rivière descend vers la mer.';
+
+/* ---------- Les poissons migrateurs ---------- */
+const MIGR=['le saumon','l’anguille','l’esturgeon','la lamproie','l’alose','la truite','le flet','l’éperlan','le mulet porc'];
+const NONM=['le requin','le poisson rouge','le thon','la carpe'];
+const PM=[
+ Q('def','Qu’appelle-t-on des poissons migrateurs ?','des poissons qui partagent leur vie entre la mer et la rivière',['des poissons qui vivent seulement dans un aquarium','des poissons qui volent au-dessus de l’eau','des poissons qui ne bougent jamais'],'Les <b>poissons migrateurs</b> partagent leur vie entre la <b>mer</b> et la <b>rivière</b>.',{one:true}),
+ ()=>{const m=pick(MIGR);return{key:'m'+m,prompt:'Lequel de ces poissons est un poisson <b>migrateur</b> ?',type:'mc',options:opts(m,shuffle(NONM)),answer:m,explain:'Sur la fiche « Les poissons migrateurs » : la lamproie, le saumon, l’éperlan, le mulet porc, le flet, la truite, l’anguille, l’esturgeon et l’alose.'}},
+ ()=>{const m=pick(MIGR);return{key:'m2'+m,prompt:'Lequel de ces poissons est un poisson <b>migrateur</b> ?',type:'mc',options:opts(m,shuffle(NONM)),answer:m,explain:'Sur la fiche « Les poissons migrateurs » : la lamproie, le saumon, l’éperlan, le mulet porc, le flet, la truite, l’anguille, l’esturgeon et l’alose.'}},
+ Q('nait','Où naissent les saumons ?','en rivière',['en pleine mer','dans un lac de montagne','dans un aquarium'],'Les saumons <b>naissent en rivière</b>, gagnent la mer pour s’y développer, puis retournent dans les eaux continentales pour se reproduire.'),
+ Q('dev','Où les saumons vont-ils pour se développer (grandir) ?','en mer',['dans la rivière où ils sont nés','sur la terre','dans les nuages'],'Les saumons gagnent la <b>mer</b> pour s’y développer.'),
+ Q('repr','Pourquoi les saumons retournent-ils dans les eaux continentales (les rivières) ?','pour se reproduire',['pour se cacher des oiseaux','pour dormir','pour trouver du sel'],'Les saumons retournent dans les eaux continentales <b>pour se reproduire</b>.'),
+ Q('ordre','Dans quel ordre vit le saumon ?','naissance en rivière → croissance en mer → retour en rivière pour se reproduire',['naissance en mer → croissance en rivière → retour en mer','naissance en rivière → il reste toujours en rivière','naissance en mer → il reste toujours en mer'],'Le saumon <b>naît en rivière</b>, <b>grandit en mer</b>, puis <b>revient en rivière</b> pour se reproduire.',{one:true}),
+ Q('cont','Les « eaux continentales », ce sont…','les rivières, les fleuves et les lacs',['les mers et les océans','la pluie et la neige','l’eau du robinet'],'Les <b>eaux continentales</b> sont les eaux douces à l’intérieur des terres : rivières, fleuves, lacs.',{one:true}),
+ Q('menac','Une espèce menacée, c’est…','une espèce en danger car sa population diminue de façon inquiétante',['une espèce très dangereuse pour l’homme','une espèce qui grandit très vite','une espèce qui vit en groupe'],'Une <b>espèce menacée</b> est une espèce <b>en danger</b> car sa <b>population diminue</b> de façon inquiétante.',{one:true}),
+ Q('pop','Si une espèce est menacée, sa population…','diminue de façon inquiétante',['augmente très vite','ne change pas','double chaque année'],'Une espèce menacée voit sa <b>population diminuer</b> de façon inquiétante.'),
+ Q('pq','Pourquoi les poissons migrateurs sont-ils menacés, en partie ?','à cause des installations des hommes (seuils, barrages)',['à cause de la couleur de l’eau','parce qu’ils nagent trop vite','parce qu’ils mangent trop'],'Ils sont menacés en partie à cause des <b>installations</b> utiles aux hommes (<b>seuils</b>, <b>barrages</b>) : elles sont des obstacles à leur circulation.',{one:true}),
+ Q('inst','Quelles installations gênent la circulation des poissons dans les rivières ?','les seuils et les barrages',['les ponts et les bateaux','les arbres et les rochers','les pêcheurs et les promeneurs'],'Les <b>seuils</b> et les <b>barrages</b> sont des obstacles à la circulation des poissons et posent des problèmes environnementaux.')
+];
+
+/* ---------- Barrages et solutions ---------- */
+const BAR=[
+ ()=>{const w=pick(['A','B']);return{key:'am'+w,prompt:`Sur ce dessin, où se trouve l’<b>${w==='A'?'amont':'aval'}</b> de la rivière ?`,visual:riv({marks:true}),type:'mc',options:['en A','en B'],answer:'en '+w,explain:AMX,after:riv({labels:true})}},
+ Q('amd','L’amont d’une rivière, c’est…','le côté de la source, en haut',['le côté de la mer, en bas','le milieu de la rivière','le fond de la rivière'],AMX,{after:riv({labels:true})}),
+ Q('sans','Dans une rivière sans obstacle, comment s’écoule l’eau ?','rapidement',['elle ne s’écoule pas','elle remonte vers la source','très lentement'],'Sans obstacle : l’eau <b>s’écoule rapidement</b>, les sédiments circulent et les poissons migrateurs circulent et se reproduisent.',{after:riv({fish:true,labels:true})}),
+ Q('sed','Sans obstacle, les sédiments circulent tout au long de la rivière. Cela donne…','des berges stables et de nombreux habitats',['des berges qui s’effondrent','une rivière sans poissons','une eau plus salée'],'Les sédiments circulent : <b>berges stables</b> et <b>nombreux habitats</b> pour les poissons.',{one:true}),
+ Q('vit','Avec un barrage, l’eau est stoppée en partie. Elle…','perd de sa vitesse',['va plus vite','devient salée','disparaît'],'L’eau est stoppée en partie par l’installation : elle <b>perd de sa vitesse</b>.',{after:riv({dam:true,labels:true})}),
+ Q('acc','Avec un barrage, où les sédiments s’accumulent-ils ?','en amont de l’installation',['en aval de l’installation','dans la mer','nulle part'],'Les sédiments <b>s’accumulent en amont</b> de l’installation. En aval, il y en a moins.',{after:riv({dam:true,labels:true,sed:true})}),
+ Q('aval','En aval d’un barrage, il y a moins de sédiments. Que se passe-t-il ?','les berges sont moins stables et il y a moins d’habitats',['les berges sont plus solides','il y a plus de poissons','l’eau devient plus chaude'],'En aval : les <b>berges sont moins stables</b>, le lit de la rivière se transforme et il y a <b>moins d’habitats</b> pour les poissons.',{one:true}),
+ Q('haut','Si l’installation est trop élevée, les poissons migrateurs…','ne peuvent pas la franchir et n’atteignent pas les lieux de reproduction',['sautent par-dessus sans problème','creusent un tunnel','deviennent plus gros'],'Si l’installation est trop élevée, ils ne peuvent pas la franchir et <b>n’accèdent pas aux lieux de reproduction</b>.',{one:true,after:riv({dam:true,fish:true,labels:true})}),
+ Q('obs','Pour un poisson migrateur, un barrage est…','un obstacle à franchir',['un abri pour dormir','une source de nourriture','un raccourci vers la mer'],'L’installation est un <b>obstacle</b> que les poissons migrateurs doivent franchir.'),
+ Q('passe','Comment s’appelle l’aménagement qui aide les poissons à franchir un barrage, sans le supprimer ?','une passe à poissons',['un effacement','un seuil','une écluse à bateaux'],'La <b>passe à poissons</b> aide les poissons à franchir l’obstacle. L’installation n’est pas supprimée.'),
+ Q('cont','Comment s’appelle le petit bras de rivière creusé à côté d’un barrage pour que les poissons le contournent ?','une rivière de contournement',['une passe à poissons','un effacement','un barrage'],'La <b>rivière de contournement</b> permet aux poissons de passer à côté de l’obstacle. L’installation n’est pas supprimée.',{one:true}),
+ Q('eff','Comment appelle-t-on le fait de supprimer complètement un barrage ou un seuil ?','l’effacement',['la passe à poissons','la rivière de contournement','la reproduction'],'L’<b>effacement</b>, c’est supprimer l’installation (barrage, seuil…).'),
+ ()=>{const s=pick([['la passe à poissons','Non'],['la rivière de contournement','Non'],['l’effacement','Oui']]);return{key:'sup'+s[0],prompt:`Avec <b>${s[0]}</b>, l’installation (barrage, seuil) est-elle supprimée ?`,type:'mc',options:['Oui','Non'],answer:s[1],explain:'Passe à poissons : <b>non</b>. Rivière de contournement : <b>non</b>. Effacement : <b>oui</b>, l’installation est supprimée.'}},
+ Q('best','Quelle est la solution la plus avantageuse (coût, entretien, circulation des poissons et des sédiments) ?','l’effacement',['la passe à poissons','la rivière de contournement','construire un barrage plus haut'],'La solution la plus avantageuse est l’<b>effacement</b>.'),
+ Q('tjrs','L’effacement est-il toujours possible ?','non, il faut parfois trouver des alternatives',['oui, toujours','oui, mais seulement en mer','non, il est interdit'],'L’effacement <b>n’est pas toujours possible</b> : il faut donc trouver des <b>alternatives</b> (passe à poissons, rivière de contournement).',{one:true})
+];
+
+/* ---------- Leçons ---------- */
+const TOP={
+ pm:{c:'a',tag:'Chap. 1',title:'Les poissons migrateurs',desc:'Entre mer et rivière, le saumon, les espèces menacées',gen:PM,grp:'La Terre, une planète peuplée par des êtres vivants'},
+ bar:{c:'b',tag:'Chap. 1',title:'Barrages et solutions',desc:'Amont et aval, l’impact d’un barrage, passe à poissons, contournement, effacement',gen:BAR,grp:'La Terre, une planète peuplée par des êtres vivants'},
+ custom:{c:'mix',tag:'Mon quiz',title:'Mon quiz'}};
+const LESSONS=Object.keys(TOP).filter(k=>TOP[k].grp);
+const LENS=[5,10,15,20,30];
+let SEL=LESSONS.slice(),LEN=20;try{const v=JSON.parse(localStorage.getItem('sciSophia.sel')||'null');if(v){SEL=v.sel.filter(k=>TOP[k]&&TOP[k].grp);LEN=v.len||20}}catch(e){}
+const saveSel=()=>{try{localStorage.setItem('sciSophia.sel',JSON.stringify({sel:SEL,len:LEN}))}catch(e){}};
+
+const N=10;
+const PRAISE=['Bravo !','Très bien !','Super !','Génial !','Excellent !','Parfait !','Bien joué !','Championne !'];
+const SUBS=['Tu as tout compris.','Continue comme ça !','Quelle mémoire !','C’est exactement ça.','Tu progresses, Sophia !','Rien ne t’arrête !'];
+let BEST={};try{BEST=JSON.parse(localStorage.getItem('sciSophia.best')||'{}')}catch(e){}
+let SOUND=true;try{SOUND=localStorage.getItem('sciSophia.sound')!=='off'}catch(e){}
+let S=null,actx=null;
+
+function chime(ok){if(!SOUND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[300,240];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;const t=actx.currentTime+i*.12;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+function build(topic){const out=[],seen=new Set();let order;
+  if(topic==='custom'){order=[];while(order.length<LEN)order.push(...shuffle(SEL));order=shuffle(order.slice(0,LEN))}
+  else order=Array(N).fill(topic);
+  for(const t of order){let q,tries=0;do{q=pick(TOP[t].gen)();tries++}while(seen.has(t+q.key)&&tries<40);seen.add(t+q.key);q.topic=t;out.push(q)}
+  return out}
+
+function header(){return `<header><div><h1>Les sciences <span>de Sophia</span></h1><p class="sub">Révisions de CM2 · ${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</p></div>
+  <button class="ghost" id="snd" aria-pressed="${SOUND}">Son : ${SOUND?'oui':'non'}</button></header>`}
+function bindSound(){$('#snd').onclick=()=>{SOUND=!SOUND;try{localStorage.setItem('sciSophia.sound',SOUND?'on':'off')}catch(e){}$('#snd').textContent='Son : '+(SOUND?'oui':'non');$('#snd').setAttribute('aria-pressed',SOUND)}}
+
+const card=k=>{const t=TOP[k],on=SEL.includes(k);return `<article class="lesson${on?' on':''}" style="--t:var(--c-${t.c})">
+  <div class="ltop"><span class="tag">${t.tag}</span><label class="pick"><input type="checkbox" id="sel-${k}" data-k="${k}" ${on?'checked':''}> Dans mon quiz</label></div>
+  <h3>${t.title}</h3><p>${t.desc}</p>
+  <div class="lrow"><span class="best">${BEST[k]!=null?`Meilleur score : <b>${BEST[k]}/${N}</b>`:'Pas encore essayé'}</span><button class="play" data-play="${k}">Quiz · 10 questions</button></div></article>`};
+function home(){S=null;const groups=[...new Set(LESSONS.map(k=>TOP[k].grp))];
+  $('#app').innerHTML=header()+`<p class="hello">Salut Sophia ! Choisis une leçon à réviser.</p>
+  <p class="sub" style="margin:-12px 0 0">Chaque leçon a son quiz de 10 questions. Coche « Dans mon quiz » pour mélanger plusieurs leçons et choisis le nombre de questions en bas.</p>`+
+  `<div class="hero">${riv({dam:true,fish:true,labels:true,sed:true})}</div>`+
+  groups.map(g=>{const ks=LESSONS.filter(k=>TOP[k].grp===g);return `<section class="grp"><div class="ghead"><h2>${g}</h2><button class="ghost all" data-g="${g}">Tout cocher</button></div><div class="grid">${ks.map(card).join('')}</div></section>`}).join('')+
+  `<div class="mybar" id="mybar"></div>`;
+  bindSound();
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>start(b.dataset.play));
+  document.querySelectorAll('.pick input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;SEL=c.checked?[...new Set([...SEL,k])]:SEL.filter(x=>x!==k);c.closest('.lesson').classList.toggle('on',c.checked);saveSel();bar()});
+  document.querySelectorAll('.all').forEach(b=>b.onclick=()=>{const ks=LESSONS.filter(k=>TOP[k].grp===b.dataset.g);const allOn=ks.every(k=>SEL.includes(k));
+    SEL=allOn?SEL.filter(k=>!ks.includes(k)):[...new Set([...SEL,...ks])];ks.forEach(k=>{const c=$('#sel-'+k);c.checked=!allOn;c.closest('.lesson').classList.toggle('on',!allOn)});saveSel();bar()});
+  bar();window.scrollTo(0,0)}
+function bar(){const n=SEL.length,el=$('#mybar');
+  el.innerHTML=`<div class="mytxt"><b>Mon quiz</b><span>${n?`${n} leçon${n>1?'s':''} : ${LESSONS.filter(k=>SEL.includes(k)).map(k=>TOP[k].tag).join(', ')}`:'Coche des leçons pour composer ton quiz'}</span></div>
+   <div class="lens">${LENS.map(l=>`<button class="len${l===LEN?' on':''}" data-l="${l}" aria-pressed="${l===LEN}">${l}</button>`).join('')}<span>questions</span></div>
+   <button class="btn" id="go" ${n?'':'disabled'}>Lancer</button>`;
+  el.querySelectorAll('.len').forEach(b=>b.onclick=()=>{LEN=+b.dataset.l;saveSel();bar()});
+  $('#go').onclick=()=>{if(SEL.length)start('custom')}}
+
+function start(topic){S={topic,qs:build(topic),i:0,score:0,streak:0,res:[],errors:[]};quizShell();showQ()}
+function quizShell(){$('#app').innerHTML=header()+`<div class="bar" style="--t:var(--c-${TOP[S.topic].c})"><button class="ghost" id="back">← Leçons</button><div class="dots" id="dots"></div><div class="score" id="sc">0 / ${S.qs.length}</div></div><div class="qcard" id="card"></div>`;
+  bindSound();$('#back').onclick=home}
+function dots(){$('#dots').innerHTML=S.qs.map((_,k)=>`<span class="dot ${S.res[k]===true?'ok':S.res[k]===false?'ko':k===S.i?'now':''}"></span>`).join('');$('#sc').textContent=`${S.score} / ${S.qs.length}`}
+
+function showQ(){const q=S.qs[S.i];S.locked=false;dots();const c=$('#card');c.classList.remove('end');c.style.setProperty('--t',`var(--c-${TOP[q.topic].c})`);
+  let h=`<div class="qhead"><span class="tag">${TOP[q.topic].tag}</span><span>Question ${S.i+1} sur ${S.qs.length}</span></div><h2 class="prompt">${q.prompt}</h2>`;
+  if(q.visual)h+=`<div class="visual">${q.visual}</div>`;
+  const one=q.one||q.options.some(o=>String(o).length>16);
+  h+=`<div class="opts${one?' one':''}">`+q.options.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'</div>';
+  h+=`<div class="fb" id="fb" hidden></div>`;c.innerHTML=h;
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
+  c.scrollIntoView({block:'nearest'})}
+
+function answer(btn){if(S.locked)return;S.locked=true;const q=S.qs[S.i];const ok=btn.textContent===String(q.answer);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===String(q.answer))b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+  feedback(ok)}
+
+function feedback(ok){const q=S.qs[S.i];S.res[S.i]=ok;chime(ok);
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.errors.push(q)}
+  const fb=$('#fb');let h;
+  if(ok){const sub=S.streak>=3?`${S.streak} bonnes réponses de suite !`:pick(SUBS);h=`<div class="stamp good">${pick(PRAISE)}</div><p class="note good">${sub}</p>${q.after?`<div class="explain">${q.after}</div>`:''}`}
+  else h=`<div class="stamp bad">Presque !</div><p class="note bad">La bonne réponse : ${q.answer}</p><div class="explain">${q.explain||''}${q.after||''}</div>`;
+  const last=S.i===S.qs.length-1;h+=`<button class="btn wide" id="next">${last?'Voir mon score':'Question suivante →'}</button>`;
+  fb.innerHTML=h;fb.hidden=false;dots();$('#next').onclick=()=>{if(last)end();else{S.i++;showQ()}};
+  try{$('#next').focus({preventScroll:true})}catch(e){}fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+function end(){const s=S.score,k=S.topic,T=S.qs.length,r=s/T;if(k!=='custom'&&(BEST[k]==null||s>BEST[k])){BEST[k]=s;try{localStorage.setItem('sciSophia.best',JSON.stringify(BEST))}catch(e){}}
+  const stars=s===T?3:r>=.8?2:r>=.5?1:0;
+  const msg=s===T?'Parfait ! Tu es une championne de sciences !':r>=.8?'Excellent travail, bravo Sophia !':r>=.6?'Très bien ! Encore un petit effort.':'Continue, tu vas y arriver ! Relis la leçon et réessaie.';
+  const strip=x=>String(x).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+  const rev=S.errors.length?`<div class="review"><h3>À revoir</h3><ul>${S.errors.map(q=>`<li>${strip(q.prompt)} → <b>${q.answer}</b></li>`).join('')}</ul></div>`:'';
+  const c=$('#card');c.classList.add('end');c.innerHTML=`<div class="stars" aria-label="${stars} étoiles sur 3">${[0,1,2].map(i=>`<span class="${i<stars?'on':'off'}">★</span>`).join('')}</div>
+   <p class="final">${s} / ${T}</p><div class="stamp ${r>=.6?'good':'bad'}">${r>=.6?pick(PRAISE):'Courage !'}</div><p class="note ${r>=.6?'good':'bad'}">${msg}</p>${rev}
+   <div class="row"><button class="btn" id="again">Rejouer</button><button class="ghost" id="home">Choisir une autre leçon</button></div>`;
+  dots();$('#again').onclick=()=>start(k);$('#home').onclick=home;window.scrollTo({top:0,behavior:'smooth'})}
+
+home();
+}
+</script>
+</body></html>
